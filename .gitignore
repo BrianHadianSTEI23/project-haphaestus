@@ -35,3 +35,11 @@ __pycache__/
 
 .vscode/
 research_direction.md
+
+# Stage I large raw checkpoints, shards, and runtime weights
+checkpoints/raw/
+results/stage1/*/grid79m/g00_ann_cache/*.safetensors
+results/stage1/*/grid79m/g0*/weights/
+results/stage1/*/grid79m/g05_exhaustive_79m_eval/shards/
+results/stage1/*/grid79m/g07_bruteforce_live_distributed/local_chunks/
+results/stage1/*/grid79m/g07_bruteforce_live_distributed/*.sqlite*

@@ -1,0 +1,83 @@
+# =============================================================================
+# Stage I Exhaustive 79,716,150-Configuration Grid Exploration (Rev. 2)
+# Exact space: E1(25) x A2(9) x A3(9) x P1(9) x P2(9) x P3(9) x E2(3) x E3(3) x A1(3) x strategy(2)
+#            = 25 * 59,049 * 27 * 2 = 79,716,150 unique configurations
+# Unique SNN module variants: E1(48) + E2/E3(8) + A1/A2/A3(36) + P1/P2/P3(48) = 140
+# =============================================================================
+source_tag: "pretrained_hjepa"
+checkpoint_path: "checkpoints/raw/pretrained_hjepa/ant/ant_hjepa_l3/seed42/ant_hjepa_l3_object.ckpt"
+normalizer_path: "checkpoints/raw/pretrained_hjepa/ant/ant_hjepa_l3/seed42/normalizer.pt"
+eval_trajs_path: "checkpoints/raw/pretrained_hjepa/eval_trajs/ant/expert_grid_d3_n50.pt"
+results_root: "results/stage1/pretrained_hjepa/grid79m"
+
+seeds:
+  base_seed: 42
+  deterministic: true
+
+data:
+  window_len: 16
+  cal_ep_start: 0
+  cal_ep_end: 20
+  cal_max_windows: 32
+  val_ep_start: 20
+  val_ep_end: 50
+  val_max_windows: 48
+
+snn:
+  timesteps_T: 4
+  hidden_dim: 192
+  lif_beta: 0.875
+  lif_vth: 0.5
+  lnm_degree: 2
+  qk_mode: "qkta"
+  mlp: "yao_spike_mlp"
+
+training:
+  no_kd:
+    strategy_id: 0
+    steps: 100
+    lr: 0.004
+    scheduler: "none"
+    lambda_feat: 0.0
+    lambda_pred: 0.0
+    lambda_attn: 0.0
+  kd:
+    strategy_id: 1
+    steps: 300
+    lr: 0.004
+    scheduler: "cosine"
+    lambda_feat: 0.5
+    lambda_pred: 1.0
+    lambda_attn: 0.0
+
+storage:
+  parquet_compression: "zstd"
+  parquet_compression_level: 3
+  min_free_disk_gb: 1.5
+  num_shards: 450
+  rows_per_shard: 177147
+
+live_cascade_g06:
+  target_candidates: 750
+  top_k_overall: 150
+  top_k_per_snn_count: 35
+  include_full_pareto: true
+
+distributed_g07:
+  queue_db: "results/stage1/pretrained_hjepa/grid79m/g07_bruteforce_live_distributed/g07_queue.sqlite"
+  local_worker:
+    name: "local_rtx3050"
+    host: "localhost"
+    python: ".venv/bin/python"
+    device: "cuda"
+    chunk_size: 4096
+    eval_batch_windows: 48
+  semar_worker:
+    name: "semar_gt1030"
+    host: "semar"
+    remote_dir: "/home/brian-hadian/vs-code-data/hdl/project-haphaestus"
+    python: "/home/brian-hadian/miniconda3/envs/ai-engineering/bin/python"
+    device: "cuda"
+    chunk_size: 1024
+    eval_batch_windows: 16
+  storage_target: "semar:~/stage1_grid79m_results"

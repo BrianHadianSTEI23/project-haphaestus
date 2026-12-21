@@ -1,0 +1,129 @@
+# =============================================================================
+# Protokol Eksperimen Tahap I — Paket Kerja B01 (Frozen Protocol)
+# Tugas Akhir: Perancangan dan Evaluasi Akselerator FPGA Berbasis Arsitektur
+#              Hibrida ANN-SNN untuk World Model H-JEPA (NIM 13523048, STEI ITB)
+# =============================================================================
+protocol_version: "1.0.0"
+work_package: "B01"
+frozen_date: "2026-12-19"
+
+# -----------------------------------------------------------------------------
+# Checkpoint Bundle Aktif (satu-satunya field yang diganti saat Karol siap!)
+# -----------------------------------------------------------------------------
+active_checkpoint_bundle: "checkpoints/bundles/pretrained_hjepa"
+manifest_schema_path: "configs/stage1/schemas/model_manifest.schema.json"
+
+# -----------------------------------------------------------------------------
+# Output Isolation per source_tag
+# -----------------------------------------------------------------------------
+results_root: "results/stage1"
+
+# -----------------------------------------------------------------------------
+# Determinism & Reproducibility
+# -----------------------------------------------------------------------------
+seeds:
+  primary: 42
+  eval_seeds: [42, 1337, 2026]
+deterministic: true
+
+# -----------------------------------------------------------------------------
+# Proposal Frozen Structural Constraints (Bab I.4 & II.3)
+# -----------------------------------------------------------------------------
+hierarchy:
+  num_levels: 3
+  temporal_strides: [1, 2, 2]
+  modules: ["E1", "E2", "E3", "A1", "A2", "A3", "P1", "P2", "P3"]
+  total_allocations: 512            # 2^9
+  total_visual_combinations: 1024   # 256 * 3 (E1=SNN) + 256 * 1 (E1=ANN)
+
+# -----------------------------------------------------------------------------
+# Allowed Exploration Axes (Strictly Bounded by Bab I.4)
+# -----------------------------------------------------------------------------
+exploration_space:
+  visual_encodings: ["direct", "rate", "ttfs"]   # only when E1=SNN
+  neurons: ["lif", "lnm"]
+  lnm_degrees: [2, 3]
+  attentions: ["sdsa", "qk"]                     # SDSA vs Spike-form Q-K (QKTA/QKCA)
+  qk_modes: ["qkta", "qkca"]
+  residuals: ["yao_ms", "multi_lra"]             # Yao-MS vs Multi-LRA (AND, OR, XOR, IAND)
+  mlp: "yao_spike_mlp"                           # FIXED per Bab I.4 & II.10
+  training_strategies: ["no_kd", "kd"]
+
+# -----------------------------------------------------------------------------
+# SNN Simulation & Calibration Defaults
+# -----------------------------------------------------------------------------
+snn_defaults:
+  timesteps_T: 4
+  timesteps_sweep: [2, 4, 8]
+  lif_beta: 0.875
+  lif_vth: 1.0
+  surrogate: "atan"
+  surrogate_alpha: 2.0
+  calibration_steps: 20
+  calibration_lr: 0.05
+
+# -----------------------------------------------------------------------------
+# Dataset / Split Contract
+# -----------------------------------------------------------------------------
+dataset:
+  status: "EXTERNAL_ASSET_REQUIRED_FOR_REAL_EVAL"
+  description: >
+    Real evaluation requires either the official pretrained H-JEPA environment
+    dataset (jepa-world-models/h-jepa: AntMaze/FourRoom/Push-T/Cube/DROID) or
+    Karol's offline MuJoCo/JetAuto RGB monocular corpus (160x120, no depth).
+  splits:
+    calibration: "cal"
+    validation: "val"
+    test: "test"
+  rollout_horizons: [1, 2, 4, 8]
+
+# -----------------------------------------------------------------------------
+# Evaluation Metrics & Selection Thresholds (Lampiran A.4.1 & Bab III.2.1)
+# Note: Threshold values are explicit placeholders until real baseline ANN B02
+#       metrics are measured on the active pretrained/Karol checkpoint bundle.
+# -----------------------------------------------------------------------------
+metrics:
+  primary_prediction_metric: "mse_latent_aggregate"
+  per_level_weights: [1.0, 1.0, 1.0]
+  rollout_metric: "rollout_mse_ratio_vs_ann"
+  spike_metrics:
+    - "mean_firing_rate"
+    - "spike_sparsity"
+    - "total_spike_count"
+  navigation_metric: "S_nav"
+  thresholds:
+    epsilon_max: null          # To be anchored to eps_pred_ANN * (1 + tolerance) after B02
+    epsilon_relative_tol: 0.10 # Default 10% relative tolerance placeholder
+    S_min: null                # To be anchored to S_nav_ANN - margin after B02
+    S_nav_margin: 0.05         # Default 5 percentage-point margin placeholder
+
+# -----------------------------------------------------------------------------
+# Stage I Screening & Shortlist Policy (B08 -> B09/B10)
+# -----------------------------------------------------------------------------
+screening:
+  baseline_internal_snn:
+    neuron: "lif"
+    attention: "sdsa"
+    residual: "yao_ms"
+    mlp: "yao_spike_mlp"
+  max_shortlist_size: 8
+  pareto_objectives:
+    - name: "eps_pred_aggregate"
+      direction: "min"
+    - name: "mean_firing_rate"
+      direction: "min"
+    - name: "num_snn_modules"
+      direction: "max"
+
+# -----------------------------------------------------------------------------
+# Knowledge Distillation Defaults (B11, Bab II.9)
+# -----------------------------------------------------------------------------
+distillation:
+  no_kd:
+    lambda_feat: 0.0
+    lambda_pred: 0.0
+    lambda_attn: 0.0
+  kd:
+    lambda_feat: 1.0
+    lambda_pred: 1.0
+    lambda_attn: 0.0   # Disabled by default when SDSA/Q-K lacks explicit NxN attention matrix
