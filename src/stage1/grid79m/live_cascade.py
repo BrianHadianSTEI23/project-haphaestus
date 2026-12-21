@@ -9,9 +9,6 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -19,7 +16,6 @@ import torch
 import torch.nn.functional as F
 import yaml
 from safetensors.torch import load_file, save_file
-from scipy.stats import spearmanr
 
 from ..neurons import LNMNeuron
 from .data_cache import get_module_io_from_cache, load_ann_cache
@@ -269,6 +265,11 @@ def run_g06_live_and_freeze(config: dict, repo_root: Path, device: torch.device)
     live_rows.sort(key=lambda r: (r["live_eps_agg"], -r["num_snn_modules"]))
 
     # Rank correlation (factorized vs live)
+    from scipy.stats import spearmanr
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     fac = np.array([r["factorized_eps_agg"] for r in live_rows], dtype=np.float64)
     liv = np.array([r["live_eps_agg"] for r in live_rows], dtype=np.float64)
     rho, pval = spearmanr(fac, liv)
