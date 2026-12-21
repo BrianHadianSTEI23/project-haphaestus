@@ -1,0 +1,117 @@
+<mujoco model="jetauto_ploop_corridor">
+  <compiler angle="degree" coordinate="local"/>
+  <option timestep="0.01" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="1024" offheight="768"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.88 0.92 0.96" rgb2="0.65 0.72 0.80" width="512" height="512"/>
+    <texture name="grid_floor" type="2d" builtin="checker" rgb1="0.76 0.78 0.81" rgb2="0.64 0.67 0.71" width="512" height="512" mark="edge" markrgb="0.50 0.53 0.58"/>
+    <material name="floor_mat" texture="grid_floor" texrepeat="12 8" reflectance="0.04"/>
+    <material name="wall_outer" rgba="0.82 0.84 0.88 1.0" reflectance="0.04"/>
+    <material name="wall_inner" rgba="0.62 0.68 0.76 1.0" reflectance="0.04"/>
+    <material name="wall_south_tint" rgba="0.72 0.79 0.88 1.0" reflectance="0.04"/>
+    <material name="wall_east_tint"  rgba="0.86 0.78 0.68 1.0" reflectance="0.04"/>
+    <material name="wall_north_tint" rgba="0.70 0.85 0.76 1.0" reflectance="0.04"/>
+    <material name="wall_west_tint"  rgba="0.78 0.74 0.84 1.0" reflectance="0.04"/>
+    <material name="barrier_mat" rgba="0.93 0.35 0.02 1.0" reflectance="0.1"/>
+    <material name="distractor_mat" rgba="0.85 0.18 0.22 1.0" reflectance="0.15"/>
+    <material name="zone_a_mat" rgba="0.10 0.45 0.75 1.0"/>
+    <material name="zone_c_mat" rgba="0.12 0.62 0.32 1.0"/>
+    <material name="poster_1" rgba="0.15 0.38 0.78 1.0"/>
+    <material name="poster_2" rgba="0.90 0.52 0.08 1.0"/>
+    <material name="poster_3" rgba="0.58 0.22 0.72 1.0"/>
+    <material name="poster_goal" rgba="0.10 0.72 0.36 1.0"/>
+
+    <!-- Hiwonder JetAuto Materials -->
+    <material name="jetauto_green" rgba="0.12 0.68 0.24 1.0" reflectance="0.30" specular="0.5"/>
+    <material name="dark_metal" rgba="0.12 0.12 0.14 1.0" reflectance="0.10"/>
+    <material name="matte_black" rgba="0.05 0.05 0.06 1.0" reflectance="0.05"/>
+    <material name="silver_hub" rgba="0.75 0.76 0.78 1.0" reflectance="0.40"/>
+  </asset>
+
+  <worldbody>
+    <light name="overhead_1" directional="true" pos="-1.5 0 4.5" dir="0 0 -1" diffuse="0.75 0.75 0.75" specular="0.15 0.15 0.15"/>
+    <light name="overhead_2" directional="true" pos="1.5 0 4.5" dir="0 0 -1" diffuse="0.75 0.75 0.75" specular="0.15 0.15 0.15"/>
+    <light name="ambient_fill" directional="false" pos="0 0 3.5" diffuse="0.35 0.35 0.35"/>
+
+    <!-- 6.0m x 4.0m Corridor Bay Floor -->
+    <geom name="floor" type="plane" size="3.5 2.5 0.1" material="floor_mat" friction="0.85 0.005 0.0001"/>
+
+    <!-- Outer Perimeter Walls: x in [-3.0, 3.0] (6.0m), y in [-2.0, 2.0] (4.0m) -->
+    <geom name="wall_north" type="box" pos="0 2.04 0.38" size="3.08 0.04 0.38" material="wall_north_tint"/>
+    <geom name="wall_south" type="box" pos="0 -2.04 0.38" size="3.08 0.04 0.38" material="wall_south_tint"/>
+    <geom name="wall_east"  type="box" pos="3.04 0 0.38" size="0.04 2.08 0.38" material="wall_east_tint"/>
+    <geom name="wall_west"  type="box" pos="-3.04 0 0.38" size="0.04 2.08 0.38" material="wall_west_tint"/>
+
+    <!-- Inner Foam-Board Dividers Carving the Matched Asymmetric P-Loop:
+         - Bottom corridor: y in [-2.0, -0.85] (1.15m aisle)
+         - Top corridor:    y in [+0.85, +2.0] (1.15m aisle)
+         - Shortcut aisle:  x in [-0.95, +0.15] (1.10m aisle, ~5.6m A->C)
+         - Outer East aisle: x in [+1.80, +3.0] (1.20m aisle, ~9.3m A->C) -->
+    <geom name="inner_west_block" type="box" pos="-1.975 0.575 0.36" size="1.025 1.425 0.36" material="wall_inner"/>
+    <geom name="inner_mid_block"  type="box" pos="0.975 0.0 0.36"    size="0.825 0.85 0.36"  material="wall_inner"/>
+
+    <!-- Zone Floor Tape Markers (visual only, no collision) -->
+    <geom name="zone_a_pad" type="box" pos="-2.35 -1.42 0.003" size="0.42 0.42 0.003" material="zone_a_mat" contype="0" conaffinity="0"/>
+    <geom name="zone_c_pad" type="box" pos="0.55 1.42 0.003"   size="0.42 0.42 0.003" material="zone_c_mat" contype="0" conaffinity="0"/>
+
+    <!-- Visually Distinct Wall Posters / Landmarks (no AprilTags; randomized in T4) -->
+    <geom name="poster_goal_wall" type="box" pos="0.55 1.98 0.28"   size="0.48 0.015 0.20" material="poster_goal" contype="0" conaffinity="0"/>
+    <geom name="poster_goal_side" type="box" pos="-0.93 1.42 0.28"  size="0.015 0.38 0.20" material="poster_goal" contype="0" conaffinity="0"/>
+    <geom name="poster_se_corner" type="box" pos="2.98 -1.42 0.28"  size="0.015 0.45 0.20" material="poster_1" contype="0" conaffinity="0"/>
+    <geom name="poster_ne_corner" type="box" pos="2.98 1.42 0.28"   size="0.015 0.45 0.20" material="poster_2" contype="0" conaffinity="0"/>
+    <geom name="poster_jct_wall"  type="box" pos="0.975 -0.865 0.28" size="0.50 0.015 0.20" material="poster_3" contype="0" conaffinity="0"/>
+    <geom name="poster_south_mid" type="box" pos="-0.40 -1.98 0.28" size="0.45 0.015 0.20" material="poster_2" contype="0" conaffinity="0"/>
+    <geom name="poster_north_mid" type="box" pos="1.95 1.98 0.28"   size="0.45 0.015 0.20" material="poster_1" contype="0" conaffinity="0"/>
+
+    <!-- Movable Central Shortcut Barrier (moved to y=-0.20 when closed in T2, parked outside at y=10 when open) -->
+    <body name="movable_barrier" pos="-0.40 10.0 0.28">
+      <geom name="barrier_geom" type="box" size="0.54 0.06 0.28" material="barrier_mat"/>
+    </body>
+
+    <!-- Moving Distractor Capsule D at Junction B (active in T3, parked at y=10 otherwise) -->
+    <body name="distractor_d" pos="-0.40 10.0 0.28">
+      <geom name="distractor_geom" type="cylinder" size="0.16 0.28" material="distractor_mat"/>
+    </body>
+
+    <!-- High-resolution Overview Cameras for Thesis & Slides Visualization -->
+    <camera name="iso_cam" pos="-0.15 -4.95 4.45" xyaxes="1 0 0  0 0.66 0.75" fovy="52"/>
+    <camera name="top_cam" pos="0.0 0.0 7.2" xyaxes="1 0 0  0 1 0" fovy="46"/>
+
+    <!-- Hiwonder JetAuto Mecanum AMR Body (0.32m x 0.28m, mass ~4.2kg) -->
+    <body name="jetauto" pos="-2.35 -1.42 0.048">
+      <joint name="slide_x" type="slide" axis="1 0 0" damping="18.0"/>
+      <joint name="slide_y" type="slide" axis="0 1 0" damping="18.0"/>
+      <joint name="hinge_z" type="hinge" axis="0 0 1" damping="10.0"/>
+
+      <geom name="amr_chassis" type="box" size="0.160 0.140 0.095" pos="0 0 0.095" mass="4.2" rgba="0 0 0 0"/>
+
+      <!-- JetAuto Visual Mesh -->
+      <geom type="box" pos="0 0 0.032" size="0.155 0.105 0.024" material="jetauto_green" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.02 0 0.095" size="0.095 0.090 0.006" material="jetauto_green" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.05 0 0.078" size="0.038 0.016" material="dark_metal" contype="0" conaffinity="0"/>
+      <geom type="box" pos="0.08 0 0.155" size="0.018 0.082 0.018" material="matte_black" contype="0" conaffinity="0"/>
+      <geom type="box" pos="-0.065 0 0.080" size="0.060 0.080 0.038" material="dark_metal" contype="0" conaffinity="0"/>
+      <!-- 4 Mecanum Wheels -->
+      <geom type="cylinder" pos="0.110  0.132 0" size="0.048 0.022" euler="90 0 0" material="matte_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.110 -0.132 0" size="0.048 0.022" euler="90 0 0" material="matte_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.110  0.132 0" size="0.048 0.022" euler="90 0 0" material="matte_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.110 -0.132 0" size="0.048 0.022" euler="90 0 0" material="matte_black" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.110  0.134 0" size="0.026 0.023" euler="90 0 0" material="silver_hub" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="0.110 -0.134 0" size="0.026 0.023" euler="90 0 0" material="silver_hub" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.110  0.134 0" size="0.026 0.023" euler="90 0 0" material="silver_hub" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-0.110 -0.134 0" size="0.026 0.023" euler="90 0 0" material="silver_hub" contype="0" conaffinity="0"/>
+
+      <!-- Onboard Forward Astra RGB Camera -->
+      <camera name="front_cam" pos="0.11 0 0.165" xyaxes="0 -1 0  0.07 0 0.997" fovy="65"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="act_vx" joint="slide_x" kv="150" ctrlrange="-0.65 0.65"/>
+    <velocity name="act_vy" joint="slide_y" kv="150" ctrlrange="-0.45 0.45"/>
+    <velocity name="act_wz" joint="hinge_z" kv="75"  ctrlrange="-1.5 1.5"/>
+  </actuator>
+</mujoco>

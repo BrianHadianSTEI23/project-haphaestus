@@ -1,0 +1,739 @@
+\documentclass[aspectratio=169,10pt,xcolor=table]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+
+% --- SIMPUL-inspired Semantic Primary / Secondary / Tertiary Color System ---
+\definecolor{simNavy}{RGB}{11,37,107}       % Primary: ANN / Reference / Control Spine
+\definecolor{simNavySoft}{RGB}{235,239,248} % Soft Primary tint
+\definecolor{simNavyDark}{RGB}{7,24,74}     % Closing gradient start
+\definecolor{simBlue}{RGB}{0,102,179}       % Secondary: Spiking / Neuromorphic Compute
+\definecolor{simBlueSoft}{RGB}{230,242,251} % Soft Secondary tint
+\definecolor{simOrange}{RGB}{238,90,0}      % Tertiary: Interface / Overhead / Constraint
+\definecolor{simOrangeSoft}{RGB}{254,241,233}
+\definecolor{simGrayBg}{RGB}{242,244,247}   % Neutral surface
+\definecolor{simRule}{RGB}{203,213,225}     % Hairline divider
+\definecolor{simMuted}{RGB}{100,116,139}    % Muted caption/meta
+\definecolor{simText}{RGB}{30,41,59}        % Charcoal body
+
+% --- Clean Minimal Beamer Setup ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamercolor{normal text}{fg=simText,bg=white}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+
+% --- Reusable Top Nav Bar & Footer (SIMPUL Editorial Style) ---
+% #1 = slide number, #2 = active tab (1=Phase I, 2=Evaluation, 3=Phase II, 4=Optimization)
+\newcommand{\simHeader}[2]{%
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (TL) at ([xshift=0.65cm,yshift=-0.42cm]current page.north west);
+  \coordinate (TR) at ([xshift=-0.65cm,yshift=-0.42cm]current page.north east);
+  % Left metadata
+  \node[anchor=west, font=\scriptsize\bfseries, text=simBlue, inner sep=0pt] at (TL) {#1};
+  \node[anchor=west, font=\scriptsize\bfseries, text=simNavy, inner sep=0pt] at ([xshift=0.55cm]TL) {H-JEPA SNN};
+  \node[anchor=west, font=\scriptsize, text=simMuted, inner sep=0pt] at ([xshift=2.35cm]TL) {IF4091 Proposal Tugas Akhir -- Capstone};
+  % Right 4-tab progress bar
+  \def\tOne{\ifnum#2=1\bfseries\color{simBlue}\else\color{simMuted}\fi}
+  \def\tTwo{\ifnum#2=2\bfseries\color{simBlue}\else\color{simMuted}\fi}
+  \def\tThr{\ifnum#2=3\bfseries\color{simBlue}\else\color{simMuted}\fi}
+  \def\tFou{\ifnum#2=4\bfseries\color{simBlue}\else\color{simMuted}\fi}
+  \node[anchor=east, font=\scriptsize, inner sep=0pt] (tab4) at (TR) {{\tFou Optimization}};
+  \node[anchor=east, font=\scriptsize, inner sep=0pt] (tab3) at ([xshift=-1.95cm]TR) {{\tThr Phase II}};
+  \node[anchor=east, font=\scriptsize, inner sep=0pt] (tab2) at ([xshift=-3.45cm]TR) {{\tTwo Evaluation}};
+  \node[anchor=east, font=\scriptsize, inner sep=0pt] (tab1) at ([xshift=-5.15cm]TR) {{\tOne Phase I}};
+  % Hairline rule across top
+  \draw[simRule, line width=0.6pt] ([yshift=-0.24cm]TL) -- ([yshift=-0.24cm]TR);
+  % Active tab cobalt underline
+  \ifnum#2=1 \draw[simBlue, line width=2pt] ([yshift=-0.24cm]tab1.west) -- ([yshift=-0.24cm]tab1.east); \fi
+  \ifnum#2=2 \draw[simBlue, line width=2pt] ([yshift=-0.24cm]tab2.west) -- ([yshift=-0.24cm]tab2.east); \fi
+  \ifnum#2=3 \draw[simBlue, line width=2pt] ([yshift=-0.24cm]tab3.west) -- ([yshift=-0.24cm]tab3.east); \fi
+  \ifnum#2=4 \draw[simBlue, line width=2pt] ([yshift=-0.24cm]tab4.west) -- ([yshift=-0.24cm]tab4.east); \fi
+\end{tikzpicture}%
+\par\vspace*{0.58cm}%
+}
+
+\newcommand{\simTitle}[1]{%
+\noindent{\fontsize{13pt}{15pt}\selectfont\bfseries\color{simNavy}#1\par}\vspace{0.16cm}%
+}
+
+\newcommand{\simFooter}[1]{%
+\begin{tikzpicture}[remember picture, overlay]
+  \coordinate (BL) at ([xshift=0.65cm,yshift=0.45cm]current page.south west);
+  \coordinate (BR) at ([xshift=-0.65cm,yshift=0.45cm]current page.south east);
+  \draw[simRule, line width=0.5pt] ([yshift=0.16cm]BL) -- ([yshift=0.16cm]BR);
+  \node[anchor=west, font=\tiny, text=simMuted, inner sep=0pt] at (BL) {#1};
+\end{tikzpicture}%
+}
+
+\newcommand{\simSecHead}[1]{%
+{\scriptsize\bfseries\color{simNavy}#1\par}\vspace{1.5pt}{\color{simRule}\hrule height 0.6pt}\vspace{4pt}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: TITLE SLIDE
+% ==============================================================================
+\begin{frame}[plain,t]
+\begin{tikzpicture}[remember picture, overlay]
+  % Right-side geometric spiking / hierarchical motif (Navy -> Orange gradient feel)
+  \begin{scope}[shift={([xshift=-3.1cm,yshift=0.1cm]current page.east)}]
+    % Outer concentric hierarchical rings
+    \draw[simNavy, line width=10pt, opacity=0.12] (0,0) circle (2.8cm);
+    \draw[simBlue, line width=6pt, opacity=0.18] (0,0) circle (1.95cm);
+    \draw[simOrange, line width=5pt, opacity=0.22] (0,0) circle (1.15cm);
+    % Diagonal interlocking neural paths
+    \draw[simNavy, line width=8pt, line cap=round] (-2.6,2.2) -- (-0.4,0.35) -- (0.5,-0.45);
+    \draw[simBlue, line width=8pt, line cap=round] (-1.8,2.8) -- (0.3,0.95) -- (1.4,0.0);
+    \draw[simOrange, line width=8pt, line cap=round] (0.5,-0.45) -- (2.7,-2.35);
+    \draw[simOrange!85!simNavy, line width=6pt, line cap=round] (1.4,0.0) -- (3.1,-1.45);
+    % Spike event nodes
+    \foreach \x/\y/\c in {-1.2/1.05/simNavy, 0.3/0.95/simBlue, -0.4/0.35/simBlue, 0.5/-0.45/simOrange, 1.65/-1.45/simOrange} {
+      \fill[white] (\x,\y) circle (0.28cm);
+      \draw[\c, line width=2.5pt] (\x,\y) circle (0.28cm);
+      \fill[\c] (\x,\y) circle (0.11cm);
+    }
+    % Subtle spike train waveform bottom-right
+    \draw[simNavy, thick] (-2.1,-2.3) -- (-1.6,-2.3) -- (-1.5,-1.75) -- (-1.4,-2.3) -- (-0.9,-2.3)
+                          -- (-0.8,-1.55) -- (-0.7,-2.3) -- (-0.2,-2.3) -- (-0.1,-1.85) -- (0.0,-2.3) -- (0.5,-2.3);
+    \node[font=\tiny\bfseries, text=simMuted] at (-0.8,-2.58) {3-LEVEL H-JEPA $\rightarrow$ SNN $\rightarrow$ KR260};
+  \end{scope}
+
+  % Top-left ITB logo
+  \node[anchor=north west] at ([xshift=0.65cm,yshift=-0.45cm]current page.north west) {%
+    \IfFileExists{logo-itb.jpg}{\includegraphics[height=0.95cm]{logo-itb.jpg}}{\fbox{\scriptsize ITB}}%
+  };
+\end{tikzpicture}
+
+\vspace*{1.55cm}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+  {\fontsize{26pt}{29pt}\selectfont\bfseries\color{simNavy}NEUROMORPHIC\\H-JEPA ON KR260\par}
+  \vspace{0.22cm}
+  {\fontsize{11.5pt}{14pt}\selectfont\color{simBlue}FPGA-based neuromorphic-inspired inference accelerator for Autonomous Mobile Robots\par}
+  \vspace{0.32cm}
+  {\footnotesize\color{simText}
+  We transform a three-level Hierarchical JEPA world model into a spiking architecture across three candidate methods, select the best trade-off on a shared robot testbed, and map it onto an AMD Kria KR260 FPGA under strict latency, memory, and power targets.\par}
+  \vspace{0.55cm}
+  {\color{simNavy}\hrule height 0.7pt}
+  \vspace{0.2cm}
+  {\small\bfseries\color{simNavy}Brian A. Hadian \normalfont\color{simMuted}(13523048)\par}
+  \vspace{2pt}
+  {\scriptsize\color{simMuted}Program Studi Teknik Informatika, STEI -- Institut Teknologi Bandung\\
+  IF4091 Proposal Tugas Akhir Capstone $\cdot$ Chapters III \& IV\par}
+\end{column}
+\begin{column}{0.38\textwidth}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: PHASE I - METHOD A (KNOWLEDGE DISTILLATION)
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{2}{1}
+\simTitle{Method A distills H-JEPA into an SNN student}
+
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Illustration + Formulas
+\begin{column}{0.51\textwidth}
+  \simSecHead{Layer-wise ANN-to-SNN Knowledge Distillation (SAKD / LaSNN)}
+  \begin{center}
+  \begin{tikzpicture}[
+      scale=0.84, transform shape,
+      font=\scriptsize,
+      tbox/.style={rectangle, rounded corners=3pt, draw=simNavy, fill=simNavySoft, thick,
+                   minimum width=2.2cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      sbox/.style={rectangle, rounded corners=3pt, draw=simBlue, fill=simBlueSoft, thick,
+                   minimum width=2.2cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      lbox/.style={rectangle, rounded corners=2pt, draw=simOrange, fill=simOrangeSoft, thick,
+                   minimum width=1.6cm, minimum height=0.52cm, align=center, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, thick, draw=simNavy},
+      darr/.style={-{Stealth[length=2mm]}, thick, dashed, draw=simOrange}
+  ]
+    % Teacher path (Primary = ANN)
+    \node[font=\tiny\bfseries, text=simNavy, anchor=west] at (-0.1, 2.25) {Primary (ANN): Frozen H-JEPA Teacher (3 Levels)};
+    \node[tbox] (t1) at (1.0, 1.65) {Level 1\\$\hat{z}_T^{(1)}$};
+    \node[tbox] (t2) at (3.7, 1.65) {Level 2\\$\hat{z}_T^{(2)}$};
+    \node[tbox] (t3) at (6.4, 1.65) {Level 3\\$\hat{z}_T^{(3)}$};
+    \draw[arr] (t1) -- (t2);
+    \draw[arr] (t2) -- (t3);
+
+    % Student path (Secondary = SNN)
+    \node[font=\tiny\bfseries, text=simBlue, anchor=west] at (-0.1, -0.95) {Secondary (SNN): Trainable LIF Student (Surrogate Gradient)};
+    \node[sbox] (s1) at (1.0, -0.35) {LIF Block 1\\$\hat{z}_S^{(1)}$};
+    \node[sbox] (s2) at (3.7, -0.35) {LIF Block 2\\$\hat{z}_S^{(2)}$};
+    \node[sbox] (s3) at (6.4, -0.35) {LIF Block 3\\$\hat{z}_S^{(3)}$};
+    \draw[arr, simBlue] (s1) -- (s2);
+    \draw[arr, simBlue] (s2) -- (s3);
+
+    % Distillation alignment nodes (Tertiary = Transfer / Loss Bridge)
+    \node[lbox] (d1) at (1.0, 0.65) {$\mathcal{D}(\hat{z}_S^{(1)},\mathrm{sg}(\hat{z}_T^{(1)}))$};
+    \node[lbox] (d2) at (3.7, 0.65) {$\mathcal{D}(\hat{z}_S^{(2)},\mathrm{sg}(\hat{z}_T^{(2)}))$};
+    \node[lbox] (d3) at (6.4, 0.65) {$\mathcal{D}(\hat{z}_S^{(3)},\mathrm{sg}(\hat{z}_T^{(3)}))$};
+
+    \draw[darr] (t1.south) -- (d1.north);
+    \draw[darr] (s1.north) -- (d1.south);
+    \draw[darr] (t2.south) -- (d2.north);
+    \draw[darr] (s2.north) -- (d2.south);
+    \draw[darr] (t3.south) -- (d3.north);
+    \draw[darr] (s3.north) -- (d3.south);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.15cm}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simGrayBg, draw=simRule, text width=7.1cm, inner sep=6pt, font=\scriptsize] {%
+      \textbf{\color{simNavy}Core Equations Applied}\\[3pt]
+      $\displaystyle \mathcal{L}_{A} = \sum_{l=1}^{3}\alpha_l\,\mathcal{D}\!\left(\hat{z}_{S}^{(l)},\,\operatorname{sg}(\hat{z}_{T}^{(l)})\right) + \beta\mathcal{L}_{\mathrm{task}}$ \hfill{\tiny\color{simMuted}(Distillation)}\\[4pt]
+      $\tilde{u}_i[t{+}1]=\lambda u_i[t]+\sum_j w_{ij}s_j[t]+I_i[t], \;\; s_i[t{+}1]=H(\tilde{u}_i[t{+}1]-v_{\mathrm{th}})$
+    };
+  \end{tikzpicture}
+\end{column}
+
+% RIGHT: Coherent Narrative (Approach -> Supporting Literature -> Limitation)
+\begin{column}{0.46\textwidth}
+  \simSecHead{Approach}
+  {\scriptsize We freeze the pretrained 3-level H-JEPA as a \textbf{teacher} and train a compact \textbf{SNN student} via surrogate gradients. At training time, $\mathcal{L}_A$ aligns student predictions $\hat{z}_S^{(l)}$ to frozen teacher targets across all three horizons; at inference, only the lightweight LIF student runs.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Supporting Literature}
+  {\scriptsize
+  \textbf{\color{simNavy}SAKD (Qiu et al., 2024)} and \textbf{\color{simNavy}LaSNN (Hong et al., 2025)} show that aligning intermediate features---not just final outputs---lets SNN students reach near-ANN accuracy in as few as $T{=}4$ timesteps, enabled by \textbf{surrogate gradients (Neftci et al., 2019)}.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Limitation}
+  {\scriptsize Matching outputs and level-wise features does not automatically guarantee preserving cross-level temporal semantics if the student architecture is overly compressed, requiring careful verification of latent fidelity against the H-JEPA baseline.\par}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = ANN teacher; Cobalt (Secondary) = SNN student; Orange (Tertiary) = distillation loss bridge. Sources: Qiu et al. (2024); Hong et al. (2025); Neftci et al. (2019).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: PHASE I - METHOD B (HIERARCHICAL SPIKING WORLD MODEL)
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{3}{1}
+\simTitle{Method B keeps ANN encoders and spikes the three predictors}
+
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Illustration + Formulas
+\begin{column}{0.51\textwidth}
+  \simSecHead{Hybrid 3-Level Hierarchical Spiking World Model (H-JEPA)}
+  \begin{center}
+  \begin{tikzpicture}[
+      scale=0.84, transform shape,
+      font=\scriptsize,
+      ann/.style={rectangle, rounded corners=3pt, draw=simNavy, fill=simNavySoft, thick,
+                  minimum width=2.05cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      snn/.style={rectangle, rounded corners=3pt, draw=simBlue, fill=simBlueSoft, thick,
+                  minimum width=2.35cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      outb/.style={rectangle, rounded corners=2pt, draw=simBlue, fill=white, thick,
+                   minimum width=1.45cm, minimum height=0.56cm, align=center, inner sep=2pt},
+      arr/.style={-{Stealth[length=2mm]}, thick, draw=simBlue},
+      sarr/.style={-{Stealth[length=2mm]}, thick, draw=simOrange}
+  ]
+    % Level 3 (top - long horizon)
+    \node[font=\tiny\bfseries, text=simMuted] at (-0.95, 1.85) {L3 (Long)};
+    \node[ann] (e3) at (0.85, 1.85) {$E_3^{\mathrm{ANN}}(o_t)$};
+    \node[snn] (p3) at (4.15, 1.85) {Predictor SNN $P_3^{\mathrm{SNN}}$};
+    \node[outb] (z3) at (6.65, 1.85) {$\hat{z}_{t+\Delta_3}^{(3)}$};
+
+    % Level 2 (mid)
+    \node[font=\tiny\bfseries, text=simMuted] at (-0.95, 0.80) {L2 (Mid)};
+    \node[ann] (e2) at (0.85, 0.80) {$E_2^{\mathrm{ANN}}(o_t)$};
+    \node[snn] (p2) at (4.15, 0.80) {Predictor SNN $P_2^{\mathrm{SNN}}$};
+    \node[outb] (z2) at (6.65, 0.80) {$\hat{z}_{t+\Delta_2}^{(2)}$};
+
+    % Level 1 (short horizon)
+    \node[font=\tiny\bfseries, text=simMuted] at (-0.95, -0.25) {L1 (Short)};
+    \node[ann] (e1) at (0.85, -0.25) {$E_1^{\mathrm{ANN}}(o_t)$};
+    \node[snn] (p1) at (4.15, -0.25) {Predictor SNN $P_1^{\mathrm{SNN}}$};
+    \node[outb] (z1) at (6.65, -0.25) {$\hat{z}_{t+\Delta_1}^{(1)}$};
+
+    % Tertiary = ANN->SNN conversion interface
+    \draw[sarr] (e3) -- node[above, font=\tiny\bfseries, text=simOrange]{Spike Enc.} (p3);
+    \draw[sarr] (e2) -- node[above, font=\tiny\bfseries, text=simOrange]{Spike Enc.} (p2);
+    \draw[sarr] (e1) -- node[above, font=\tiny\bfseries, text=simOrange]{Spike Enc.} (p1);
+    \draw[arr] (p3) -- (z3);
+    \draw[arr] (p2) -- (z2);
+    \draw[arr] (p1) -- (z1);
+    % Top-down subgoal conditioning
+    \draw[arr, dashed, simNavy] (z3.south) -- (z2.north);
+    \draw[arr, dashed, simNavy] (z2.south) -- (z1.north);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.15cm}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simGrayBg, draw=simRule, text width=7.1cm, inner sep=6pt, font=\scriptsize] {%
+      \textbf{\color{simNavy}Core Equations Applied}\\[3pt]
+      $\displaystyle \hat{z}_{t+\Delta_l}^{(l)} = P_l^{\mathrm{SNN}}\!\left(E_l^{\mathrm{ANN}}(o_t),\, a_{t:t+\Delta_l}\right)$ \hfill{\tiny\color{simMuted}(Hybrid Inference)}\\[4pt]
+      $\displaystyle \mathcal{L}_{\mathrm{H\text{-}JEPA}} = \sum_{l=1}^{3}\alpha_l\,\mathcal{D}\!\left(\hat{z}_{t+\Delta_l}^{(l)},\,\operatorname{sg}(z_{t+\Delta_l}^{(l)})\right) + \beta\mathcal{R}$ \hfill{\tiny\color{simMuted}(Adaptation)}
+    };
+  \end{tikzpicture}
+\end{column}
+
+% RIGHT: Coherent Narrative
+\begin{column}{0.46\textwidth}
+  \simSecHead{Approach}
+  {\scriptsize We preserve the exact 3-level H-JEPA hierarchy: continuous encoders $E_l^{\mathrm{ANN}}$ extract clean visual latents, while temporal predictors $P_l^{\mathrm{SNN}}$ execute LIF dynamics across horizons $\Delta_1 < \Delta_2 < \Delta_3$, fine-tuned under $\mathcal{L}_{\mathrm{H\text{-}JEPA}}$.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Supporting Literature}
+  {\scriptsize
+  \textbf{\color{simNavy}H-JEPA (Zhang et al., 2026)} demonstrates that 3-level latent abstraction boosts Visual AntMaze planning from \textbf{18\% to 73\%} over flat \textbf{JEPA (Assran et al., 2023)}, making multi-scale latent preservation critical.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Limitation}
+  {\scriptsize Dense ANN encoders remain outside the spiking fabric, introducing ANN$\leftrightarrow$SNN conversion overhead and host--PL data transfer costs that cap total system-level energy savings.\par}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = ANN encoders; Cobalt (Secondary) = SNN predictors; Orange (Tertiary) = ANN-to-SNN spike interface. Sources: Zhang et al. (2026); Assran et al. (2023).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: PHASE I - METHOD C (FULLY NEUROMORPHIC H-JEPA)
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{4}{1}
+\simTitle{Method C maps the entire inference path to spikes}
+
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Illustration + Formulas
+\begin{column}{0.51\textwidth}
+  \simSecHead{End-to-End Spiking Mapping Paradigm (Karamimanesh et al., 2025)}
+  \begin{center}
+  \begin{tikzpicture}[
+      scale=0.84, transform shape,
+      font=\scriptsize,
+      io/.style={rectangle, rounded corners=2pt, draw=simNavy, fill=simNavySoft, thick,
+                 minimum width=1.25cm, minimum height=1.25cm, align=center, inner sep=3pt},
+      snn/.style={rectangle, rounded corners=3pt, draw=simBlue, fill=simBlueSoft, thick,
+                  minimum width=2.05cm, minimum height=1.25cm, align=center, inner sep=4pt},
+      bus/.style={rectangle, rounded corners=2pt, draw=simOrange, fill=simOrangeSoft, thick,
+                  minimum width=6.6cm, minimum height=0.45cm, align=center, inner sep=2pt},
+      arr/.style={-{Stealth[length=2mm]}, thick, draw=simBlue}
+  ]
+    \node[io] (in) at (0, 0.85) {Spike\\Enc.\\$o_t$};
+    \node[snn] (enc) at (2.15, 0.85) {\textbf{SNN Encoders}\\$E_1,E_2,E_3^{\mathrm{SNN}}$\\(LIF Layers)};
+    \node[snn] (pred) at (4.85, 0.85) {\textbf{SNN Predictors}\\$P_1,P_2,P_3^{\mathrm{SNN}}$\\(LIF + Action)};
+    \node[io] (dec) at (6.95, 0.85) {Spike\\Dec.\\$\hat{z}^{(l)}$};
+
+    \draw[arr, simNavy] (in) -- (enc);
+    \draw[arr] (enc) -- node[above, font=\tiny\bfseries, text=simBlue]{Spikes} (pred);
+    \draw[arr, simNavy] (pred) -- (dec);
+
+    % Tertiary = Hardware memory & routing substrate
+    \node[bus] (hw) at (3.5, -0.55) {\textbf{On-Chip Substrate:} BRAM/URAM States $\cdot$ Event-Driven AER Routing};
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thick, simOrange] (enc.south) -- (enc.south |- hw.north);
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thick, simOrange] (pred.south) -- (pred.south |- hw.north);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simGrayBg, draw=simRule, text width=7.1cm, inner sep=6pt, font=\scriptsize] {%
+      \textbf{\color{simNavy}Core Equations Applied}\\[3pt]
+      $\displaystyle z_t^{(l)} = E_l^{\mathrm{SNN}}(o_t), \qquad \hat{z}_{t+\Delta_l}^{(l)} = P_l^{\mathrm{SNN}}\!\left(z_t^{(l)},\, a_{t:t+\Delta_l}\right)$\\[4pt]
+      Every layer executes LIF updates ($\tilde{u}_i, s_i, u_i$) across $T$ steps; trained via $\mathcal{L}_{\mathrm{H\text{-}JEPA}}$.
+    };
+  \end{tikzpicture}
+\end{column}
+
+% RIGHT: Coherent Narrative
+\begin{column}{0.46\textwidth}
+  \simSecHead{Approach}
+  {\scriptsize Both encoders $E_l^{\mathrm{SNN}}$ and predictors $P_l^{\mathrm{SNN}}$ across all three hierarchy levels run as spiking networks. Continuous inputs are spike-encoded once at entry, propagated purely as sparse events, and decoded only at the output.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Supporting Literature}
+  {\scriptsize
+  Grounded in \textbf{\color{simNavy}Maass (1997)} on third-generation spiking computation, \textbf{\color{simNavy}Karamimanesh et al. (2025)} on FPGA SNN dataflow/time-multiplexed mapping, and \textbf{\color{simNavy}Xu et al. (2024, SENECA)} on event-driven sparsity vs. routing overhead.\par}
+  \vspace{0.28cm}
+
+  \simSecHead{Limitation}
+  {\scriptsize Full conversion amplifies encoding/decoding latency, multi-timestep neuron state memory pressure, and inter-level synchronization overhead, making end-to-end prediction accuracy harder to preserve.\par}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = I/O boundary; Cobalt (Secondary) = full SNN path; Orange (Tertiary) = memory/routing overhead substrate. Sources: Karamimanesh et al. (2025); Maass (1997); Xu et al. (2024).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: TEST ENVIRONMENT & BENCHMARK SCENARIOS (MUJOCO ASYMMETRIC P-LOOP)
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{5}{2}
+\simTitle{A 6\,m\,$\times$\,4\,m Asymmetric P-Loop tests all four models across five tasks}
+
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Rendered MuJoCo Environment Image + Twin Specs
+\begin{column}{0.51\textwidth}
+  \simSecHead{MuJoCo Digital Twin \& Onboard Perception (JetAuto AMR)}
+  \begin{center}
+  \vspace{-0.18cm}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, draw=simRule, line width=0.8pt, inner sep=1.5pt, fill=white] {%
+      \includegraphics[width=0.98\linewidth,height=3.85cm,keepaspectratio]{fig_test_env.png}%
+    };
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.22cm}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simGrayBg, draw=simRule, text width=6.95cm, inner sep=4.5pt, font=\fontsize{6.2pt}{7.6pt}\selectfont] {%
+      \textbf{\color{simNavy}Matched Testbed:} 6.0\,m\,$\times$\,4.0\,m corridor (1.1--1.25\,m aisles), 5.6\,m shortcut vs.\ 9.3\,m two-turn outer detour, JetAuto Mecanum dynamics ($\tau{=}0.08$\,s lag), onboard RGB $o_t$ ($64{\times}64$), goal photo $o_g$ (zero AprilTags), 5\,Hz latent NMPC + 2D LiDAR e-stop ($d_{\min}{<}0.25$\,m).
+    };
+  \end{tikzpicture}
+\end{column}
+
+% RIGHT: Brief Test Scenarios Table (T1-T5)
+\begin{column}{0.46\textwidth}
+  \simSecHead{Benchmark Scenarios (50 Closed-Loop Episodes / Model)}
+  \setlength{\aboverulesep}{1.5pt}\setlength{\belowrulesep}{1.5pt}
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.08}
+  {\fontsize{6.3pt}{7.6pt}\selectfont
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}p{4.65cm}@{}}
+    \textbf{\color{simNavy}Scenario} & \textbf{\color{simNavy}Navigation Challenge \& Pass Criterion} \\
+    \toprule
+    \textbf{\color{simBlue}T1: Blind-Corner} & Unseen Zone A $\rightarrow$ C traversal (5.6--9.3\,m) requiring multi-horizon latent stitching beyond line-of-sight. \\
+    \midrule
+    \textbf{\color{simOrange}T2: Blocked Path} & Central orange barrier closed unseen; planner must detect blockage and take the 9.3\,m outer detour. \\
+    \midrule
+    \textbf{\color{simOrange}T3: Distractor $D$} & Red capsule $D$ oscillates across Junction B ($\approx$0.6\,m/s) to test dynamic collision avoidance. \\
+    \midrule
+    \textbf{\color{simBlue}T4: Lighting Shift} & Overhead LEDs dimmed to 45\% with swapped poster hues to test photometric invariance. \\
+    \midrule
+    \textbf{\color{simNavy}T5: Yaw Drift} & Tier-2 off-center 1\,kg payload yaw bias ($+$0.28\,rad/s) testing action-dynamics robustness. \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{0.12cm}
+  {\fontsize{6.1pt}{7.5pt}\selectfont\color{simMuted}
+  \textbf{\color{simNavy}Shared Protocol:} 96 MuJoCo episodes (1,748 train / 460 val), 3-level H-JEPA ($\Delta_1{=}1,\Delta_2{=}3,\Delta_3{=}6$, $d{=}32$), LIF $T{=}4$ steps, 10 eps/task on identical seeds.\par}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = corridor twin \& Tier-2 test; Cobalt (Secondary) = static/photometric tasks (T1, T4); Orange (Tertiary) = dynamic constraints (T2, T3).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: EMPIRICAL METRICS FROM TRAINING & T1-T5 BENCHMARK TESTS
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{6}{2}
+\simTitle{Method B leads closed-loop navigation and sparsity, while Method A leads static alignment}
+
+\simSecHead{Measured Phase I Representation, Closed-Loop Control (T1--T5), and Efficiency Metrics (RTX 3050)}
+\vspace{-0.08cm}
+\setlength{\aboverulesep}{2.0pt}\setlength{\belowrulesep}{2.0pt}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+{\fontsize{6.4pt}{7.8pt}\selectfont
+\begin{tabular}{@{}p{2.95cm} r r r r r r r r r r@{}}
+  \textbf{\color{simNavy}Model ($T{=}4$ for SNN)} &
+  \textbf{\color{simNavy}MSE$\downarrow$} &
+  \textbf{\color{simNavy}Cos$\uparrow$} &
+  \textbf{\color{simNavy}NMSE$\downarrow$} &
+  \textbf{\color{simNavy}$\rho\uparrow$} &
+  \textbf{\color{simNavy}\texttt{erank}$\uparrow$} &
+  \textbf{\color{simNavy}IDM$\uparrow$} &
+  \textbf{\color{simNavy}SR\%$\uparrow$} &
+  \textbf{\color{simNavy}SPL$\uparrow$} &
+  \textbf{\color{simNavy}Spars.$\uparrow$} &
+  \textbf{\color{simNavy}Lat. (p99)} \\
+  \toprule
+  \textbf{\color{simNavy}ANN H-JEPA (Baseline)} &
+  0.0844 & 0.961 & 0.412 & 0.593 & 9.16 & 70.4\% & 10.0\% & 0.088 & 0.0\% & \textbf{0.96} (1.49)\,ms \\
+  \midrule
+  \textbf{\color{simBlue}Method A (Distilled SNN)} &
+  0.0725 & 0.966 & 0.309 & \textbf{\color{simBlue}0.838} & 8.87 & \textbf{\color{simBlue}79.9\%} & 0.0\% & 0.000 & 64.2\% & 6.48 (10.86)\,ms \\
+  \midrule
+  \textbf{\color{simBlue}Method B (Hybrid SNN)} &
+  0.1051 & 0.951 & \textbf{\color{simBlue}0.294} & 0.699 & \textbf{\color{simBlue}12.04} & 73.0\% & \textbf{\color{simBlue}44.0\%} & \textbf{\color{simBlue}0.304} & \textbf{\color{simBlue}77.7\%} & \textbf{\color{simBlue}3.43} (5.72)\,ms \\
+  \midrule
+  \textbf{\color{simOrange}Method C (End-to-End SNN)} &
+  \textbf{0.0441}* & \textbf{0.982}* & 0.672 & 0.487 & \textbf{\color{simOrange}3.32} & 69.3\% & 8.0\% & 0.060 & 70.4\% & 6.37 (10.69)\,ms \\
+  \bottomrule
+\end{tabular}}
+
+\vspace{0.16cm}
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Per-task breakdown + Collapse Diagnosis
+\begin{column}{0.49\textwidth}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simGrayBg, draw=simRule, text width=6.65cm, inner sep=5pt, font=\fontsize{6.3pt}{7.9pt}\selectfont] {%
+      \textbf{\color{simNavy}Per-Task Closed-Loop Breakdown \& Collapse Audit}\\[2.5pt]
+      $\cdot$ \textbf{\color{simBlue}Method B (Hybrid)} reaches \textbf{60\% SR} on T1 (SPL 0.348), \textbf{60\% SR} on T2 rerouting (SPL 0.531), and \textbf{90\% SR} under T4 lighting shift (SPL 0.542), with the fewest LiDAR stops (\textbf{33.5}/ep vs.\ 45.8--69.0).\\[2pt]
+      $\cdot$ \textbf{\color{simOrange}*Method C Collapse Audit:} Low raw MSE (0.0441) hides partial dimensional collapse (\texttt{erank}\,=\,3.32, probing NMSE\,=\,0.672), confirming why multi-metric auditing is mandatory.\\[2pt]
+      $\cdot$ \textbf{\color{simNavy}Stress Modes:} T3 dynamic distractor (10--20\% SR) and T5 unmodeled yaw drift (0--20\% SR) motivate longer horizons and online action adaptation.
+    };
+  \end{tikzpicture}
+\end{column}
+
+% RIGHT: Empirical Selection Takeaway
+\begin{column}{0.48\textwidth}
+  \begin{tikzpicture}
+    \node[rectangle, rounded corners=3pt, fill=simBlueSoft!60, draw=simBlue, thick, text width=6.55cm, inner sep=5pt, font=\fontsize{6.3pt}{7.9pt}\selectfont] {%
+      \textbf{\color{simNavy}Empirical Trade-Off Feeding the Phase I Selection Gate}\\[2.5pt]
+      $\cdot$ \textbf{\color{simBlue}Method B (Hybrid ANN+SNN)} wins the overall Phase I trade-off: highest latent rank (\texttt{erank}\,=\,12.04), best pose decodability (NMSE\,=\,0.294), best closed-loop SR (\textbf{44.0\%}), highest sparsity (\textbf{77.7\%}), and fastest SNN latency (\textbf{3.43\,ms}, 271.4\,inf/s).\\[2pt]
+      $\cdot$ \textbf{\color{simNavy}Method A (Distilled SNN)} leads offline cost geometry ($\rho{=}0.838$) and IDM (79.9\%) in 34\% fewer parameters (165K vs.\ 252K), yet fails closed-loop rollouts (0\% SR, 69.0 stops/ep).\\[2pt]
+      $\cdot$ \textbf{\color{simOrange}KR260 Implication:} Keeping continuous encoders while accelerating sparse 3-level SNN predictors (22.3\% active firing) gives the cleanest FPGA path.
+    };
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+
+\simFooter{Measured on NVIDIA GeForce RTX 3050 Laptop GPU (MuJoCo twin, 50 eps/model across T1--T5, $T{=}4$ LIF steps, 200-run single-frame latency). Metrics follow Thesis Table 3.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: EVALUATION METHOD WITH FLOWCHART
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{7}{2}
+\simTitle{One shared team scenario filters all three candidates before a single line of RTL is written}
+
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: Clean Decision Flowchart
+\begin{column}{0.54\textwidth}
+  \simSecHead{Phase I Evaluation \& Model Selection Flowchart}
+  \begin{center}
+  \vspace{-0.15cm}
+  \begin{tikzpicture}[
+      scale=0.61, transform shape,
+      font=\scriptsize,
+      se/.style={rectangle, rounded corners=9pt, draw=simNavy, fill=simNavy, text=white,
+                 minimum width=7.2cm, minimum height=0.58cm, align=center, inner sep=4pt},
+      pr/.style={rectangle, rounded corners=3pt, draw=simNavy, fill=white, thick,
+                 text width=6.8cm, minimum height=0.58cm, align=center, inner sep=4pt},
+      dc/.style={diamond, aspect=3.1, draw=simBlue, fill=simBlueSoft, thick,
+                 text width=3.4cm, align=center, inner sep=1pt},
+      rej/.style={rectangle, rounded corners=2pt, draw=simOrange, fill=simOrangeSoft, dashed,
+                  text width=2.3cm, minimum height=0.58cm, align=center, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, thick, draw=simNavy}
+  ]
+    \node[se] (s0) {\textbf{Start:} Pretrained H-JEPA Baseline + Methods A, B, C};
+    \node[pr, below=0.32cm of s0] (p1) {Run all models on the identical team AMR navigation scenario};
+    \node[pr, below=0.32cm of p1] (p2) {Measure Latent MSE, task success, latency (med/p99), energy/inf};
+    \node[dc, below=0.34cm of p2] (d1) {Meets baseline quality threshold?};
+    \node[rej, right=0.65cm of d1] (r1) {Reject / retune};
+    \node[dc, below=0.38cm of d1] (d2) {Fits KR260 PL \& memory limits?};
+    \node[rej, right=0.65cm of d2] (r2) {Reject / prune};
+    \node[pr, below=0.38cm of d2] (p3) {Rank feasible models on quality--latency--energy--sparsity trade-off};
+    \node[se, fill=simBlue, draw=simBlue, below=0.32cm of p3] (s1) {\textbf{Output:} One Selected Neuromorphic Model for Phase II};
+
+    \draw[arr] (s0) -- (p1);
+    \draw[arr] (p1) -- (p2);
+    \draw[arr] (p2) -- (d1);
+    \draw[arr, simOrange] (d1.east) -- node[above, font=\tiny\bfseries, text=simOrange]{No} (r1.west);
+    \draw[arr] (d1.south) -- node[right=2pt, font=\tiny\bfseries, text=simBlue]{Yes} (d2.north);
+    \draw[arr, simOrange] (d2.east) -- node[above, font=\tiny\bfseries, text=simOrange]{No} (r2.west);
+    \draw[arr] (d2.south) -- node[right=2pt, font=\tiny\bfseries, text=simBlue]{Yes} (p3.north);
+    \draw[arr] (p3) -- (s1);
+  \end{tikzpicture}
+  \end{center}
+\end{column}
+
+% RIGHT: Metrics (no timeline)
+\begin{column}{0.43\textwidth}
+  \simSecHead{Evaluation Metrics (Fair Baseline Comparison)}
+  \renewcommand{\arraystretch}{1.42}
+  {\scriptsize
+  \begin{tabular}{@{}p{2.05cm} p{4.25cm}@{}}
+    \textbf{\color{simNavy}Model quality} & Latent $\mathrm{MSE} = \frac{1}{N}\sum\|\hat{z}_n - z_n^*\|_2^2$, cosine similarity, and team task success \\
+    \hline
+    \textbf{\color{simNavy}Latency} & Per-inference median, 99th percentile, and worst-case observed latency \\
+    \hline
+    \textbf{\color{simNavy}Throughput} & $R = N/T$ completed inferences per second under identical input stream \\
+    \hline
+    \textbf{\color{simNavy}Energy / inf.} & $E_{\mathrm{inf}} \approx P_{\mathrm{avg}}/R$, separating encoding, core SNN, and I/O overhead \\
+    \hline
+    \textbf{\color{simNavy}Spike sparsity} & Active firing rate across timesteps to verify real event-driven compute savings \\
+  \end{tabular}}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = evaluation spine; Cobalt (Secondary) = decision gates \& selected model; Orange (Tertiary) = reject/retune branches.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: PHASE II - INFERENCE KERNEL COMPONENTS & FLOWCHART
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{8}{3}
+\simTitle{The KR260 splits control on Cortex-A53 from a six-module spiking kernel in Programmable Logic}
+
+% Top SIMPUL-style 5-step horizontal numbered strip (semantic colors: Navy=I/O, Cobalt=SNN, Orange=Memory)
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \num/\title/\desc/\x/\col in {
+    01/Input \& Encode/Receive $o_t$ \& encode spikes/0/simNavy,
+    02/SNN Core/Synaptic MAC + LIF + reset/2.95/simBlue,
+    03/State Memory/{Weights \& $u_i$ in BRAM/URAM}/5.90/simOrange,
+    04/Inter-Level/Sync 3-level predictions/8.85/simBlue,
+    05/Decode \& Out/Readout $\hat{z}^{(l)}$ via AXI/11.80/simNavy%
+  } {
+    \node[anchor=west, font=\normalsize\bfseries, text=\col, inner sep=0pt] at (\x, 0.30) {\num};
+    \draw[\col, line width=1.1pt] (\x, 0.06) -- (\x+2.6, 0.06);
+    \node[anchor=north west, font=\scriptsize\bfseries, text=simNavy, inner sep=0pt] at (\x, -0.02) {\title};
+    \node[anchor=north west, font=\tiny, text=simMuted, text width=2.55cm, inner sep=0pt] at (\x, -0.26) {\desc};
+  }
+\end{tikzpicture}
+
+\vspace{0.12cm}
+\begin{columns}[T,totalwidth=\textwidth]
+% LEFT: PS-PL Flowchart
+\begin{column}{0.52\textwidth}
+  \simSecHead{PS--PL Hardware Dataflow on AMD Kria KR260}
+  \begin{center}
+  \vspace{-0.18cm}
+  \begin{tikzpicture}[
+      scale=0.58, transform shape,
+      font=\scriptsize,
+      hb/.style={rectangle, rounded corners=3pt, draw=simRule, fill=simGrayBg, thick,
+                 minimum width=9.6cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      psb/.style={rectangle, rounded corners=3pt, draw=simNavy, fill=simNavy, text=white,
+                  minimum width=9.6cm, minimum height=0.68cm, align=center, inner sep=3pt},
+      plm/.style={rectangle, rounded corners=3pt, draw=simBlue, fill=white, thick,
+                  text width=5.6cm, minimum height=0.62cm, align=center, inner sep=3pt},
+      memb/.style={rectangle, rounded corners=3pt, draw=simOrange, fill=simOrangeSoft, thick,
+                   text width=2.55cm, minimum height=1.85cm, align=center, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, thick, draw=simNavy},
+      biarr/.style={{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thick, draw=simBlue}
+  ]
+    \node[plm] (enc) at (-1.75, 0) {\textbf{1--2. Input Interface \& Spike Encoding}};
+    \node[plm, below=0.28cm of enc] (core) {\textbf{3. SNN Computational Core} (LIF + Reset)};
+    \node[plm, below=0.28cm of core] (inter) {\textbf{5. Inter-Level Processing} (3-Level Flow)};
+    \node[plm, below=0.28cm of inter] (dec) {\textbf{6. Output Decoding \& Output Interface}};
+    \node[memb, right=0.65cm of $(core.east)!0.5!(inter.east)$] (mem)
+      {\textbf{4. Neuron State\\\& Weight Mem}\\[3pt]Register $\cdot$ BRAM\\URAM $\cdot$ DDR4};
+    \node[font=\scriptsize\bfseries, text=simBlue, anchor=south] (hdr) at (0, 0.45) {Programmable Logic (PL) -- SNN Accelerator};
+    \begin{scope}[on background layer]
+      \node[rectangle, rounded corners=4pt, draw=simBlue, dashed, fill=simBlueSoft!45, inner sep=7pt,
+            fit=(hdr)(enc)(core)(inter)(dec)(mem)] (pl) {};
+    \end{scope}
+    \node[psb, above=0.55cm of pl.north] (ps) {\textbf{Processing System (PS -- ARM Cortex-A53):} Config $\cdot$ Orchestration $\cdot$ Host I/O};
+    \node[hb, below=0.45cm of pl.south] (out) {\textbf{Inference Output:} $\hat{z}^{(l)}$, Latency, Power \& Utilization Logs};
+
+    \draw[biarr] (ps.south) -- node[right=3pt, font=\tiny\bfseries, text=simBlue]{AXI Interface} (pl.north);
+    \draw[arr] (enc) -- (core);
+    \draw[arr] (core) -- (inter);
+    \draw[arr] (inter) -- (dec);
+    \draw[biarr, simOrange] (core.east) -- (core.east -| mem.west);
+    \draw[biarr, simOrange] (inter.east) -- (inter.east -| mem.west);
+    \draw[arr] (pl.south) -- (out.north);
+  \end{tikzpicture}
+  \end{center}
+\end{column}
+
+% RIGHT: Kernel Components & Toolchain
+\begin{column}{0.45\textwidth}
+  \simSecHead{KR260 Resource Envelope \& Toolchain}
+  \renewcommand{\arraystretch}{1.22}
+  {\scriptsize
+  \begin{tabular}{@{}p{2.15cm} p{4.3cm}@{}}
+    \textbf{\color{simNavy}Target Platform} & Zynq UltraScale+ XCK26 (256K logic cells, 144 BRAM, 64 URAM, 1.2K DSP, 4 GB DDR4) \\
+    \hline
+    \textbf{\color{simNavy}RTL \& Sim} & SystemVerilog datapath + bit-accurate fixed-point testbenches vs. Python reference \\
+    \hline
+    \textbf{\color{simNavy}Synthesis} & AMD Vivado Design Suite (timing closure, LUT/FF/BRAM/URAM/DSP, power reports) \\
+    \hline
+    \textbf{\color{simNavy}Baseline Rule} & Functional correctness on KR260 verified first before hardware optimization \\
+  \end{tabular}}
+\end{column}
+\end{columns}
+
+\simFooter{Color key: Navy (Primary) = PS control \& I/O; Cobalt (Secondary) = PL spiking kernel; Orange (Tertiary) = memory hierarchy. Sources: AMD UG1092 (2024).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: EVALUATING THE 4 OPTIMIZATION ASPECTS & SETTINGS
+% ==============================================================================
+\begin{frame}[plain,t]
+\simHeader{9}{4}
+\simTitle{Four hardware levers are ablated individually first, then combined into a Pareto-optimal KR260 build}
+
+\simSecHead{Per-Metric Evaluation Settings and Literature-Grounded Expected Results}
+\vspace{-0.06cm}
+\setlength{\aboverulesep}{2.2pt}\setlength{\belowrulesep}{2.2pt}
+\renewcommand{\arraystretch}{1.08}
+{\fontsize{6.6pt}{8.2pt}\selectfont
+\begin{tabular}{@{}p{2.05cm} p{2.25cm} p{4.85cm} p{4.55cm}@{}}
+  \textbf{\color{simNavy}Aspect} & \textbf{\color{simNavy}Metric} & \textbf{\color{simNavy}Experimental Settings} & \textbf{\color{simNavy}Expected Result \& Basis} \\
+  \toprule
+  \textbf{\color{simBlue}1. Quantization} &
+  Model quality &
+  $\cdot$ Weights: signed 8-bit (explore 4-bit) \newline
+  $\cdot$ Membrane $u_i$: 8--16-bit fixed-point $Q(x)$ &
+  \textbf{\color{simBlue}$\le$ 1--2\%} quality drop vs. FP32 SNN \textit{(Karamimanesh et al., 2025)}. \\
+  \cmidrule{2-4}
+  & Weight memory &
+  $\cdot$ Compare 8-bit / 4-bit vs. FP32 baseline \newline
+  $\cdot$ Track DSP \& BRAM reduction per layer &
+  \textbf{\color{simBlue}$\ge$ 4$\times$} smaller weight footprint with lower DSP usage. \\
+  \midrule
+  \textbf{\color{simBlue}2. Pipelining} &
+  Latency \& throughput &
+  $\cdot$ Split MAC $\rightarrow$ LIF $\rightarrow$ spike $\rightarrow$ state \newline
+  $\cdot$ Target PL clock: 100--150 MHz &
+  \textbf{\color{simBlue}$II = 1$} cycle core; latency \textbf{$\le$ 20--33 ms} ($\ge$ 30--50 Hz AMR rate). \\
+  \cmidrule{2-4}
+  & Logic utilization &
+  $\cdot$ Spatial vs. time-multiplexed PEs \newline
+  $\cdot$ Synthesize for XCK26 (Vivado) &
+  LUT / FF / DSP \textbf{\color{simBlue}$<$ 75\%} of KR260 with positive WNS timing closure \textit{(AMD, 2024)}. \\
+  \midrule
+  \textbf{\color{simOrange}3. Memory Hierarchy} &
+  On-chip residency &
+  $\cdot$ Hot neuron states in Registers \newline
+  $\cdot$ Active weights/states in BRAM / URAM \newline
+  $\cdot$ Overflow only in external DDR4 &
+  \textbf{\color{simOrange}$\ge$ 90\%} active accesses on-chip ($\le$ 144 BRAM, $\le$ 64 URAM), avoiding $>100\times$ DRAM energy \textit{(Horowitz, 2014)}. \\
+  \midrule
+  \textbf{\color{simOrange}4. Power Management} &
+  PL power \& energy / inf. &
+  $\cdot$ Spike-sparsity clock enable \newline
+  $\cdot$ Idle datapath gating + clock scaling \newline
+  $\cdot$ Separate PL power vs. full board &
+  PL power \textbf{\color{simOrange}$<$ 5 W}; energy/inf \textbf{\color{simOrange}$-$20\% to $-$30\%} vs. ungated FPGA baseline \textit{(Xu et al., 2024)}. \\
+  \bottomrule
+\end{tabular}}
+
+\simFooter{Each lever is ablated individually on the shared scenario before combined Pareto tuning. Sources: Karamimanesh (2025); AMD (2024); Horowitz (2014); Xu (2024).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: THANK YOU SLIDE (SIMPUL DEEP NAVY GRADIENT)
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \shade[left color=simNavyDark, right color=simBlue!80!simNavy]
+    (current page.south west) rectangle (current page.north east);
+
+  % Main title
+  \node[font=\fontsize{44pt}{48pt}\selectfont\bfseries, text=white] at ([yshift=0.95cm]current page.center) {THANK YOU};
+  % Subtitle with Orange accent (echoing SIMPUL Slide 12)
+  \node[font=\fontsize{18pt}{22pt}\selectfont\bfseries, text=white] at ([yshift=-0.35cm]current page.center)
+    {Neuromorphic \textcolor{simOrange}{H-JEPA} on AMD Kria KR260};
+
+  % Presenter info
+  \node[font=\small, text=white!80] at ([yshift=-1.35cm]current page.center)
+    {Brian A. Hadian $\cdot$ 13523048 $\cdot$ IF4091 Proposal Tugas Akhir Capstone};
+
+  % Bottom ITB logo badge
+  \node[fill=white, rounded corners=4pt, inner sep=4pt] at ([yshift=1.15cm]current page.south) {%
+    \IfFileExists{logo-itb.jpg}{\includegraphics[height=0.95cm]{logo-itb.jpg}}{\scriptsize ITB}%
+  };
+\end{tikzpicture}
+\end{frame}
+
+\end{document}
