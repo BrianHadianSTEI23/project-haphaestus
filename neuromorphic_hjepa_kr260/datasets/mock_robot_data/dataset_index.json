@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "dt_s": 0.02,
+  "scenarios": [
+    {
+      "name": "scenario_A_straight",
+      "metadata_path": "datasets/mock_robot_data/scenario_A_straight.json",
+      "images_path": "datasets/mock_robot_data/scenario_A_straight_images.npy",
+      "num_steps": 12
+    },
+    {
+      "name": "scenario_B_lateral",
+      "metadata_path": "datasets/mock_robot_data/scenario_B_lateral.json",
+      "images_path": "datasets/mock_robot_data/scenario_B_lateral_images.npy",
+      "num_steps": 12
+    },
+    {
+      "name": "scenario_C_rotation",
+      "metadata_path": "datasets/mock_robot_data/scenario_C_rotation.json",
+      "images_path": "datasets/mock_robot_data/scenario_C_rotation_images.npy",
+      "num_steps": 12
+    },
+    {
+      "name": "scenario_D_diagonal",
+      "metadata_path": "datasets/mock_robot_data/scenario_D_diagonal.json",
+      "images_path": "datasets/mock_robot_data/scenario_D_diagonal_images.npy",
+      "num_steps": 12
+    },
+    {
+      "name": "scenario_E_disturbance",
+      "metadata_path": "datasets/mock_robot_data/scenario_E_disturbance.json",
+      "images_path": "datasets/mock_robot_data/scenario_E_disturbance_images.npy",
+      "num_steps": 12
+    },
+    {
+      "name": "scenario_F_transition",
+      "metadata_path": "datasets/mock_robot_data/scenario_F_transition.json",
+      "images_path": "datasets/mock_robot_data/scenario_F_transition_images.npy",
+      "num_steps": 12
+    }
+  ]
+}

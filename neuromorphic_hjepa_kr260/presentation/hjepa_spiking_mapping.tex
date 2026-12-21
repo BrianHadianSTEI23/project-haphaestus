@@ -1,0 +1,662 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ==============================================================================
+% Editorial Theme Inspired by SIMPUL_Pitch_Draft5.pdf
+% Clean white canvas, Inter sans-serif typography, DeepNavy / RoyalBlue /
+% SignalOrange palette, hairline rules, and top section-tab navigation.
+% ==============================================================================
+\usetheme{default}
+\usefonttheme{professionalfonts}
+
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{inter}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, backgrounds}
+
+% Palette matched to SIMPUL_Pitch_Draft5.pdf
+\definecolor{DeepNavy}{RGB}{10, 36, 99}
+\definecolor{RoyalBlue}{RGB}{15, 95, 166}
+\definecolor{SignalOrange}{RGB}{232, 93, 4}
+\definecolor{InkDark}{RGB}{32, 38, 46}
+\definecolor{MutedGray}{RGB}{108, 118, 132}
+\definecolor{SoftTint}{RGB}{244, 246, 249}
+\definecolor{RuleGray}{RGB}{216, 223, 232}
+\definecolor{TealBox}{RGB}{18, 116, 117}
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=InkDark}
+\setbeamercolor{structure}{fg=DeepNavy}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+
+% Reusable Top Header Bar pinned cleanly via overlay (exact SIMPUL_Pitch_Draft5 style)
+% #1 = slide num, #2 = active tab (1..4), #3 = action headline
+\newcommand{\SlideHeader}[3]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \coordinate (tl) at ($(current page.north west)+(0.55cm, -0.52cm)$);
+        \node[anchor=west, inner sep=0pt, font=\scriptsize\bfseries, text=DeepNavy] at ($(tl)+(0, 0.16)$) {#1};
+        \node[anchor=west, inner sep=0pt, font=\scriptsize\bfseries, text=DeepNavy] at ($(tl)+(0.55, 0.16)$) {H-JEPA SNN};
+        \node[anchor=west, inner sep=0pt, font=\scriptsize, text=MutedGray] at ($(tl)+(2.35, 0.16)$) {AMD Kria KR260};
+
+        \def\tabxA{9.10}\def\tabxB{10.90}\def\tabxC{12.40}\def\tabxD{14.05}
+        \def\colA{MutedGray}\def\colB{MutedGray}\def\colC{MutedGray}\def\colD{MutedGray}
+        \ifnum#2=1 \def\colA{RoyalBlue}\fi
+        \ifnum#2=2 \def\colB{RoyalBlue}\fi
+        \ifnum#2=3 \def\colC{RoyalBlue}\fi
+        \ifnum#2=4 \def\colD{RoyalBlue}\fi
+
+        \node[anchor=center, inner sep=0pt, font=\scriptsize, text=\colA] at ($(tl)+(\tabxA, 0.16)$) {\ifnum#2=1\textbf{Architecture}\else Architecture\fi};
+        \node[anchor=center, inner sep=0pt, font=\scriptsize, text=\colB] at ($(tl)+(\tabxB, 0.16)$) {\ifnum#2=2\textbf{Mapping}\else Mapping\fi};
+        \node[anchor=center, inner sep=0pt, font=\scriptsize, text=\colC] at ($(tl)+(\tabxC, 0.16)$) {\ifnum#2=3\textbf{Formulas}\else Formulas\fi};
+        \node[anchor=center, inner sep=0pt, font=\scriptsize, text=\colD] at ($(tl)+(\tabxD, 0.16)$) {\ifnum#2=4\textbf{Testing \& Next}\else Testing \& Next\fi};
+
+        \draw[RuleGray, line width=0.55pt] (tl) -- ($(tl)+(14.9, 0)$);
+        \ifnum#2=1 \draw[RoyalBlue, line width=1.8pt] ($(tl)+(\tabxA-0.75, 0)$) -- ($(tl)+(\tabxA+0.75, 0)$); \fi
+        \ifnum#2=2 \draw[RoyalBlue, line width=1.8pt] ($(tl)+(\tabxB-0.62, 0)$) -- ($(tl)+(\tabxB+0.62, 0)$); \fi
+        \ifnum#2=3 \draw[RoyalBlue, line width=1.8pt] ($(tl)+(\tabxC-0.62, 0)$) -- ($(tl)+(\tabxC+0.62, 0)$); \fi
+        \ifnum#2=4 \draw[RoyalBlue, line width=1.8pt] ($(tl)+(\tabxD-0.85, 0)$) -- ($(tl)+(\tabxD+0.85, 0)$); \fi
+    \end{tikzpicture}%
+    \vspace*{0.42cm}\par
+    {\fontsize{13.0}{15.0}\selectfont\bfseries\color{DeepNavy}\raggedright #3\par}%
+    \vspace{0.14cm}%
+}
+
+% Reusable Bottom Footnote Line pinned cleanly at page bottom via overlay
+\newcommand{\SlideFooter}[1]{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \coordinate (bl) at ($(current page.south west)+(0.55cm, 0.42cm)$);
+        \draw[RuleGray, line width=0.4pt] (bl) -- ($(bl)+(14.9, 0)$);
+        \node[anchor=north west, inner sep=0pt, font=\fontsize{5.4}{6.5}\selectfont, text=MutedGray, text width=14.9cm] at ($(bl)+(0, -0.06)$) {#1};
+    \end{tikzpicture}%
+}
+
+% ==============================================================================
+% Shared TikZ styles for H-JEPA diagram (reused consistently on Slides 2, 3, 5)
+% ==============================================================================
+\tikzset{
+    hjnode/.style={draw=DeepNavy!75, fill=SoftTint, line width=0.6pt, rounded corners=1.5pt,
+                   align=center, font=\fontsize{6.2}{7.2}\selectfont, inner sep=2.5pt, minimum height=0.46cm},
+    hjaccent/.style={draw=RoyalBlue, fill=RoyalBlue!8, line width=0.7pt, rounded corners=1.5pt,
+                     align=center, font=\fontsize{6.2}{7.2}\selectfont, inner sep=2.5pt, minimum height=0.46cm},
+    hjhost/.style={draw=MutedGray, fill=white, dashed, line width=0.6pt, rounded corners=1.5pt,
+                   align=center, font=\fontsize{6.2}{7.2}\selectfont, inner sep=2.5pt, minimum height=0.42cm, text=MutedGray},
+    hjarr/.style={-{Stealth[scale=0.65]}, line width=0.65pt, color=DeepNavy!80},
+    bboxA/.style={draw=RoyalBlue, dashed, line width=1.05pt, rounded corners=2pt, inner sep=3.5pt},
+    bboxB/.style={draw=SignalOrange, dashed, line width=1.05pt, rounded corners=2pt, inner sep=3.5pt},
+    bboxC/.style={draw=DeepNavy, dashed, line width=1.05pt, rounded corners=2pt, inner sep=3.5pt},
+    bboxD/.style={draw=TealBox, dashed, line width=1.05pt, rounded corners=2pt, inner sep=3.5pt},
+    bboxE/.style={draw=MutedGray, dotted, line width=0.95pt, rounded corners=2pt, inner sep=3.5pt},
+    tag/.style={font=\fontsize{5.8}{6.5}\selectfont\bfseries, inner sep=1.6pt, rounded corners=1pt, text=white}
+}
+
+% Exact reusable H-JEPA reference diagram centered at x=0 (width ~ 7.3cm unscaled)
+\newcommand{\DrawHJEPAArch}{%
+    \node[hjnode, minimum width=5.1cm] (inif) at (0, 0) {\textbf{Input Interface} (RGB, Proprioception, Actions)};
+
+    \node[hjaccent, minimum width=1.95cm] (vis) at (-2.45, -1.05) {\textbf{Visual SNN}\\Encoder};
+    \node[hjaccent, minimum width=1.95cm] (pro) at ( 0.00, -1.05) {\textbf{LIF MLP}\\Proprio Enc.};
+    \node[hjaccent, minimum width=1.95cm] (act) at ( 2.45, -1.05) {\textbf{Action SNN}\\Encoder};
+
+    \node[hjnode, minimum width=3.5cm] (fus) at (-0.65, -2.05) {\textbf{Latent Fusion} ($z_v, z_p \to z^{(1)}$)};
+
+    \node[hjaccent, minimum width=2.95cm] (l1) at (-1.85, -3.35) {\textbf{Level 1 (Fast, $s_1=1$)}\\State + Action Enc.\\Causal Predictor $\to \hat{z}^{(1)}$};
+    \node[hjaccent, minimum width=2.95cm] (l2) at ( 1.85, -3.35) {\textbf{Level 2 (Slow, $s_2=2$)}\\State + Macro-Act Enc.\\Causal Predictor $\to \hat{z}^{(2)}$};
+
+    \node[hjnode, minimum width=4.2cm] (read) at (0, -4.65) {\textbf{Latent Readout \& Output Interface}};
+    \node[hjhost, minimum width=5.6cm] (host) at (0, -5.50) {\textbf{Host Planner} (PS) $\rightarrow$ \textbf{Safety Controller} $\rightarrow$ \textbf{Robot}};
+
+    \draw[hjarr] (inif.south) -- ++(0,-0.16) -| (vis.north);
+    \draw[hjarr] (inif.south) -- (pro.north);
+    \draw[hjarr] (inif.south) -- ++(0,-0.16) -| (act.north);
+    \draw[hjarr] (vis.south) |- (fus.west);
+    \draw[hjarr] (pro.south) -- (pro.south |- fus.north);
+    \draw[hjarr] (fus.south) -- ++(0,-0.16) -| (l1.north);
+    \draw[hjarr] (fus.south) -- ++(0,-0.16) -| ($(l2.north)+(-0.35,0)$);
+    \draw[hjarr] (act.south) -- ++(0,-1.40) -| ($(l2.north)+(0.55,0)$);
+    \draw[hjarr] (act.south) -- ++(0,-1.40) -| ($(l1.north)+(0.75,0)$);
+    \draw[hjarr] (l1.south) |- (read.west);
+    \draw[hjarr] (l2.south) |- (read.east);
+    \draw[hjarr, dashed, MutedGray] (read.south) -- (host.north);
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: Title Slide (SIMPUL_Pitch_Draft5.pdf style)
+% ==============================================================================
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        % Minimalist geometric spiking hierarchy motif on the right
+        \begin{scope}[shift={($(current page.east)+(-3.1cm, 0.05cm)$)}, scale=0.92]
+            \draw[DeepNavy, line width=4.5pt, line cap=round] (-1.8, 2.8) -- (0.2, 0.8) -- (2.2, 2.8);
+            \draw[RoyalBlue, line width=4.0pt, line cap=round] (-1.8, 1.3) -- (0.2, -0.7) -- (2.2, 1.3);
+            \draw[SignalOrange, line width=4.5pt, line cap=round] (-1.8, -0.3) -- (0.2, -2.3) -- (2.2, -0.3);
+            \draw[DeepNavy!25, line width=1.4pt] (-2.2, -3.15) -- (2.4, -3.15);
+            \foreach \x/\h/\col in {-1.6/0.55/DeepNavy, -1.0/0.85/RoyalBlue, -0.3/0.45/DeepNavy, 0.3/1.05/SignalOrange, 1.0/0.75/RoyalBlue, 1.7/0.95/SignalOrange} {
+                \draw[\col, line width=2.4pt, line cap=round] (\x, -3.15) -- (\x, -3.15+\h);
+            }
+            \foreach \x/\y/\col in {0.2/0.8/DeepNavy, 0.2/-0.7/RoyalBlue, 0.2/-2.3/SignalOrange, -1.0/2.0/DeepNavy, 1.4/2.0/DeepNavy, -1.0/0.5/RoyalBlue, 1.4/0.5/RoyalBlue} {
+                \fill[white] (\x, \y) circle (5.5pt);
+                \draw[\col, line width=2.2pt] (\x, \y) circle (5.5pt);
+            }
+        \end{scope}
+
+        % Left editorial text block (non-overlapping, crisp hierarchy)
+        \node[anchor=north west, inner sep=0pt, font=\scriptsize\bfseries, text=RoyalBlue]
+            at ($(current page.north west)+(0.9cm, -0.95cm)$) {PROJECT HEPHAESTUS \quad|\quad AMD KRIA KR260};
+
+        \node[anchor=north west, inner sep=0pt, text width=9.8cm, align=left,
+              font=\fontsize{21}{25}\selectfont\bfseries, text=DeepNavy]
+            at ($(current page.north west)+(0.9cm, -1.55cm)$)
+            {\hyphenpenalty=10000 Architecture and Mapping of H-JEPA Using Spiking Modelling};
+
+        \node[anchor=north west, inner sep=0pt, text width=10.0cm, align=left,
+              font=\fontsize{10.2}{13.0}\selectfont, text=RoyalBlue]
+            at ($(current page.north west)+(0.9cm, -4.42cm)$)
+            {Fixed-point SystemVerilog inference core on Kria KR260};
+
+        \node[anchor=north west, inner sep=0pt, text width=9.4cm, align=left,
+              font=\fontsize{8.8}{12.5}\selectfont, text=InkDark]
+            at ($(current page.north west)+(0.9cm, -5.05cm)$)
+            {A two-level hierarchical spiking world model predicts future robot states in latent space using LIF and ALIF neurons, binary spike attention, and dual-buffer rollout memory on FPGA programmable logic.};
+
+        % Bottom metadata hairline
+        \draw[DeepNavy!50, line width=0.6pt] ($(current page.south west)+(0.9cm, 1.50cm)$) -- ($(current page.south west)+(10.2cm, 1.50cm)$);
+        \node[anchor=north west, inner sep=0pt, font=\small\bfseries, text=DeepNavy]
+            at ($(current page.south west)+(0.9cm, 1.32cm)$) {Neuromorphic Hardware Architecture};
+        \node[anchor=north west, inner sep=0pt, font=\scriptsize, text=MutedGray]
+            at ($(current page.south west)+(0.9cm, 0.88cm)$)
+            {Target: AMD Kria KR260 (\texttt{xck26-sfvc784-2LV-c}) @ 100\,MHz \quad|\quad Inference-Only RTL Prototype};
+    \end{tikzpicture}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: Architecture of H-JEPA
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{2}{1}{H-JEPA predicts future states in latent space across fast and slow levels}
+
+    \vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.84, transform shape]
+                \DrawHJEPAArch
+            \end{tikzpicture}
+        \end{column}
+        \hfill
+        \begin{column}{0.46\textwidth}
+            {\scriptsize\bfseries\color{DeepNavy}How the architecture works\par}
+            \vspace{0.08cm}
+            \setlength{\tabcolsep}{3.5pt}
+            \renewcommand{\arraystretch}{1.15}
+            \fontsize{6.8}{8.6}\selectfont
+            \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.80cm}>{\raggedright\arraybackslash}p{4.70cm}@{}}
+                \toprule[0.8pt]
+                \textbf{\color{DeepNavy}Latent space} & Predicts compact state embeddings $\hat{z}_{t+1}$ instead of reconstructing raw RGB pixels. \\
+                \arrayrulecolor{RuleGray}\midrule
+                \textbf{\color{DeepNavy}Multimodal} & Visual, proprioceptive, and commanded action streams are encoded separately before fusion. \\
+                \midrule
+                \textbf{\color{DeepNavy}Two timescales} & Level 1 predicts fine steps ($s_1=1$); Level 2 runs slower ($s_2=2$) over macro-actions. Extensible to Level 3 ($s_3=4$). \\
+                \midrule
+                \textbf{\color{DeepNavy}Causal rollout} & Each predictor conditions only on past states and actions ($j \le i$) to roll out horizon $H$. \\
+                \midrule
+                \textbf{\color{DeepNavy}Host split} & World-model inference runs on FPGA; motion planning and safety control stay on the host processor. \\
+                \arrayrulecolor{DeepNavy}\bottomrule[0.6pt]
+            \end{tabular}
+        \end{column}
+    \end{columns}
+
+    \SlideFooter{Reference architecture for inference-only neuromorphic H-JEPA on AMD Kria KR260. Training components (backprop, BPTT, SIGReg, optimizers) are excluded.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: Current Model in Verilog Referencing H-JEPA (Copied + Bounding Boxes)
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{3}{2}{Each H-JEPA stage maps directly onto modular SystemVerilog engines}
+
+    \vspace{0.02cm}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tikzpicture}
+        % Left: Exact copy of H-JEPA diagram from Slide 2 with color-coded bounding boxes
+        \begin{scope}[scale=0.88, transform shape]
+            \DrawHJEPAArch
+
+            \begin{scope}[on background layer]
+                \node[bboxA, fit=(inif)(vis)(pro)(act)] (boxA) {};
+                \node[bboxB, fit=(fus)] (boxB) {};
+                \node[bboxC, fit=(l1)] (boxC) {};
+                \node[bboxD, fit=(l2)] (boxD) {};
+                \node[bboxE, fit=(read)(host)] (boxE) {};
+            \end{scope}
+
+            \node[tag, fill=RoyalBlue, anchor=north west]    at (boxA.north west) {A};
+            \node[tag, fill=SignalOrange, anchor=north west] at (boxB.north west) {B};
+            \node[tag, fill=DeepNavy, anchor=north west]     at (boxC.north west) {C};
+            \node[tag, fill=TealBox, anchor=north west]      at (boxD.north west) {D};
+            \node[tag, fill=MutedGray, anchor=north west]    at (boxE.north west) {E};
+        \end{scope}
+
+        % Right: Verilog module mapping cards chained cleanly with zero overlap
+        \node[anchor=north west, draw=RoyalBlue, fill=SoftTint, line width=0.7pt, rounded corners=1.5pt,
+              text width=7.5cm, align=left, inner sep=2.8pt, font=\fontsize{6.2}{7.6}\selectfont] (mapA) at (4.15, 0.30)
+            {\textbf{\color{RoyalBlue}[A] Input \& Sensory Encoders}\\
+             \texttt{input\_controller.sv} (AXI4-Stream 777w) $\to$ \texttt{input\_encoder.sv}, \texttt{spiking\_visual\_encoder.sv} ($32^2\!\times\!3\!\to\!64\!\times\!16\!\to\!8$), \texttt{proprio\_encoder.sv} ($13\!\to\!16\!\to\!8$), \texttt{primitive\_action\_encoder.sv} ($3\!\to\!8\!\to\!8$).};
+
+        \node[below=0.10cm of mapA, draw=SignalOrange, fill=SoftTint, line width=0.7pt, rounded corners=1.5pt,
+              text width=7.5cm, align=left, inner sep=2.8pt, font=\fontsize{6.2}{7.6}\selectfont] (mapB)
+            {\textbf{\color{SignalOrange}[B] Multimodal Latent Fusion}\\
+             \texttt{latent\_fusion.sv}: concatenates $[z_v, z_p]\!\in\!\mathbb{R}^{16}$ with elaboration-time dimension check, then 1-layer LIF projection $\to z^{(1)}\!\in\!\mathbb{R}^8$.};
+
+        \node[below=0.10cm of mapB, draw=DeepNavy, fill=SoftTint, line width=0.7pt, rounded corners=1.5pt,
+              text width=7.5cm, align=left, inner sep=2.8pt, font=\fontsize{6.2}{7.6}\selectfont] (mapC)
+            {\textbf{\color{DeepNavy}[C] Level 1 Fast Pathway (Stride $s_1=1$)}\\
+             \texttt{temporal\_memory.sv} (L1, $N\!\le\!4$) + \texttt{spiking\_predictor.sv} (\texttt{pred\_l1\_*} weights, causal binary attention, action current modulation, rollout $H$).};
+
+        \node[below=0.10cm of mapC, draw=TealBox, fill=SoftTint, line width=0.7pt, rounded corners=1.5pt,
+              text width=7.5cm, align=left, inner sep=2.8pt, font=\fontsize{6.2}{7.6}\selectfont] (mapD)
+            {\textbf{\color{TealBox}[D] Level 2 Slow Pathway (Stride $s_2=2$)}\\
+             \texttt{hierarchical\_state\_encoder.sv} (stride-2 LIF MLP) + \texttt{macro\_action\_encoder.sv} (recurrent ALIF, $K\!=\!2$) + L2 \texttt{temporal\_memory} \& \texttt{spiking\_predictor} (\texttt{pred\_l2\_*}).};
+
+        \node[below=0.10cm of mapD, draw=MutedGray, fill=white, dashed, line width=0.7pt, rounded corners=1.5pt,
+              text width=7.5cm, align=left, inner sep=2.8pt, font=\fontsize{6.2}{7.6}\selectfont] (mapE)
+            {\textbf{\color{MutedGray}[E] Output Interface \& Host Split}\\
+             \texttt{output\_controller.sv} streams 37 words over AXI4-Stream. Host planner \& safety controller run on KR260 ARM Cortex-A53 PS (not in RTL).};
+
+        % Clean non-clashing connectors
+        \draw[-{Stealth[scale=0.65]}, RoyalBlue, line width=0.8pt]    (boxA.east) -- ++(0.32,0) |- (mapA.west);
+        \draw[-{Stealth[scale=0.65]}, SignalOrange, line width=0.8pt] (boxB.east) -- ++(0.55,0) |- (mapB.west);
+        \draw[-{Stealth[scale=0.65]}, DeepNavy, line width=0.8pt]     ($(boxC.south)+(-0.1,0)$) -- ++(0,-0.15) -| (3.55,0 |- mapC.west) -- (mapC.west);
+        \draw[-{Stealth[scale=0.65]}, TealBox, line width=0.8pt]      (boxD.east) -- ++(0.45,0) |- (mapD.west);
+        \draw[-{Stealth[scale=0.65]}, MutedGray, dashed, line width=0.8pt] (boxE.east) -- ++(0.35,0) |- (mapE.west);
+    \end{tikzpicture}%
+    }
+
+    \SlideFooter{Configuration A RTL: 28 SystemVerilog files, 5,944 Q4.12 parameters (11.89\,KB). Level 2 recurrent ALIF macro-action and action current modulation are proposed spiking replacements.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: Detailed Verilog Block Diagram (How It Is Implemented)
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{4}{2}{Inside \texttt{hjepa\_snn\_top.sv}: time-multiplexed engines with AXI and BRAM}
+
+    \vspace{0.12cm}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        blk/.style={draw=DeepNavy, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+                    align=center, font=\fontsize{6.2}{7.3}\selectfont, inner sep=3pt},
+        core/.style={draw=RoyalBlue, fill=RoyalBlue!7, line width=0.7pt, rounded corners=1.5pt,
+                     align=center, font=\fontsize{6.2}{7.3}\selectfont, inner sep=3pt},
+        ctrl/.style={draw=SignalOrange, fill=SignalOrange!8, line width=0.75pt, rounded corners=1.5pt,
+                     align=center, font=\fontsize{6.2}{7.3}\selectfont, inner sep=3pt},
+        mem/.style={draw=TealBox, fill=TealBox!8, line width=0.65pt, rounded corners=1.5pt,
+                    align=center, font=\fontsize{6.0}{7.0}\selectfont, inner sep=2.5pt},
+        ar/.style={-{Stealth[scale=0.65]}, line width=0.68pt, color=DeepNavy}
+    ]
+        % Top Control Plane
+        \node[ctrl, minimum width=5.2cm, minimum height=0.86cm] (axi) at (2.8, 0)
+            {\textbf{\texttt{axi\_control.sv}} (AXI4-Lite Slave)\\\texttt{0x00..0x3C}: CTRL, $T$, $H$, stride, leak, $V_{\text{th}}$\\ALIF params, \texttt{PARAM\_LOAD}, \texttt{PERF\_CYC\_*}};
+
+        \node[ctrl, minimum width=5.4cm, minimum height=0.86cm] (hctrl) at (10.3, 0)
+            {\textbf{\texttt{hierarchy\_controller.sv}} (Master FSM)\\Schedules parallel sensory $\to$ fusion $\to$ L1 rollout $\to$ L2\\Instruments cycle counters; drives \texttt{busy/done}};
+
+        % Input Stream Controller
+        \node[blk, minimum width=2.45cm, minimum height=2.65cm] (inctrl) at (0.3, -2.55)
+            {\textbf{\texttt{input\_}}\\\textbf{\texttt{controller.sv}}\\[2pt]AXI4-Stream\\777 words/frame\\(768 img + 7 pro\\+ 2 act)\\[2pt]\texttt{TLAST} guard\\blocks partial\\frames};
+
+        % Sensory Encoders (Parallel)
+        \node[core, minimum width=4.45cm, minimum height=1.18cm] (vis) at (4.35, -1.78)
+            {\textbf{\texttt{spiking\_visual\_encoder.sv}}\\
+             \texttt{input\_encoder} (rate) $\to$ \texttt{spiking\_patch\_embedding}\\
+             $\to$ \texttt{spiking\_attention} (64$\times$16) $\to$ \texttt{spiking\_mlp}\\
+             \color{TealBox}\textit{10 BRAMs: membranes, skip, attn\_out, weights}};
+
+        \node[core, minimum width=2.05cm, minimum height=0.92cm] (pro) at (3.15, -3.15)
+            {\textbf{\texttt{proprio\_}}\\\textbf{\texttt{encoder.sv}}\\13$\to$16$\to$8\\\texttt{spiking\_mlp}};
+
+        \node[core, minimum width=2.05cm, minimum height=0.92cm] (act) at (5.55, -3.15)
+            {\textbf{\texttt{primitive\_}}\\\textbf{\texttt{action\_enc.sv}}\\3$\to$8$\to$8\\\texttt{spiking\_mlp}};
+
+        % Latent Fusion
+        \node[blk, minimum width=2.05cm, minimum height=1.35cm] (fus) at (8.15, -2.30)
+            {\textbf{\texttt{latent\_}}\\\textbf{\texttt{fusion.sv}}\\[2pt]$[z_v, z_p] \in \mathbb{R}^{16}$\\1-layer LIF\\$\to z^{(1)} \in \mathbb{R}^8$};
+
+        % Level 1 & Level 2 Predictors
+        \node[mem, minimum width=1.85cm, minimum height=1.00cm] (tm1) at (10.65, -1.68)
+            {\textbf{\texttt{temporal\_}}\\\textbf{\texttt{memory}} (L1)\\Obs + Work\\Rollout buf};
+
+        \node[core, minimum width=2.95cm, minimum height=1.00cm] (p1) at (13.45, -1.68)
+            {\textbf{\texttt{spiking\_predictor}} (L1)\\\texttt{causal\_mask} + \texttt{attn\_acc}\\+ \texttt{action\_modulation}\\$\to \hat{z}^{(1)}_{t+1..t+H}$};
+
+        \node[mem, minimum width=1.85cm, minimum height=1.25cm] (l2e) at (10.65, -3.15)
+            {\textbf{\texttt{hier\_state\_enc}}\\Stride-2 LIF\\[-1pt]\rule{1.55cm}{0.3pt}\\
+             \textbf{\texttt{macro\_act\_enc}}\\Rec. ALIF ($K\!=\!2$)};
+
+        \node[core, minimum width=2.95cm, minimum height=1.25cm] (p2) at (13.45, -3.15)
+            {\textbf{\texttt{temporal\_memory}} (L2)\\+ \textbf{\texttt{spiking\_predictor}} (L2)\\Separate \texttt{pred\_l2\_*} RAMs\\$\to \hat{z}^{(2)}_{t+1..t+H}$};
+
+        % Output Controller
+        \node[blk, minimum width=2.95cm, minimum height=0.76cm] (outc) at (13.45, -4.65)
+            {\textbf{\texttt{output\_controller.sv}}\\AXI4-Stream Master (37w hold)};
+
+        % Shared Hardware Primitives Footer Strip (clean gap from outc)
+        \node[draw=RuleGray, fill=SoftTint, line width=0.6pt, rounded corners=1.5pt,
+              minimum width=10.8cm, minimum height=0.76cm, align=left, font=\fontsize{6.2}{7.5}\selectfont] (prim) at (4.48, -4.65)
+            {\textbf{\color{DeepNavy}Shared RTL Datapath Primitives (\texttt{rtl/common/} \& \texttt{rtl/neuron/}):}
+             \texttt{fixed\_point\_pkg.sv} (\texttt{Q4.12}, \texttt{Q8.16}, \texttt{UQ0.16}, \texttt{Q16.24}),\\
+             \texttt{saturating\_add.sv}, \texttt{fixed\_multiplier.sv} (selective DSP48E2), \texttt{lif\_neuron.sv}, \texttt{alif\_neuron.sv}, \texttt{neuron\_array.sv} (time-multiplexed).};
+
+        % Control Connections
+        \draw[ar, SignalOrange] (axi.east) -- node[above, font=\tiny] {cfg regs} (hctrl.west);
+        \draw[ar, SignalOrange, dashed] (hctrl.south) -- ++(0,-0.26) -| (vis.north);
+        \draw[ar, SignalOrange, dashed] (hctrl.south) -- ++(0,-0.26) -| (fus.north);
+        \draw[ar, SignalOrange, dashed] (hctrl.south) -- ++(0,-0.26) -| (p1.north);
+
+        % Dataflow Connections (clean non-overlapping routing)
+        \draw[ar] (inctrl.east |- vis.west) -- (vis.west);
+        \draw[ar] (inctrl.east |- pro.west) -- (pro.west);
+        \draw[ar] ($(inctrl.south east)+(0,0.12)$) -- ++(0.20,0) |- ($(act.south west)+(0,-0.22)$) -| (act.south);
+
+        \draw[ar] (vis.east) -- ++(0.22,0) |- ($(fus.west)+(0,0.32)$);
+        \draw[ar] (pro.south) -- ++(0,-0.18) -| ($(fus.west)+(-0.22,-0.32)$) -- ($(fus.west)+(0,-0.32)$);
+
+        \draw[ar] (fus.east) -- ++(0.24,0) |- (tm1.west);
+        \draw[ar] (fus.east) -- ++(0.24,0) |- ($(l2e.west)+(0,0.28)$);
+        \draw[ar] (act.east) -- ++(0.35,0) |- ($(l2e.west)+(0,-0.35)$);
+
+        \draw[ar] (tm1.east) -- (p1.west);
+        \draw[ar] (l2e.east) -- (p2.west);
+        \draw[ar] (p1.east) -- ++(0.25,0) |- (outc.east);
+        \draw[ar] (p2.south) -- (outc.north);
+    \end{tikzpicture}%
+    }
+
+    \SlideFooter{Top-level hierarchy: \texttt{hjepa\_snn\_top.sv} instantiates \texttt{axi\_control}, \texttt{input\_controller}, \texttt{hierarchical\_model}, and \texttt{output\_controller}. Weights load via \texttt{.mem} files or \texttt{PARAM\_LOAD}.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: Architecture Bounding Boxes Mapped to Implemented Formulas
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{5}{3}{Six core mathematical equations govern the entire spiking datapath}
+
+    \vspace{0.06cm}
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}
+        % Left: Copy of Slide 3 architecture with formula bounding boxes [F1]..[F6]
+        \begin{scope}[scale=0.86, transform shape]
+            \DrawHJEPAArch
+
+            \begin{scope}[on background layer]
+                \node[bboxA, fit=(inif)] (fbox1) {};
+                \node[bboxB, fit=(vis)(pro)(act)(fus)] (fbox2) {};
+                \node[bboxC, fit=(l1)] (fbox4) {};
+                \node[bboxD, fit=(l2)] (fbox3) {};
+                \node[bboxE, draw=RoyalBlue, solid, fit=(read)] (fbox6) {};
+            \end{scope}
+
+            \node[tag, fill=RoyalBlue, anchor=north west]    at (fbox1.north west) {F1};
+            \node[tag, fill=SignalOrange, anchor=north west] at (fbox2.north west) {F2};
+            \node[tag, fill=DeepNavy, anchor=north west]     at (fbox4.north west) {F4, F5};
+            \node[tag, fill=TealBox, anchor=north west]      at (fbox3.north west) {F3, F4, F5};
+            \node[tag, fill=RoyalBlue, anchor=north west]    at (fbox6.north west) {F6};
+        \end{scope}
+
+        % Right: Compact formula cards linked directly to F1..F6
+        \node[anchor=west, draw=RoyalBlue, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card1) at (4.05, -0.25)
+            {\textbf{\color{RoyalBlue}[F1] Input Encoding (\texttt{input\_encoder.sv})} — Rate (RGB) / Signed Current\\
+             $s[t] = \mathbb{I}\big(((t \cdot x_{\text{int}} + p) \bmod T) < x_{\text{int}}\big), \quad x_{\text{int}} = \text{clamp}(\lfloor(x_{u8}T\!+\!128)/256\rfloor,0,T)$};
+
+        \node[anchor=west, draw=SignalOrange, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card2) at (4.05, -1.25)
+            {\textbf{\color{SignalOrange}[F2] LIF Neuron (\texttt{lif\_neuron.sv}, MLPs, Patch Embed, Fusion)}\\
+             $u^{\text{pre}}[t\!+\!1] = \text{sat}(\text{rnd}(\beta u[t]) + I[t]), \quad s = \mathbb{I}(u^{\text{pre}} \ge V_{\text{th}}), \quad u[t\!+\!1] = u^{\text{pre}} - s V_{\text{th}}$};
+
+        \node[anchor=west, draw=TealBox, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card3) at (4.05, -2.25)
+            {\textbf{\color{TealBox}[F3] Recurrent ALIF (\texttt{alif\_neuron.sv}, \texttt{macro\_action\_encoder.sv})}\\
+             $b[t\!+\!1] = \text{sat}(\text{rnd}(\beta_b b[t]) + s[t]), \quad V_{\text{th}}[t\!+\!1] = \text{sat}(V_0 + \text{rnd}(\rho \, b[t\!+\!1]))$};
+
+        \node[anchor=west, draw=DeepNavy, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card4) at (4.05, -3.30)
+            {\textbf{\color{DeepNavy}[F4] Custom Binary QK Attention (\texttt{spiking\_attention.sv})}\\
+             $A_{ij}^{(h)} = \mathbb{I}_{\text{mask}}(i,j)\!\sum_d (Q_{id}^{(h)} \land K_{jd}^{(h)}), \quad \bar{O}_{id}^{(h)} = \big\lfloor (\sum_j A_{ij}^{(h)} V_{jd}^{(h)} \cdot 2^{12}) / \max(1,\sum_j A_{ij}^{(h)}) \big\rfloor$};
+
+        \node[anchor=west, draw=DeepNavy!75, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card5) at (4.05, -4.35)
+            {\textbf{\color{DeepNavy}[F5] Current Residual \& Action Modulation (\texttt{spiking\_residual}, \texttt{action\_mod})}\\
+             $I_{\text{mod}}[t] = \text{sat}\big(I_{\text{attn}}[t] + I_{\text{skip}}[t] + (a_t W_g + b_g)\big), \quad X_{\text{mod}}[t] = \text{LIF}(I_{\text{mod}}[t])$};
+
+        \node[anchor=west, draw=RoyalBlue, fill=SoftTint, line width=0.65pt, rounded corners=1.5pt,
+              text width=7.55cm, inner sep=3pt, font=\fontsize{6.3}{7.8}\selectfont] (card6) at (4.05, -5.32)
+            {\textbf{\color{RoyalBlue}[F6] Configurable Latent Readout (\texttt{spiking\_mlp}, \texttt{spiking\_predictor})}\\
+             Mode 0 (Rate): $z_j = \lfloor (\sum_t s_j[t]\cdot 2^{12}) / T \rfloor$; \quad Mode 1 (Membrane): $z_j = \text{sat}_{Q4.12}((u_j[T]\!+\!8) \gg 4)$};
+
+        % Clean routed connectors
+        \draw[-{Stealth[scale=0.6]}, RoyalBlue, line width=0.7pt]    (fbox1.east) -- ++(0.35,0) |- (card1.west);
+        \draw[-{Stealth[scale=0.6]}, SignalOrange, line width=0.7pt] (fbox2.east) -- ++(0.28,0) |- (card2.west);
+        \draw[-{Stealth[scale=0.6]}, TealBox, line width=0.7pt]      (fbox3.east) -- ++(0.45,0) |- (card3.west);
+        \draw[-{Stealth[scale=0.6]}, DeepNavy, line width=0.7pt]     ($(fbox4.south)+(-0.2,0)$) -- ++(0,-0.16) -| (3.45, -3.30) -- (card4.west);
+        \draw[-{Stealth[scale=0.6]}, DeepNavy!75, line width=0.7pt]  ($(fbox4.south)+(0.2,0)$) -- ++(0,-0.25) -| (3.65, -4.35) -- (card5.west);
+        \draw[-{Stealth[scale=0.6]}, RoyalBlue, line width=0.7pt]    (fbox6.east) -- ++(0.35,0) |- (card6.west);
+    \end{tikzpicture}%
+    }
+
+    \SlideFooter{All equations operate strictly in fixed point: \texttt{Q4.12} (16b weights/latents), \texttt{Q8.16} (24b membranes/currents/thresholds), \texttt{UQ0.16} (16b leak), and \texttt{Q16.24} (40b MAC accumulators).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: Formula-by-Formula Verilog Implementation, Pros & Cons
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{6}{3}{Verilog implementation trade-offs for every implemented formula}
+
+    \vspace{-0.06cm}
+    \setlength{\tabcolsep}{3.2pt}
+    \renewcommand{\arraystretch}{1.02}
+    \fontsize{5.6}{6.55}\selectfont
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{3.80cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.75cm}@{}}
+        \toprule[0.85pt]
+        \textbf{\color{DeepNavy}Formula} & \textbf{\color{DeepNavy}Verilog Implementation} & \textbf{\color{RoyalBlue}Advantages} & \textbf{\color{SignalOrange}Disadvantages / Trade-offs} \\
+        \midrule
+        \textbf{[F1] Rate Coding}\newline
+        $s[t]=((tx_{\text{int}}\!+\!p)\bmod T)\!<\!x_{\text{int}}$ &
+        \texttt{input\_encoder.sv}: combinational scale, clamp to $[0,T]$, integer modulo, comparator. &
+        Deterministic, bit-exact with Python; tiny LUT footprint; swappable module interface. &
+        $1/T$ quantization loss ($T\!+\!1$ levels; coarse at $T\!=\!4$); larger $T$ scales latency linearly. \\
+        \arrayrulecolor{RuleGray}\midrule
+
+        \textbf{[F2] LIF + Synaptic MAC}\newline
+        $u^{\text{pre}}\!=\!\beta u\!+\!\sum w x\!+\!b$,\newline $u'\!=\!u^{\text{pre}}\!-\!sV_{\text{th}}$ &
+        \texttt{lif\_neuron.sv}, \texttt{spiking\_mlp.sv}: 40b \texttt{Q16.24} acc, round $(x\!+\!2^{S-1})\!\ggg\!S$, sat add, BRAM membranes. &
+        Binary spike layers use pure LUT add/mux (0 DSPs); zero implicit truncation; shared engine. &
+        Serial MAC over 64$\times$16 visual patches dominates runtime; continuous first layers still use DSPs. \\
+        \midrule
+
+        \textbf{[F3] Recurrent ALIF}\newline
+        $b'\!=\!\beta_b b\!+\!s_{\text{prev}}$, $V_{\text{th}}\!=\!V_0\!+\!\rho b'$ &
+        \texttt{alif\_neuron.sv}, \texttt{macro\_action\_encoder.sv}: explicit prev-spike order; \texttt{Q8.16} trace RAM \& $\rho b'$ mul. &
+        Captures macro-action temporal dynamics across $K$ steps without a full Transformer encoder. &
+        Extra multiplier ($\rho\cdot b'$) and per-neuron state ($b_j, s_{\text{prev}}$); not identical to H-JEPA Transformer. \\
+        \midrule
+
+        \textbf{[F4] Binary QK Attention}\newline
+        $A_{ij}\!=\!\mathbb{I}_{j\le i}\!\sum(Q_i\!\land\!K_j)$,\newline $\bar{O}\!=\!\lfloor(\sum A_{ij}V_j 2^{12})/\max(1,\!\sum A)\rfloor$ &
+        \texttt{causal\_mask}, \texttt{attention\_accumulator}, \texttt{spiking\_attention}: LUT popcount, int div, BRAM port. &
+        Zero DSPs for $QK^T$ and $AV$; hardware-enforced causal mask; multi-head ($H\!\in\!\{1,2,4\}$). &
+        Integer division adds combinational LUT depth; custom binary popcount is SDSA-inspired, not canonical SDSA. \\
+        \midrule
+
+        \textbf{[F5] Residual \& Act. Mod.}\newline
+        $I_{\text{mod}}\!=\!\text{sat}(I_{\text{attn}}\!+\!I_{\text{skip}}\!+\!g(a_t))$ &
+        \texttt{spiking\_residual.sv}, \texttt{action\_modulation.sv}: 24b \texttt{Q8.16} saturating add before LIF; bypassable. &
+        Stays in integer current domain (no FP activation add or LayerNorm variance/sqrt hardware). &
+        Additive current shift only (no per-channel scaling $\gamma$); explicitly not identical to continuous AdaLN. \\
+        \midrule
+
+        \textbf{[F6] Latent Readout}\newline
+        Rate: $\lfloor(\sum s\cdot 2^{12})/T\rfloor$\newline Mem: $\text{sat}_{Q4.12}((u[T]\!+\!8)\!\gg\!4)$ &
+        \texttt{spiking\_mlp.sv}, \texttt{spiking\_predictor.sv}: spike-count divider (Mode 0) or rounded shift-sat (Mode 1). &
+        Runtime-selectable via AXI register; Mode 1 preserves sub-threshold precision at small $T$. &
+        Mode 0 has $1/T$ output resolution; Mode 1 is sensitive to threshold/reset residual scaling. \\
+        \arrayrulecolor{DeepNavy}\bottomrule[0.7pt]
+    \end{tabular}
+
+    \SlideFooter{Every implementation choice balances fixed-point determinism against KR260 resource efficiency; all non-equivalences to continuous H-JEPA are explicitly documented.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: Verification Plan & Testbench Suite (from Slide 6, NO mismatches/cycles)
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{7}{4}{Ten self-checking testbenches verify every module from neuron to AXI top}
+
+    % Concise 2-step verification methodology strip
+    \vspace{-0.06cm}
+    \begin{tikzpicture}
+        \node[anchor=west, draw=RuleGray, fill=SoftTint, line width=0.5pt, rounded corners=1.5pt,
+              text width=14.62cm, inner sep=3.2pt, font=\fontsize{6.0}{7.2}\selectfont] at (0,0)
+            {\textbf{\color{DeepNavy}Intended Verification Flow:}
+             \textbf{\color{RoyalBlue}(1) Python Golden Model} runs the exact fixed-point equations on mock weights (\texttt{SEED=42}) and 6 synthetic Mecanum trajectories to export hex stimulus \& expected vectors. \quad
+             \textbf{\color{SignalOrange}(2) Self-Checking Testbenches} load the same \texttt{.mem} files, drive stimuli, compare bit-for-bit every valid cycle, and halt on first mismatch.};
+    \end{tikzpicture}
+
+    \vspace{0.06cm}
+    \setlength{\tabcolsep}{3.0pt}
+    \renewcommand{\arraystretch}{1.08}
+    \fontsize{5.65}{6.45}\selectfont
+    \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{5.15cm}>{\raggedright\arraybackslash}p{5.35cm}@{}}
+        \toprule[0.85pt]
+        \textbf{\color{DeepNavy}\#} & \textbf{\color{DeepNavy}Testbench} & \textbf{\color{DeepNavy}Coverage (What It Tests)} & \textbf{\color{DeepNavy}How It Verifies} \\
+        \midrule
+        1 & \texttt{tb\_lif\_neuron} & 19 vectors: subthreshold, firing, leak, $\pm$ sat, clear & Steps \texttt{lif\_neuron} each cycle; checks spike, $u$, overflow. \\
+        \arrayrulecolor{RuleGray}\midrule
+        2 & \texttt{tb\_alif\_neuron} & 11 vectors: adaptive threshold growth, decay, sat & Steps \texttt{alif\_neuron}; checks spike, $u$, $b$, $V_{\text{th}}$, overflow. \\
+        \midrule
+        3 & \texttt{tb\_spiking\_mlp} & 14 vectors: zero/max/random; Rate \& Membrane & Runs 2-layer LIF MLP ($T\!=\!4$); checks decoded \texttt{Q4.12} out. \\
+        \midrule
+        4 & \texttt{tb\_spiking\_attention} & 7 cases: causal mask, empty row, multi-head ($H\!=\!2$) & Drives binary $Q,K,V$; checks all $N\!\times\!D$ \texttt{Q4.12} outputs. \\
+        \midrule
+        5 & \texttt{tb\_proprio\_encoder} & 14 vectors: 13-dim signed proprioception & Drives IMU/vel/wheel inputs; checks both readout modes. \\
+        \midrule
+        6 & \texttt{tb\_action\_encoder} & 5 primitive cmds + recurrent ALIF macro-action & Checks zero/fwd/rev/lat/diag cmds, then ALIF pair ($K\!=\!2$). \\
+        \midrule
+        7 & \texttt{tb\_hierarchical\_state\_encoder} & Stride-2 temporal gating (sample \& skip ticks) & Checks tick 0 computes $z^{(2)}$ and tick 1 skips (\texttt{samp=0}). \\
+        \midrule
+        8 & \texttt{tb\_spiking\_predictor} & 3-step autoregressive rollout w/ action changes & Feeds predicted $\hat{z}$ + next action back into causal context. \\
+        \midrule
+        9 & \texttt{tb\_visual\_encoder} & Full $32\!\times\!32\!\times\!3$ image $\to 64\!\times\!16 \to 8$ latent & Reads procedural RGB \texttt{.mem}; checks global readout \& $z_v$. \\
+        \midrule
+        10 & \texttt{tb\_hierarchical\_model} & Full \texttt{hjepa\_snn\_top}: 3 ticks + AXI + invalid frame & Checks \texttt{VERSION\_ID}, rejects bad \texttt{TLAST}, verifies L1/L2 out. \\
+        \arrayrulecolor{DeepNavy}\bottomrule[0.7pt]
+    \end{tabular}
+
+    \SlideFooter{Testbench suite in \texttt{neuromorphic\_hjepa\_kr260/tb/}, executed via \texttt{scripts/run\_all\_tests.sh}. Mock weights verify hardware math only, not world-model training accuracy.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: Next Steps (Copied from Slide 9 of neuromorphic_hjepa_kr260.tex)
+% ==============================================================================
+\begin{frame}[plain,t]
+    \SlideHeader{8}{4}{Next steps: SNN-Transformer benchmarks, encodings, and nonlinearities}
+
+    \vspace{0.10cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.315\textwidth}
+            \begin{tikzpicture}
+                \node[anchor=north west, inner sep=0pt, font=\fontsize{16}{18}\selectfont\bfseries, text=RoyalBlue] at (0,0) {01};
+                \draw[RoyalBlue, line width=1.2pt] (0,-0.54) -- (4.55,-0.54);
+            \end{tikzpicture}
+            \vspace{0.05cm}
+            {\small\bfseries\color{DeepNavy}SNN-Transformer Benchmarks\par}
+            \vspace{0.08cm}
+            {\fontsize{7.0}{9.1}\selectfont
+            Benchmark our H-JEPA predictor against alternative SNN-Transformer architectures on KR260:
+            \begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\leftmargin}{1.1em}
+                \item \textbf{Spikformer} and \textbf{Spike-Driven Transformer (v1/v2 / canonical SDSA)}.
+                \item \textbf{SpikingResformer} and \textbf{QKFormer} (hierarchical token-channel attention).
+                \item Compare spike sparsity, AC/MAC ratio, LUT/DSP/BRAM footprint, and latent rollout accuracy once trained weights are loaded.
+            \end{itemize}}
+        \end{column}
+        \hfill
+        \begin{column}{0.315\textwidth}
+            \begin{tikzpicture}
+                \node[anchor=north west, inner sep=0pt, font=\fontsize{16}{18}\selectfont\bfseries, text=RoyalBlue] at (0,0) {02};
+                \draw[RoyalBlue, line width=1.2pt] (0,-0.54) -- (4.55,-0.54);
+            \end{tikzpicture}
+            \vspace{0.05cm}
+            {\small\bfseries\color{DeepNavy}Beyond Rate Coding\par}
+            \vspace{0.08cm}
+            {\fontsize{7.0}{9.1}\selectfont
+            Replace modular \texttt{input\_encoder.sv} to overcome $1/T$ rate quantization loss and reduce $T$:
+            \begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\leftmargin}{1.1em}
+                \item \textbf{Time-to-First-Spike (TTFS) / Latency Coding:} single spike per pixel encodes intensity in arrival time.
+                \item \textbf{Phase \& Rank-Order Coding:} higher information density per spike.
+                \item \textbf{Temporal Delta / Event Coding:} native interface for DVS event cameras to reduce visual latency.
+            \end{itemize}}
+        \end{column}
+        \hfill
+        \begin{column}{0.325\textwidth}
+            \begin{tikzpicture}
+                \node[anchor=north west, inner sep=0pt, font=\fontsize{16}{18}\selectfont\bfseries, text=SignalOrange] at (0,0) {03};
+                \draw[SignalOrange, line width=1.2pt] (0,-0.54) -- (4.70,-0.54);
+            \end{tikzpicture}
+            \vspace{0.05cm}
+            {\small\bfseries\color{DeepNavy}Nonlinear Approximations\par}
+            \vspace{0.08cm}
+            {\fontsize{7.0}{9.1}\selectfont
+            Evaluate hardware-friendly nonlinearities for hybrid SNN/ANN layers and readout heads:
+            \begin{itemize}\setlength{\itemsep}{2.5pt}\setlength{\leftmargin}{1.1em}
+                \item \textbf{Current Baseline (GELU via $\tanh$):}\\[2pt]
+                {\fontsize{6.2}{7.8}\selectfont
+                $\text{GELU}(x)\!\approx\!\frac{x}{2}\big(1\!+\!\tanh(\sqrt{\tfrac{2}{\pi}}(x\!+\!0.044715x^3))\big)$}\\[2pt]
+                implemented in fixed-point via LUT/CORDIC $\tanh$.
+                \item \textbf{Next Approximations:} Piecewise-linear (PWL) GELU, shift-add \textbf{QuickGELU} ($x\cdot\sigma(1.702x)$), and \textbf{i-GELU} polynomials to remove DSP-heavy $x^3$ terms.
+            \end{itemize}}
+        \end{column}
+    \end{columns}
+
+    \SlideFooter{Copied and adapted from Slide 9 of \texttt{neuromorphic\_hjepa\_kr260.tex}. Trained checkpoints load via \texttt{scripts/export\_weights.py} without changing RTL structure.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: Thank You Slide (mirrors Slide 12 of SIMPUL_Pitch_Draft5.pdf)
+% ==============================================================================
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        \shade[left color=DeepNavy, right color=RoyalBlue!85!DeepNavy]
+            (current page.south west) rectangle (current page.north east);
+
+        \draw[white, opacity=0.08, line width=1.5pt]
+            ($(current page.south west)+(0, 1.4cm)$) -- ($(current page.south east)+(0, 1.4cm)$);
+
+        \node[anchor=center, align=center, font=\fontsize{42}{46}\selectfont\bfseries, text=white]
+            at ($(current page.center)+(0, 0.85cm)$) {Thank You};
+
+        \node[anchor=center, align=center, font=\fontsize{15}{19}\selectfont\bfseries, text=white]
+            at ($(current page.center)+(0, -0.35cm)$)
+            {H-JEPA Architecture Mapped to \textcolor{SignalOrange}{Spiking Hardware}};
+
+        \node[anchor=center, align=center, font=\fontsize{9}{13}\selectfont, text=white!80]
+            at ($(current page.center)+(0, -1.25cm)$)
+            {AMD Kria KR260 (Zynq UltraScale+ MPSoC) \quad|\quad Project Hephaestus};
+
+        \node[anchor=center, align=center, font=\scriptsize, text=white!65]
+            at ($(current page.south)+(0, 0.72cm)$)
+            {Questions \& Discussion \quad$\cdot$\quad \texttt{neuromorphic\_hjepa\_kr260/}};
+    \end{tikzpicture}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,801 @@
+{
+  "disclaimer": "Deterministic mock weights (SEED=42) for RTL/FPGA hardware verification ONLY. Do NOT interpret these weights as a trained world model.",
+  "seed": 42,
+  "initialization": "Glorot/Xavier uniform quantized to Q4.12",
+  "synthesized_config": {
+    "name": "ConfigA_Functional_KR260",
+    "T_STEPS": 4,
+    "IMG_H": 32,
+    "IMG_W": 32,
+    "IMG_C": 3,
+    "PATCH_P": 4,
+    "N_PATCHES": 64,
+    "VIS_CH": 16,
+    "VIS_BLOCKS": 1,
+    "VIS_LATENT_DIM": 8,
+    "PROPRIO_DIM": 13,
+    "PROPRIO_HIDDEN": 16,
+    "PROPRIO_LATENT_DIM": 8,
+    "LATENT_DIM": 8,
+    "ACTION_DIM": 3,
+    "ACTION_HIDDEN": 8,
+    "ACT_LATENT_DIM": 8,
+    "MACRO_WINDOW_K": 2,
+    "NUM_LEVELS": 2,
+    "STRIDES": [
+      1,
+      2
+    ],
+    "PRED_CTX_LEN": 4,
+    "PRED_D_MODEL": 8,
+    "PRED_D_FF": 16,
+    "PRED_HEADS": 1,
+    "PRED_BLOCKS": 1,
+    "DEFAULT_LEAK_UQ0_16": 57344,
+    "DEFAULT_VTH_Q8_16": 32768,
+    "ALIF_BETA_U_UQ0_16": 57344,
+    "ALIF_BETA_B_UQ0_16": 57344,
+    "ALIF_V0_Q8_16": 32768,
+    "ALIF_RHO_Q4_12": 1024
+  },
+  "scalable_research_config": {
+    "name": "ConfigB_Scalable_Research",
+    "T_STEPS": 8,
+    "IMG_H": 64,
+    "IMG_W": 64,
+    "IMG_C": 3,
+    "PATCH_P": 8,
+    "N_PATCHES": 64,
+    "VIS_CH": 64,
+    "VIS_BLOCKS": 2,
+    "VIS_LATENT_DIM": 32,
+    "PROPRIO_DIM": 13,
+    "PROPRIO_HIDDEN": 64,
+    "PROPRIO_LATENT_DIM": 32,
+    "LATENT_DIM": 32,
+    "ACTION_DIM": 7,
+    "ACTION_HIDDEN": 32,
+    "ACT_LATENT_DIM": 32,
+    "MACRO_WINDOW_K": 4,
+    "NUM_LEVELS": 3,
+    "STRIDES": [
+      1,
+      2,
+      4
+    ],
+    "PRED_CTX_LEN": 16,
+    "PRED_D_MODEL": 32,
+    "PRED_D_FF": 64,
+    "PRED_HEADS": 4,
+    "PRED_BLOCKS": 2
+  },
+  "total_parameters": 5944,
+  "total_weight_bytes": 11888,
+  "neuron_parameters": {
+    "lif_leak_uq0_16": 57344,
+    "lif_threshold_q8_16": 32768,
+    "alif_beta_u_uq0_16": 57344,
+    "alif_beta_b_uq0_16": 57344,
+    "alif_v0_q8_16": 32768,
+    "alif_rho_q4_12": 1024,
+    "initial_membrane_q8_16": 0
+  },
+  "tensors": {
+    "vis_patch_w": {
+      "shape": [
+        16,
+        48
+      ],
+      "count": 768,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_patch_w.mem",
+      "sha256": "9b66e3fdef6056c58d08236544e3c9186bc4b069d5057b5fd91a88b6feaa99b4"
+    },
+    "vis_patch_b": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_patch_b.mem",
+      "sha256": "b3e9d987f7f83c1d1d5394d902d7263960e2010e9ebca65739a7f97d56e49537"
+    },
+    "vis_pos_enc": {
+      "shape": [
+        64,
+        16
+      ],
+      "count": 1024,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_pos_enc.mem",
+      "sha256": "b696317f357c9c3fc49301feaaa952aa02ee86a26a7aa94d29a8213da786552c"
+    },
+    "vis_attn_wq": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_wq.mem",
+      "sha256": "c40561a250256154c6597f9216d5f41854935af0da05491b2e493128817ec0cf"
+    },
+    "vis_attn_bq": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_bq.mem",
+      "sha256": "422bae8fdc60f62de0dff3d15db02a1c1867144940c30cc74aeb0f5d6df265cb"
+    },
+    "vis_attn_wk": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_wk.mem",
+      "sha256": "bd85d3911d69aea2b126928b46b67f795f02f01a0b6ec9d4040eb79c610d2ef7"
+    },
+    "vis_attn_bk": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_bk.mem",
+      "sha256": "7f212f145d07808885ec39bf548d120c8e22b421939b72694e1139132d7a2475"
+    },
+    "vis_attn_wv": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_wv.mem",
+      "sha256": "fd16252f9426d6bc3bc575e62a023fbbe16c2f4c19276a574089bdada274a3f8"
+    },
+    "vis_attn_bv": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_attn_bv.mem",
+      "sha256": "45fc1ad369244a5c0f7d91ef44dcbb39955b0a9ba7014049564c5791765d0fbe"
+    },
+    "vis_mlp_w1": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_mlp_w1.mem",
+      "sha256": "b8083f6c8f3148699e2ee14f65467b8ef2c7cf67b3bbc8417236b24ddd289f11"
+    },
+    "vis_mlp_b1": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_mlp_b1.mem",
+      "sha256": "4515fd617d89126f84d8c63500582f1ddb9aabc171b5f90395e9a3ce6b73f028"
+    },
+    "vis_mlp_w2": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_mlp_w2.mem",
+      "sha256": "b375d1d243075402832ec1549cac6c4e6e67793853d785ff32d28aeb3c0f5b92"
+    },
+    "vis_mlp_b2": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_mlp_b2.mem",
+      "sha256": "558263f5641c239c0433f10904dd75097a11f2a14c8e4972da069a4795564a5a"
+    },
+    "vis_proj_w1": {
+      "shape": [
+        16,
+        16
+      ],
+      "count": 256,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_proj_w1.mem",
+      "sha256": "421a0f85a2e4721294c236fa6cae4a48d0ca2cc49cd6c6af6feea0db22334021"
+    },
+    "vis_proj_b1": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_proj_b1.mem",
+      "sha256": "da9838297868433be485bc953c1f97dab353f094d6707539ae525bbb59a4485e"
+    },
+    "vis_proj_w2": {
+      "shape": [
+        8,
+        16
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_proj_w2.mem",
+      "sha256": "1356b514c5ea9cebac6f9c438e3d1a3c72e649323290063e404f654277730800"
+    },
+    "vis_proj_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/vis_proj_b2.mem",
+      "sha256": "c01bc16c62198034a5d3468b41f77ffc1fd626afc95bb5ec433dc3fa7bdfc14e"
+    },
+    "proprio_w1": {
+      "shape": [
+        16,
+        13
+      ],
+      "count": 208,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/proprio_w1.mem",
+      "sha256": "565aeb6ac0ff30e54dab5bf289192e7d514cd514863dbc6777fe26ba06f64b95"
+    },
+    "proprio_b1": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/proprio_b1.mem",
+      "sha256": "e3d4f5d17a7079e6dca7470a0d5a2b0410dddac0cf30794e4e4dd207310b6adb"
+    },
+    "proprio_w2": {
+      "shape": [
+        8,
+        16
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/proprio_w2.mem",
+      "sha256": "30cd3ab8dbc9ebdcb9538ac2bc1de44aefffb3b3ea3bf3440e31dd6210272cc2"
+    },
+    "proprio_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/proprio_b2.mem",
+      "sha256": "47ba755f06e8aa80355f8ea5f6a86509e890fd8fcc1c6708ed5e61ac31ead9b9"
+    },
+    "fusion_w": {
+      "shape": [
+        8,
+        16
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/fusion_w.mem",
+      "sha256": "be2b5b30e0be870bb3fa82ba0831bbd50e4163a7cd389ee802e558203c23dc30"
+    },
+    "fusion_b": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/fusion_b.mem",
+      "sha256": "4f45c86208a74fa628b3b2cd75ec38bb261305c4c831084dfe8637e3331cf288"
+    },
+    "prim_act_w1": {
+      "shape": [
+        8,
+        3
+      ],
+      "count": 24,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/prim_act_w1.mem",
+      "sha256": "28bd628ca0fb7b0bdcc86008b6b7c7184af55df3051eebfa476d4d1b98e3f506"
+    },
+    "prim_act_b1": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/prim_act_b1.mem",
+      "sha256": "6ce28087e73242eecd52f21cadb47a06c55ec58f4ff351db8bbc6576d81df1e3"
+    },
+    "prim_act_w2": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/prim_act_w2.mem",
+      "sha256": "d46ebe1c7c200c0e4be9feb7d6f48657482e99bdd4fd97e4d42df5d673608d59"
+    },
+    "prim_act_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/prim_act_b2.mem",
+      "sha256": "2328b4a8217d975135e68514da623d1b04aeba7f1bdb495be5bb40eb88f28181"
+    },
+    "macro_act_win": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/macro_act_win.mem",
+      "sha256": "92e6c1843767dd56f10d7accd0061c0ddb972c5aaa8f1bcbe9da45295b514ffb"
+    },
+    "macro_act_wrec": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/macro_act_wrec.mem",
+      "sha256": "73a57bea96f21d4f23827807666715ca4d9d60edf9f5e68eaa629c6839059bb5"
+    },
+    "macro_act_b": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/macro_act_b.mem",
+      "sha256": "a37c7bc3818a9fce371ce44e4d43f161136f2782be82887f203c01eb5637d729"
+    },
+    "l2_state_w1": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/l2_state_w1.mem",
+      "sha256": "7775a4acbb64c56f45685fee672799a076434e63cbe4ef6e738291e3508ca518"
+    },
+    "l2_state_b1": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/l2_state_b1.mem",
+      "sha256": "92456a08dbabbb30e3ad19e9922f56a272cfd7a5f3f99995ceac7d22f92666cf"
+    },
+    "l2_state_w2": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/l2_state_w2.mem",
+      "sha256": "cd9782895dd050f4459dbb2052b48f8ddd81059b4d3ff7911ed7eae501bf70fe"
+    },
+    "l2_state_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/l2_state_b2.mem",
+      "sha256": "379d0b56fc8d301798332df9b407636f86ff3bffa14aa848e8b9baf99ac7c2d8"
+    },
+    "pred_l1_win": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_win.mem",
+      "sha256": "38b0c1eb734cabc39187fca48a67de175fbc577deaaacedb639b0eddc9ae011c"
+    },
+    "pred_l1_bin": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bin.mem",
+      "sha256": "211c912570313a9c1e390b0faea0e791c00e7d889198cd10dae04f8a70ddd42b"
+    },
+    "pred_l1_pos": {
+      "shape": [
+        4,
+        8
+      ],
+      "count": 32,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_pos.mem",
+      "sha256": "28bb42013ad4cc21fb3e49d09d9d8a485bfae98b3712e01ce8aabea3c2bb0db5"
+    },
+    "pred_l1_wq": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_wq.mem",
+      "sha256": "cc7502e606e3e3e7fcb9b04a8167acce77f348548b80afc7e09bb56cb024f280"
+    },
+    "pred_l1_bq": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bq.mem",
+      "sha256": "11e83d50684cef2a67fae21114c1c5cec02367b6d430810f96eb07ad391f6bf7"
+    },
+    "pred_l1_wk": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_wk.mem",
+      "sha256": "c92b5754049a9fa7988dc87c742ad4301584292f586ecc21cac8f8079bcd0f97"
+    },
+    "pred_l1_bk": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bk.mem",
+      "sha256": "0f88d59b0a53bd658e56004fe6db6764ca973ec9e94035e55e48c757ece1d249"
+    },
+    "pred_l1_wv": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_wv.mem",
+      "sha256": "6ec03a9137629f61a13160063227f6e9fdbefa17c681dee02fa3bd52bed98e94"
+    },
+    "pred_l1_bv": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bv.mem",
+      "sha256": "76d80f4867fd4aa3b28c60634d60529de291b60e074fbb8d2614638b0d095706"
+    },
+    "pred_l1_wg": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_wg.mem",
+      "sha256": "9a85e0adcca55578cfb0364a67fa8f6b72ba8cb31c39d5a967db432d5793e129"
+    },
+    "pred_l1_bg": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bg.mem",
+      "sha256": "a162bfe8501cf8f3ba7de3fa52c9c40c8551281077579b78f3b08766ce943c54"
+    },
+    "pred_l1_ff_w1": {
+      "shape": [
+        16,
+        8
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_ff_w1.mem",
+      "sha256": "a10a049874d4d7bed526d99493d1abfc647c26aa4584a5a454d0a284e26e8106"
+    },
+    "pred_l1_ff_b1": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_ff_b1.mem",
+      "sha256": "4b67670a5f8a98708e2b1d85c0f398e2dbcfad422a93c36ff592e96b82926934"
+    },
+    "pred_l1_ff_w2": {
+      "shape": [
+        8,
+        16
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_ff_w2.mem",
+      "sha256": "275ed7c7754760ed2e3217b384a7057542b780440340d9455e775b24d2f66f47"
+    },
+    "pred_l1_ff_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_ff_b2.mem",
+      "sha256": "99ea3ebfd9f5365659f3f97d5092e5e99c7615030baf7bc152bc856fa31c3328"
+    },
+    "pred_l1_wout": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_wout.mem",
+      "sha256": "7b9cc49d146329b4d86d1afa85cbfb61854df01eb60a92b351176bbf5832a18f"
+    },
+    "pred_l1_bout": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l1_bout.mem",
+      "sha256": "785a3eb20b5b9552739a615a4fe90b325d8b271d499200110d61f4f23ac57ba9"
+    },
+    "pred_l2_win": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_win.mem",
+      "sha256": "fcca7f9b17ec7236d04abbba00140a3a51390b5b3df6b9dca2ae573552ba0ced"
+    },
+    "pred_l2_bin": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bin.mem",
+      "sha256": "051a2ff596b062584a57c50629a530bd8921268801aeb2b6b7c830d5a02821fb"
+    },
+    "pred_l2_pos": {
+      "shape": [
+        4,
+        8
+      ],
+      "count": 32,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_pos.mem",
+      "sha256": "28bb42013ad4cc21fb3e49d09d9d8a485bfae98b3712e01ce8aabea3c2bb0db5"
+    },
+    "pred_l2_wq": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_wq.mem",
+      "sha256": "0a61d5deb747214db64f5cf3317eaa112d6d446b9c21d1fb792aabb87cf72587"
+    },
+    "pred_l2_bq": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bq.mem",
+      "sha256": "2f0038a622f56a36267ef73870ed054848c40226f04185312dbbaf55be3f7358"
+    },
+    "pred_l2_wk": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_wk.mem",
+      "sha256": "6e1e2024d77c68a39d7397fedd73f8b163d1a97104c655d2362aa0cf4e49ef5e"
+    },
+    "pred_l2_bk": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bk.mem",
+      "sha256": "576dddcf6b6500a43dd50f90c7254a2651e43c6b592865d8755c4e14c1056e00"
+    },
+    "pred_l2_wv": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_wv.mem",
+      "sha256": "4d972708da95bbe3d025e1bc3218c79bfe553d3bde7852e037c8a88fd2c3724e"
+    },
+    "pred_l2_bv": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bv.mem",
+      "sha256": "733aae3c3fcef27a970e34a92fbdd462f66b6500847053073168c1fc6b8f84e6"
+    },
+    "pred_l2_wg": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_wg.mem",
+      "sha256": "cafeae00949d934bc30ae232adefc43a75a88c3f96ab38c5cc9f09ab4970a9b1"
+    },
+    "pred_l2_bg": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bg.mem",
+      "sha256": "6654ec5ca995a1f4ea0d7276d50a62a907f7a7b451c09dd400daa83332e3a36c"
+    },
+    "pred_l2_ff_w1": {
+      "shape": [
+        16,
+        8
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_ff_w1.mem",
+      "sha256": "055b97ecce35eb2c0fa02e2ae247e4646ba27d434639d2c4985d0bcb4e02b340"
+    },
+    "pred_l2_ff_b1": {
+      "shape": [
+        16
+      ],
+      "count": 16,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_ff_b1.mem",
+      "sha256": "2e4c6ba72d3c55cc06d031a835faf544721f7b115d4b452fc20d3a440a141dc3"
+    },
+    "pred_l2_ff_w2": {
+      "shape": [
+        8,
+        16
+      ],
+      "count": 128,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_ff_w2.mem",
+      "sha256": "38dea61dade50b6dbdd02183a6f932ce88001f3c9c0f4613dc5b973dd01ed7f9"
+    },
+    "pred_l2_ff_b2": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_ff_b2.mem",
+      "sha256": "3a3a26cc80c1a4e039be149195157027d338d250c637a55ab8f844ce7882cae3"
+    },
+    "pred_l2_wout": {
+      "shape": [
+        8,
+        8
+      ],
+      "count": 64,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_wout.mem",
+      "sha256": "f62dab9dfad86970695409596fbdf6cafe4f68b34109c3be1f3cf637e77df04e"
+    },
+    "pred_l2_bout": {
+      "shape": [
+        8
+      ],
+      "count": 8,
+      "format": "Q4.12",
+      "bits": 16,
+      "path": "parameters/mock_weights/pred_l2_bout.mem",
+      "sha256": "b53ceddcec0ac0ac5bb7523545b06d849b3cb354301145ccd4a8143f9cc52227"
+    }
+  }
+}
