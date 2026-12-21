@@ -31,9 +31,6 @@ import time
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn as nn
@@ -583,6 +580,10 @@ def main():
     (out_p4 / "shortlist.json").write_text(json.dumps(shortlist, indent=2), encoding="utf-8")
 
     # Pareto plot
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     fig, ax = plt.subplots(figsize=(7, 5))
     xs = [r["num_snn_modules"] for r in all_records]
     ys = [r["eps_pred_aggregate"] for r in all_records]
