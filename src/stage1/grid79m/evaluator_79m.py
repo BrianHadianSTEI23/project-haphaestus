@@ -7,9 +7,6 @@ import time
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -324,6 +321,10 @@ def run_exhaustive_79m_eval(
         w.writerows(sum_rows)
 
     # Overview plot (using summary + global pareto + selected 750)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot([r["num_snn_modules"] for r in sum_rows], [r["mean_eps_agg"] for r in sum_rows], "o--", color="gray", label="Mean across all 79.7M")
     ax.plot([r["num_snn_modules"] for r in sum_rows], [r["min_eps_agg"] for r in sum_rows], "s-", color="tab:blue", label="Global min per #SNN")
