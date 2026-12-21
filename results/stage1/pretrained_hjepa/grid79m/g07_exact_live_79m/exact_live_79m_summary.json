@@ -1,0 +1,62 @@
+{
+  "method": "EXACT_LIVE_HIERARCHICAL_DP",
+  "zero_approximation": true,
+  "total_configs_covered": 79716150,
+  "unique_live_cuda_evals": 49950,
+  "batch_windows_both_gpus": 48,
+  "elapsed_s": 267.16,
+  "elapsed_minutes": 4.45,
+  "workers": {
+    "tr1_semar_gt1030": {
+      "strategy_id": 1,
+      "device": "cuda",
+      "batch_windows": 48,
+      "unique_live_evals": 24975,
+      "elapsed_s": 158.46,
+      "out_path": "/home/brian-hadian/stage1_grid79m_results/live_tables_tr1.safetensors",
+      "sha256": "f58cd055679c09083c022dd328d19b2a9d81771076d784dccf9d08d0853da77f"
+    },
+    "tr0_local_rtx3050": {
+      "strategy_id": 0,
+      "device": "cuda",
+      "batch_windows": 48,
+      "unique_live_evals": 24975,
+      "elapsed_s": 267.13,
+      "out_path": "/home/brian-hadian/vs-code-data/hdl/project-haphaestus/results/stage1/pretrained_hjepa/grid79m/g07_exact_live_79m/tables/live_tables_tr0.safetensors",
+      "sha256": "9b048a4533d68dea2d4a3321f814bc48756126984078e8139596b9d4006221d4"
+    }
+  },
+  "best_all_9_snn_exact_live": {
+    "strategy_id": 0,
+    "e1_id": 2,
+    "a1_id": 2,
+    "p1_id": 2,
+    "e2_id": 2,
+    "a2_id": 6,
+    "p2_id": 6,
+    "e3_id": 2,
+    "a3_id": 6,
+    "p3_id": 1,
+    "num_snn_modules": 9,
+    "exact_live_eps_l1": 1.2230459451675415,
+    "exact_live_eps_l2": 0.8911334872245789,
+    "exact_live_eps_l3": 0.9110556840896606,
+    "exact_live_eps_agg": 1.008411705493927
+  },
+  "best_all_predictors_snn_exact_live": {
+    "strategy_id": 0,
+    "e1_id": 0,
+    "a1_id": 2,
+    "p1_id": 8,
+    "e2_id": 0,
+    "a2_id": 4,
+    "p2_id": 8,
+    "e3_id": 0,
+    "a3_id": 6,
+    "p3_id": 6,
+    "exact_live_eps_l1": 1.043150782585144,
+    "exact_live_eps_l2": 0.6314163208007812,
+    "exact_live_eps_l3": 0.654325544834137,
+    "exact_live_eps_agg": 0.7762975494066874
+  }
+}

@@ -1,0 +1,36 @@
+stage1_version: 1.0.0
+work_package: B12
+source_tag: pretrained_hjepa
+synthetic_test_only: false
+official_pretrained_checkpoint: checkpoints/raw/pretrained_hjepa/ant/ant_hjepa_l3/seed42/ant_hjepa_l3_object.ckpt
+source_bundle_sha256: c55d9835d6c774da4363c45f8c390c8abed5a496282dd5b9815615e417f69f99
+eval_dataset: 'jepa-world-models/h-jepa :: eval_trajs/ant/expert_grid_d3_n50.pt'
+frozen_weights_file: frozen_weights.safetensors
+frozen_weights_sha256: 3ba14cbcc2bb87c4b163723990f28a9cb55f6f301bf77eb273eb006d63a3fa53
+temporal_strides:
+- 1
+- 2
+- 2
+selected_shortlist_mask_bits: '000100000'
+selected_shortlist_num_snn_modules: 1
+visual_encoding: conventional
+neuron_type: lif
+lnm_degree: null
+frozen_lnm_coefficients: {}
+attention_type: sdsa
+qk_mode: null
+residual_type: multi_lra
+mlp: yao_spike_mlp
+training_strategy: no_kd
+timesteps_T: 4
+winner_p1_val_mse: 0.9456188082695007
+winner_p1_val_cos: 0.4261147081851959
+winner_p1_firing_rate: 0.4330628386565617
+winner_p1_sparsity: 0.5669371613434383
+ann_baseline_eps_pred_aggregate: 0.30392329891522724
+stage2_b13_readiness_checklist:
+  weights_frozen: true
+  lnm_coeffs_frozen: true
+  temporal_strides_verified: true
+  real_pretrained_weights_verified: true
+  ready_for_b13_profiling: true

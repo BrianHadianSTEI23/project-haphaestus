@@ -1,0 +1,36 @@
+{
+  "group_name": "g06_live_cascade_verify",
+  "status": "DONE",
+  "completed_at": "2026-12-21T12:14:18.019788+00:00",
+  "num_artifacts": 4,
+  "artifacts": [
+    {
+      "path": "live_verified_candidates.parquet",
+      "size_bytes": 28616,
+      "sha256": "37879f8c899dc7d8f219643a9f5913ca63ed1fecd27fbbca96de2cbabe9ff983"
+    },
+    {
+      "path": "live_verified_candidates.csv",
+      "size_bytes": 138428,
+      "sha256": "48876a90c899d2973d708ff2436729abc95ac652368314961fb63727746286d8"
+    },
+    {
+      "path": "rank_correlation.json",
+      "size_bytes": 194,
+      "sha256": "236219f82cc0868722a0b931f0cbb9de957d8ef405842bd24744015efe1e8a18"
+    },
+    {
+      "path": "factorized_vs_live_scatter.png",
+      "size_bytes": 90641,
+      "sha256": "1a03079b0ec84230ad78e5f3a73375778f5a1443fbdc9251e985c9aa531d988d"
+    }
+  ],
+  "metadata": {
+    "num_candidates": 750,
+    "spearman_rho": 0.9413167742812509,
+    "p_value": 0.0,
+    "live_best_eps_agg": 0.30392329891522724,
+    "live_median_eps_agg": 0.6077800194422405,
+    "elapsed_s": 24.12
+  }
+}

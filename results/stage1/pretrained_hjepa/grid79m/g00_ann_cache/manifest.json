@@ -1,0 +1,37 @@
+{
+  "group_name": "g00_ann_cache",
+  "status": "DONE",
+  "completed_at": "2026-12-21T11:55:19.652079+00:00",
+  "num_artifacts": 2,
+  "artifacts": [
+    {
+      "path": "ann_io_cache.safetensors",
+      "size_bytes": 8577712,
+      "sha256": "6fc29df0997435f9d507ce4d0ee3392ab86df55d9b5d1c059e742007c3d22f33"
+    },
+    {
+      "path": "baseline_b02_metrics.json",
+      "size_bytes": 604,
+      "sha256": "2e1402346f6626967caf62197b3b3a343abdf35ab87aa041adebc2feb1c1d365"
+    }
+  ],
+  "metadata": {
+    "source_tag": "pretrained_hjepa",
+    "checkpoint": "checkpoints/raw/pretrained_hjepa/ant/ant_hjepa_l3/seed42/ant_hjepa_l3_object.ckpt",
+    "checkpoint_sha256": "c55d9835d6c774da4363c45f8c390c8abed5a496282dd5b9815615e417f69f99",
+    "temporal_strides": [
+      1,
+      2,
+      2
+    ],
+    "num_cal_windows": 32,
+    "num_val_windows": 48,
+    "eps_pred_ann_l1": 0.3729477524757385,
+    "eps_pred_ann_l2": 0.19306829571723938,
+    "eps_pred_ann_l3": 0.34575384855270386,
+    "eps_pred_ann_aggregate": 0.30392329891522724,
+    "erank_l1": 81.85997772216797,
+    "erank_l2": 60.818782806396484,
+    "erank_l3": 46.021018981933594
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "group_name": "g07_exact_live_79m",
+  "status": "DONE",
+  "completed_at": "2026-12-21T12:42:30.707868+00:00",
+  "num_artifacts": 3,
+  "artifacts": [
+    {
+      "path": "tables/live_tables_tr0.safetensors",
+      "size_bytes": 100984,
+      "sha256": "9b048a4533d68dea2d4a3321f814bc48756126984078e8139596b9d4006221d4"
+    },
+    {
+      "path": "tables/live_tables_tr1.safetensors",
+      "size_bytes": 100984,
+      "sha256": "f58cd055679c09083c022dd328d19b2a9d81771076d784dccf9d08d0853da77f"
+    },
+    {
+      "path": "exact_live_79m_summary.json",
+      "size_bytes": 1814,
+      "sha256": "510558105633ed000f538e8cd745102fd48b8564a40bd817cff8ef5b5555027f"
+    }
+  ],
+  "metadata": {
+    "total_configs_covered": 79716150,
+    "elapsed_s": 267.16
+  }
+}

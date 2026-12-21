@@ -1,0 +1,48 @@
+{
+  "group_name": "g05_exhaustive_79m_eval",
+  "status": "DONE",
+  "completed_at": "2026-12-21T12:13:45.840743+00:00",
+  "num_artifacts": 7,
+  "artifacts": [
+    {
+      "path": "global_pareto.parquet",
+      "size_bytes": 10710,
+      "sha256": "8c28dcad885a3e8c7abbe3d24a417afb634cc4ff8038690e04e839b021d54249"
+    },
+    {
+      "path": "global_pareto.json",
+      "size_bytes": 146442,
+      "sha256": "718369775ea75f3d4e9843c3f7293fffeb7f84202a4bcac61dde8e86d1190fe9"
+    },
+    {
+      "path": "selected_750_candidates.parquet",
+      "size_bytes": 19378,
+      "sha256": "e1de085797e004632d6d6b7337f365806d152d8a9ec56bfe7011d0be0a78568c"
+    },
+    {
+      "path": "selected_750_candidates.json",
+      "size_bytes": 375380,
+      "sha256": "29ff5a3fec746f1b0b290c4b040bdf1479aa7fa3a2713e0995eb345e99d806d7"
+    },
+    {
+      "path": "summary_by_num_snn.csv",
+      "size_bytes": 524,
+      "sha256": "ceeb6fd44ab2e2e3d5ae1316f9dcbaf6d9705d1b6843b35e6f6ac420c3a5549f"
+    },
+    {
+      "path": "pareto_79m_overview.png",
+      "size_bytes": 106286,
+      "sha256": "3eb3cf12d13d0c390e43cd9f5325845ccf8fbda3e6de0fa8480305f2c23d3aa8"
+    },
+    {
+      "path": "global_summary.json",
+      "size_bytes": 108043,
+      "sha256": "397c10ed01e81b39f35d6fdda159f080e50b5ff384b37725d538b8b8f085c987"
+    }
+  ],
+  "metadata": {
+    "total_shards": 450,
+    "total_rows": 79716150,
+    "selected_live_count": 750
+  }
+}

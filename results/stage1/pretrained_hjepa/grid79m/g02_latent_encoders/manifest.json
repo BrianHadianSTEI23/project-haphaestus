@@ -1,0 +1,66 @@
+{
+  "group_name": "g02_latent_encoders",
+  "status": "DONE",
+  "completed_at": "2026-12-21T12:01:58.067986+00:00",
+  "num_artifacts": 10,
+  "artifacts": [
+    {
+      "path": "weights/E2_s01_tr0.safetensors",
+      "size_bytes": 595968,
+      "sha256": "381b6de60439e65860b6efcc6c264a028afbf4f8feeab0ab5c54e694b860c036"
+    },
+    {
+      "path": "weights/E2_s02_tr0.safetensors",
+      "size_bytes": 595976,
+      "sha256": "d72bd9878ab2d47cb333bef7fafa1b6fbce8fbf805ae8a59918121edbd22b3ed"
+    },
+    {
+      "path": "weights/E2_s01_tr1.safetensors",
+      "size_bytes": 595968,
+      "sha256": "d3417a426d956d806b4508dd6b96a40a7067f2000cbc6d66421a501b33b9376d"
+    },
+    {
+      "path": "weights/E2_s02_tr1.safetensors",
+      "size_bytes": 595976,
+      "sha256": "bff292c858eae9f603cc0d294741896af3ff29006dc6f31afa81db7b68d3aa8c"
+    },
+    {
+      "path": "weights/E3_s01_tr0.safetensors",
+      "size_bytes": 595968,
+      "sha256": "ea15f5061d5f23d4a889121b07205d4329ef53410581dac3c4fb38352ea900db"
+    },
+    {
+      "path": "weights/E3_s02_tr0.safetensors",
+      "size_bytes": 595976,
+      "sha256": "955cb194015b4c982b2bdc0e5cb8da4595073f9a7a00ba5d44d7bb007bb0b82f"
+    },
+    {
+      "path": "weights/E3_s01_tr1.safetensors",
+      "size_bytes": 595968,
+      "sha256": "8a6d7e18fc19a39521ec295369d5899abdc31dc119b6936ae0e25dde1afc662e"
+    },
+    {
+      "path": "weights/E3_s02_tr1.safetensors",
+      "size_bytes": 595976,
+      "sha256": "f0ce7086348fe2456109404155ea9ec3e3a93e20e513510c8b2bc02a43324fdf"
+    },
+    {
+      "path": "metrics.parquet",
+      "size_bytes": 5171,
+      "sha256": "0b426d11e8523289bf7f6d3d206651f06e92e762d6017ef8b1408837dafbc439"
+    },
+    {
+      "path": "metrics.json",
+      "size_bytes": 6252,
+      "sha256": "53aece7dfd0541667e9958c04e61d3328ca2ae38f3e0bb3705e31bff81c07e7a"
+    }
+  ],
+  "metadata": {
+    "num_rows": 12,
+    "num_snn_weights": 8,
+    "modules": [
+      "E2",
+      "E3"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+stage1_version: 2.0.0-grid79m
+source_tag: pretrained_hjepa
+total_space_evaluated: 79716150
+live_candidates_verified: 750
+spearman_rho_factorized_vs_live: 0.9413167742812509
+ann_baseline_eps_pred_aggregate: 0.30392329891522724
+winner:
+  config_id: 177151
+  strategy_id: 0
+  e1_id: 0
+  a2_id: 1
+  a3_id: 0
+  p1_id: 0
+  p2_id: 0
+  p3_id: 0
+  e2_id: 0
+  e3_id: 1
+  a1_id: 1
+  num_snn_modules: 3
+  live_eps_l1: 0.3729477524757385
+  live_eps_l2: 0.19306829571723938
+  live_eps_l3: 0.34575384855270386
+  live_eps_agg: 0.30392329891522724
+  live_cos_mean: 0.8356045881907145
+  live_mean_fr: 0.34465460148122573
+  live_sparsity: 0.6553453985187743
+  factorized_eps_agg: 0.6190500855445862
+frozen_weights_file: frozen_weights.safetensors
+frozen_weights_sha256: 3559a1416c467bde08a2f90e9c120ac681632af94bb1a3455be889b95888b1fb
+frozen_lnm_coefficients: {}
+temporal_strides:
+- 1
+- 2
+- 2
+architecture_errata: A2 and A3 updated to 9-state Transformers matching ant_hjepa_l3
+  & teammate model.
+stage2_b13_readiness_checklist:
+  weights_frozen: true
+  lnm_coeffs_frozen: true
+  temporal_strides_verified: true
+  live_cascade_verified: true
+  ready_for_b13_profiling: true

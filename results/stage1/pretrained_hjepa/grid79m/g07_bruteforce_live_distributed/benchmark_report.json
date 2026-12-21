@@ -1,0 +1,27 @@
+{
+  "benchmark_configs_per_worker": 512,
+  "workers": {
+    "semar_gt1030": {
+      "start_id": 0,
+      "end_id": 512,
+      "rows": 512,
+      "elapsed_s": 4.479,
+      "configs_per_sec": 114.31,
+      "output_path": "/home/brian-hadian/stage1_grid79m_results/bench_semar.parquet",
+      "sha256": "e8c1e916c53192c83326922826574fed18495c3bb3f36fceaf48d6b071093871",
+      "device": "cuda"
+    },
+    "local_rtx3050": {
+      "start_id": 0,
+      "end_id": 512,
+      "rows": 512,
+      "elapsed_s": 9.905,
+      "configs_per_sec": 51.69,
+      "output_path": "/home/brian-hadian/vs-code-data/hdl/project-haphaestus/results/stage1/pretrained_hjepa/grid79m/g07_bruteforce_live_distributed/local_chunks/bench_local.parquet",
+      "sha256": "0dd26f38df018f57149d2736326840b5033f10c69b41322b6b2c885b0d8988cd",
+      "device": "cuda"
+    }
+  },
+  "combined_configs_per_sec": 166.0,
+  "estimated_full_79m_eta_hours": 133.39
+}

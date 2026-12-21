@@ -1,0 +1,35 @@
+{
+  "source_tag": "pretrained_hjepa",
+  "checkpoint": "checkpoints/raw/pretrained_hjepa/ant/ant_hjepa_l3/seed42/ant_hjepa_l3_object.ckpt",
+  "checkpoint_sha256": "c55d9835d6c774da4363c45f8c390c8abed5a496282dd5b9815615e417f69f99",
+  "eval_dataset": "jepa-world-models/h-jepa :: eval_trajs/ant/expert_grid_d3_n50.pt (held-out ep 20..49)",
+  "temporal_strides": [
+    1,
+    2,
+    2
+  ],
+  "num_val_windows": 48,
+  "eps_pred_ann_l1": 0.3729477524757385,
+  "eps_pred_ann_l2": 0.19306829571723938,
+  "eps_pred_ann_l3": 0.34575384855270386,
+  "eps_pred_ann_aggregate": 0.30392329891522724,
+  "erank_l1": 81.85997772216797,
+  "erank_l2": 60.818782806396484,
+  "erank_l3": 46.021018981933594,
+  "rollout_l1": {
+    "rollout_h1_mse": 0.40689578652381897,
+    "rollout_h2_mse": 0.5019224435091019,
+    "rollout_h3_mse": 0.6038923561573029
+  },
+  "rollout_l2": {
+    "rollout_h1_mse": 0.26671352982521057,
+    "rollout_h2_mse": 0.38750217854976654,
+    "rollout_h3_mse": 0.5411633948485056
+  },
+  "rollout_l3": {
+    "rollout_h1_mse": 0.39552879333496094,
+    "rollout_h2_mse": 0.7629746198654175,
+    "rollout_h3_mse": 0.9750882784525553
+  },
+  "S_nav_note": "Offline AntMaze trajectory evaluation completed; closed-loop online MuJoCo simulator rollouts require mujoco env setup."
+}

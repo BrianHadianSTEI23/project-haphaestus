@@ -1,0 +1,8 @@
+{
+  "num_candidates": 750,
+  "spearman_rho": 0.9413167742812509,
+  "p_value": 0.0,
+  "live_best_eps_agg": 0.30392329891522724,
+  "live_median_eps_agg": 0.6077800194422405,
+  "elapsed_s": 24.12
+}

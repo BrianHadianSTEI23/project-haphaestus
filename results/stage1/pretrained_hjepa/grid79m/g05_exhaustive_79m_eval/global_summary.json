@@ -1,0 +1,4061 @@
+{
+  "total_shards": 450,
+  "total_rows": 79716150,
+  "expected_total_configs": 79716150,
+  "global_pareto_count": 293,
+  "selected_live_count": 750,
+  "elapsed_s": 107.36,
+  "total_shard_bytes": 1038477243,
+  "shards": [
+    {
+      "shard_id": 0,
+      "file": "shard_000_tr0_e1_00_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2297197,
+      "eps_min": 0.3039233088493347,
+      "eps_max": 1.9403877258300781,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 1,
+      "file": "shard_001_tr0_e1_00_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2316395,
+      "eps_min": 0.4214223325252533,
+      "eps_max": 2.057886838912964,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 2,
+      "file": "shard_002_tr0_e1_00_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2321470,
+      "eps_min": 0.4402633607387543,
+      "eps_max": 2.076727867126465,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 3,
+      "file": "shard_003_tr0_e1_00_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2316934,
+      "eps_min": 0.4223453998565674,
+      "eps_max": 2.058809995651245,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 4,
+      "file": "shard_004_tr0_e1_00_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2319072,
+      "eps_min": 0.4178805351257324,
+      "eps_max": 2.054344892501831,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 5,
+      "file": "shard_005_tr0_e1_00_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2316585,
+      "eps_min": 0.42077872157096863,
+      "eps_max": 2.0572431087493896,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 6,
+      "file": "shard_006_tr0_e1_00_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2320106,
+      "eps_min": 0.44071164727211,
+      "eps_max": 2.077176094055176,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 7,
+      "file": "shard_007_tr0_e1_00_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2317938,
+      "eps_min": 0.41472482681274414,
+      "eps_max": 2.0511891841888428,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 8,
+      "file": "shard_008_tr0_e1_00_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2320407,
+      "eps_min": 0.4221247732639313,
+      "eps_max": 2.058589220046997,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 9,
+      "file": "shard_009_tr0_e1_01_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2318721,
+      "eps_min": 0.8445351123809814,
+      "eps_max": 2.480999708175659,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 10,
+      "file": "shard_010_tr0_e1_01_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305956,
+      "eps_min": 0.9620340466499329,
+      "eps_max": 2.598498582839966,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 11,
+      "file": "shard_011_tr0_e1_01_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307835,
+      "eps_min": 0.9808751940727234,
+      "eps_max": 2.617339849472046,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 12,
+      "file": "shard_012_tr0_e1_01_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308966,
+      "eps_min": 0.9629572033882141,
+      "eps_max": 2.599421739578247,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 13,
+      "file": "shard_013_tr0_e1_01_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2305934,
+      "eps_min": 0.9584922790527344,
+      "eps_max": 2.594956874847412,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 14,
+      "file": "shard_014_tr0_e1_01_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2306452,
+      "eps_min": 0.961390495300293,
+      "eps_max": 2.5978550910949707,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 15,
+      "file": "shard_015_tr0_e1_01_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2306186,
+      "eps_min": 0.9813234210014343,
+      "eps_max": 2.617788076400757,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 16,
+      "file": "shard_016_tr0_e1_01_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2308043,
+      "eps_min": 0.9553365707397461,
+      "eps_max": 2.591801166534424,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 17,
+      "file": "shard_017_tr0_e1_01_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2310386,
+      "eps_min": 0.9627366065979004,
+      "eps_max": 2.599201202392578,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 18,
+      "file": "shard_018_tr0_e1_02_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320441,
+      "eps_min": 0.8355386853218079,
+      "eps_max": 2.472003221511841,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 19,
+      "file": "shard_019_tr0_e1_02_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308696,
+      "eps_min": 0.9530377388000488,
+      "eps_max": 2.5895020961761475,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 20,
+      "file": "shard_020_tr0_e1_02_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2305338,
+      "eps_min": 0.971878707408905,
+      "eps_max": 2.6083433628082275,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 21,
+      "file": "shard_021_tr0_e1_02_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308727,
+      "eps_min": 0.9539607167243958,
+      "eps_max": 2.5904252529144287,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 22,
+      "file": "shard_022_tr0_e1_02_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2310079,
+      "eps_min": 0.9494959712028503,
+      "eps_max": 2.5859603881835938,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 23,
+      "file": "shard_023_tr0_e1_02_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2304930,
+      "eps_min": 0.9523940086364746,
+      "eps_max": 2.5888586044311523,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 24,
+      "file": "shard_024_tr0_e1_02_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307077,
+      "eps_min": 0.972326934337616,
+      "eps_max": 2.6087915897369385,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 25,
+      "file": "shard_025_tr0_e1_02_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309457,
+      "eps_min": 0.9463400840759277,
+      "eps_max": 2.5828046798706055,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 26,
+      "file": "shard_026_tr0_e1_02_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308658,
+      "eps_min": 0.953740119934082,
+      "eps_max": 2.5902047157287598,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 27,
+      "file": "shard_027_tr0_e1_03_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2321304,
+      "eps_min": 0.8390421867370605,
+      "eps_max": 2.475506544113159,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 28,
+      "file": "shard_028_tr0_e1_03_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2310813,
+      "eps_min": 0.9565412402153015,
+      "eps_max": 2.593005657196045,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 29,
+      "file": "shard_029_tr0_e1_03_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2308890,
+      "eps_min": 0.9753821492195129,
+      "eps_max": 2.611846685409546,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 30,
+      "file": "shard_030_tr0_e1_03_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2310216,
+      "eps_min": 0.9574642181396484,
+      "eps_max": 2.593928813934326,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 31,
+      "file": "shard_031_tr0_e1_03_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2311566,
+      "eps_min": 0.9529994130134583,
+      "eps_max": 2.589463949203491,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 32,
+      "file": "shard_032_tr0_e1_03_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308748,
+      "eps_min": 0.9558976292610168,
+      "eps_max": 2.59236216545105,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 33,
+      "file": "shard_033_tr0_e1_03_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307008,
+      "eps_min": 0.9758305549621582,
+      "eps_max": 2.612294912338257,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 34,
+      "file": "shard_034_tr0_e1_03_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2312018,
+      "eps_min": 0.94984370470047,
+      "eps_max": 2.586308240890503,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 35,
+      "file": "shard_035_tr0_e1_03_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2312366,
+      "eps_min": 0.9572436213493347,
+      "eps_max": 2.5937082767486572,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 36,
+      "file": "shard_036_tr0_e1_04_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320667,
+      "eps_min": 0.8465182185173035,
+      "eps_max": 2.482982873916626,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 37,
+      "file": "shard_037_tr0_e1_04_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308477,
+      "eps_min": 0.9640172123908997,
+      "eps_max": 2.6004817485809326,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 38,
+      "file": "shard_038_tr0_e1_04_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2309179,
+      "eps_min": 0.9828582406044006,
+      "eps_max": 2.6193227767944336,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 39,
+      "file": "shard_039_tr0_e1_04_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2312238,
+      "eps_min": 0.9649403095245361,
+      "eps_max": 2.601404905319214,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 40,
+      "file": "shard_040_tr0_e1_04_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2308858,
+      "eps_min": 0.9604754447937012,
+      "eps_max": 2.596940040588379,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 41,
+      "file": "shard_041_tr0_e1_04_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2309905,
+      "eps_min": 0.963373601436615,
+      "eps_max": 2.5998382568359375,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 42,
+      "file": "shard_042_tr0_e1_04_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2309505,
+      "eps_min": 0.9833065867424011,
+      "eps_max": 2.6197710037231445,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 43,
+      "file": "shard_043_tr0_e1_04_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2311659,
+      "eps_min": 0.9573197364807129,
+      "eps_max": 2.5937843322753906,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 44,
+      "file": "shard_044_tr0_e1_04_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2312910,
+      "eps_min": 0.9647197127342224,
+      "eps_max": 2.601184129714966,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 45,
+      "file": "shard_045_tr0_e1_05_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2319713,
+      "eps_min": 0.8415722250938416,
+      "eps_max": 2.478036642074585,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 46,
+      "file": "shard_046_tr0_e1_05_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2306523,
+      "eps_min": 0.959071159362793,
+      "eps_max": 2.5955357551574707,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 47,
+      "file": "shard_047_tr0_e1_05_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306512,
+      "eps_min": 0.9779122471809387,
+      "eps_max": 2.6143767833709717,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 48,
+      "file": "shard_048_tr0_e1_05_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308780,
+      "eps_min": 0.9599943161010742,
+      "eps_max": 2.596458673477173,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 49,
+      "file": "shard_049_tr0_e1_05_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307116,
+      "eps_min": 0.9555293917655945,
+      "eps_max": 2.591994047164917,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 50,
+      "file": "shard_050_tr0_e1_05_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2304026,
+      "eps_min": 0.9584276080131531,
+      "eps_max": 2.5948922634124756,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 51,
+      "file": "shard_051_tr0_e1_05_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305718,
+      "eps_min": 0.9783604741096497,
+      "eps_max": 2.6148250102996826,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 52,
+      "file": "shard_052_tr0_e1_05_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307281,
+      "eps_min": 0.9523736834526062,
+      "eps_max": 2.5888383388519287,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 53,
+      "file": "shard_053_tr0_e1_05_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308679,
+      "eps_min": 0.9597737193107605,
+      "eps_max": 2.596238374710083,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 54,
+      "file": "shard_054_tr0_e1_06_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320686,
+      "eps_min": 0.8397336006164551,
+      "eps_max": 2.4761979579925537,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 55,
+      "file": "shard_055_tr0_e1_06_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308564,
+      "eps_min": 0.9572325348854065,
+      "eps_max": 2.5936970710754395,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 56,
+      "file": "shard_056_tr0_e1_06_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303405,
+      "eps_min": 0.976073682308197,
+      "eps_max": 2.6125380992889404,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 57,
+      "file": "shard_057_tr0_e1_06_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308498,
+      "eps_min": 0.9581556916236877,
+      "eps_max": 2.5946199893951416,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 58,
+      "file": "shard_058_tr0_e1_06_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2309446,
+      "eps_min": 0.953690767288208,
+      "eps_max": 2.5901553630828857,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 59,
+      "file": "shard_059_tr0_e1_06_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2306856,
+      "eps_min": 0.9565889835357666,
+      "eps_max": 2.5930535793304443,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 60,
+      "file": "shard_060_tr0_e1_06_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305166,
+      "eps_min": 0.976521909236908,
+      "eps_max": 2.6129863262176514,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 61,
+      "file": "shard_061_tr0_e1_06_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2310153,
+      "eps_min": 0.9505350589752197,
+      "eps_max": 2.5869996547698975,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 62,
+      "file": "shard_062_tr0_e1_06_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2311067,
+      "eps_min": 0.957935094833374,
+      "eps_max": 2.5943994522094727,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 63,
+      "file": "shard_063_tr0_e1_07_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2319629,
+      "eps_min": 0.8393734097480774,
+      "eps_max": 2.4758379459381104,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 64,
+      "file": "shard_064_tr0_e1_07_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2309655,
+      "eps_min": 0.9568724632263184,
+      "eps_max": 2.593336820602417,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 65,
+      "file": "shard_065_tr0_e1_07_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307822,
+      "eps_min": 0.9757135510444641,
+      "eps_max": 2.612177848815918,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 66,
+      "file": "shard_066_tr0_e1_07_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2310401,
+      "eps_min": 0.9577955603599548,
+      "eps_max": 2.5942599773406982,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 67,
+      "file": "shard_067_tr0_e1_07_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2308002,
+      "eps_min": 0.9533306956291199,
+      "eps_max": 2.5897951126098633,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 68,
+      "file": "shard_068_tr0_e1_07_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2309330,
+      "eps_min": 0.9562289118766785,
+      "eps_max": 2.592693328857422,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 69,
+      "file": "shard_069_tr0_e1_07_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2308682,
+      "eps_min": 0.976161777973175,
+      "eps_max": 2.612626075744629,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 70,
+      "file": "shard_070_tr0_e1_07_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309709,
+      "eps_min": 0.9501749873161316,
+      "eps_max": 2.586639404296875,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 71,
+      "file": "shard_071_tr0_e1_07_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2310781,
+      "eps_min": 0.9575750231742859,
+      "eps_max": 2.59403920173645,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 72,
+      "file": "shard_072_tr0_e1_08_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320001,
+      "eps_min": 0.8607845306396484,
+      "eps_max": 2.497248888015747,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 73,
+      "file": "shard_073_tr0_e1_08_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2309124,
+      "eps_min": 0.9782835841178894,
+      "eps_max": 2.614748001098633,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 74,
+      "file": "shard_074_tr0_e1_08_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306892,
+      "eps_min": 0.9971246719360352,
+      "eps_max": 2.633589029312134,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 75,
+      "file": "shard_075_tr0_e1_08_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2309968,
+      "eps_min": 0.9792067408561707,
+      "eps_max": 2.615671157836914,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 76,
+      "file": "shard_076_tr0_e1_08_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2310712,
+      "eps_min": 0.9747417569160461,
+      "eps_max": 2.611206293106079,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 77,
+      "file": "shard_077_tr0_e1_08_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305116,
+      "eps_min": 0.9776399731636047,
+      "eps_max": 2.6141045093536377,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 78,
+      "file": "shard_078_tr0_e1_08_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307276,
+      "eps_min": 0.9975728988647461,
+      "eps_max": 2.6340372562408447,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 79,
+      "file": "shard_079_tr0_e1_08_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309782,
+      "eps_min": 0.9715860486030579,
+      "eps_max": 2.608050584793091,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 80,
+      "file": "shard_080_tr0_e1_08_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308799,
+      "eps_min": 0.9789860844612122,
+      "eps_max": 2.615450620651245,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 81,
+      "file": "shard_081_tr0_e1_09_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2312908,
+      "eps_min": 0.9624784588813782,
+      "eps_max": 2.598942995071411,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 82,
+      "file": "shard_082_tr0_e1_09_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305596,
+      "eps_min": 1.0799775123596191,
+      "eps_max": 2.716442108154297,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 83,
+      "file": "shard_083_tr0_e1_09_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2301803,
+      "eps_min": 1.0988184213638306,
+      "eps_max": 2.7352828979492188,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 84,
+      "file": "shard_084_tr0_e1_09_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2304616,
+      "eps_min": 1.0809005498886108,
+      "eps_max": 2.717365264892578,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 85,
+      "file": "shard_085_tr0_e1_09_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304693,
+      "eps_min": 1.0764356851577759,
+      "eps_max": 2.712900161743164,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 86,
+      "file": "shard_086_tr0_e1_09_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2302298,
+      "eps_min": 1.0793339014053345,
+      "eps_max": 2.7157986164093018,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 87,
+      "file": "shard_087_tr0_e1_09_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2299840,
+      "eps_min": 1.0992668867111206,
+      "eps_max": 2.7357311248779297,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 88,
+      "file": "shard_088_tr0_e1_09_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304212,
+      "eps_min": 1.0732799768447876,
+      "eps_max": 2.709744691848755,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 89,
+      "file": "shard_089_tr0_e1_09_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304647,
+      "eps_min": 1.0806798934936523,
+      "eps_max": 2.717144727706909,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 90,
+      "file": "shard_090_tr0_e1_10_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2311650,
+      "eps_min": 0.9634988903999329,
+      "eps_max": 2.599963426589966,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 91,
+      "file": "shard_091_tr0_e1_10_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2304287,
+      "eps_min": 1.0809979438781738,
+      "eps_max": 2.7174625396728516,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 92,
+      "file": "shard_092_tr0_e1_10_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2302414,
+      "eps_min": 1.0998389720916748,
+      "eps_max": 2.7363033294677734,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 93,
+      "file": "shard_093_tr0_e1_10_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2303572,
+      "eps_min": 1.0819209814071655,
+      "eps_max": 2.718385696411133,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 94,
+      "file": "shard_094_tr0_e1_10_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2303076,
+      "eps_min": 1.0774561166763306,
+      "eps_max": 2.7139205932617188,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 95,
+      "file": "shard_095_tr0_e1_10_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2285274,
+      "eps_min": 1.0803543329238892,
+      "eps_max": 2.7168188095092773,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 96,
+      "file": "shard_096_tr0_e1_10_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2301299,
+      "eps_min": 1.1002871990203857,
+      "eps_max": 2.7367515563964844,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 97,
+      "file": "shard_097_tr0_e1_10_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2302952,
+      "eps_min": 1.0743004083633423,
+      "eps_max": 2.7107648849487305,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 98,
+      "file": "shard_098_tr0_e1_10_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304363,
+      "eps_min": 1.0817004442214966,
+      "eps_max": 2.718165159225464,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 99,
+      "file": "shard_099_tr0_e1_11_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2310785,
+      "eps_min": 1.0514787435531616,
+      "eps_max": 2.68794322013855,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 100,
+      "file": "shard_100_tr0_e1_11_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2301565,
+      "eps_min": 1.1689777374267578,
+      "eps_max": 2.8054420948028564,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 101,
+      "file": "shard_101_tr0_e1_11_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2299288,
+      "eps_min": 1.1878188848495483,
+      "eps_max": 2.8242833614349365,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 102,
+      "file": "shard_102_tr0_e1_11_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2301528,
+      "eps_min": 1.169900894165039,
+      "eps_max": 2.8063652515411377,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 103,
+      "file": "shard_103_tr0_e1_11_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2302491,
+      "eps_min": 1.1654359102249146,
+      "eps_max": 2.8019001483917236,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 104,
+      "file": "shard_104_tr0_e1_11_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2298033,
+      "eps_min": 1.1683341264724731,
+      "eps_max": 2.8047988414764404,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 105,
+      "file": "shard_105_tr0_e1_11_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2299168,
+      "eps_min": 1.1882671117782593,
+      "eps_max": 2.8247315883636475,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 106,
+      "file": "shard_106_tr0_e1_11_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2301709,
+      "eps_min": 1.1622802019119263,
+      "eps_max": 2.7987449169158936,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 107,
+      "file": "shard_107_tr0_e1_11_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2300496,
+      "eps_min": 1.1696802377700806,
+      "eps_max": 2.8061447143554688,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 108,
+      "file": "shard_108_tr0_e1_12_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2314228,
+      "eps_min": 0.9820680022239685,
+      "eps_max": 2.618532419204712,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 109,
+      "file": "shard_109_tr0_e1_12_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305842,
+      "eps_min": 1.0995670557022095,
+      "eps_max": 2.7360312938690186,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 110,
+      "file": "shard_110_tr0_e1_12_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303265,
+      "eps_min": 1.1184080839157104,
+      "eps_max": 2.7548725605010986,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 111,
+      "file": "shard_111_tr0_e1_12_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2304667,
+      "eps_min": 1.1004900932312012,
+      "eps_max": 2.7369544506073,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 112,
+      "file": "shard_112_tr0_e1_12_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307074,
+      "eps_min": 1.0960252285003662,
+      "eps_max": 2.732489585876465,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 113,
+      "file": "shard_113_tr0_e1_12_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303089,
+      "eps_min": 1.0989233255386353,
+      "eps_max": 2.7353878021240234,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 114,
+      "file": "shard_114_tr0_e1_12_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2300490,
+      "eps_min": 1.1188563108444214,
+      "eps_max": 2.7553207874298096,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 115,
+      "file": "shard_115_tr0_e1_12_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2305670,
+      "eps_min": 1.0928694009780884,
+      "eps_max": 2.7293338775634766,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 116,
+      "file": "shard_116_tr0_e1_12_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304757,
+      "eps_min": 1.1002694368362427,
+      "eps_max": 2.7367336750030518,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 117,
+      "file": "shard_117_tr0_e1_13_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2311697,
+      "eps_min": 0.9414998888969421,
+      "eps_max": 2.5779643058776855,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 118,
+      "file": "shard_118_tr0_e1_13_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2303403,
+      "eps_min": 1.058998942375183,
+      "eps_max": 2.695463180541992,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 119,
+      "file": "shard_119_tr0_e1_13_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303719,
+      "eps_min": 1.077839970588684,
+      "eps_max": 2.714304208755493,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 120,
+      "file": "shard_120_tr0_e1_13_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2304760,
+      "eps_min": 1.0599219799041748,
+      "eps_max": 2.6963863372802734,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 121,
+      "file": "shard_121_tr0_e1_13_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2301725,
+      "eps_min": 1.0554571151733398,
+      "eps_max": 2.6919214725494385,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 122,
+      "file": "shard_122_tr0_e1_13_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303721,
+      "eps_min": 1.0583553314208984,
+      "eps_max": 2.694819688796997,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 123,
+      "file": "shard_123_tr0_e1_13_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2302707,
+      "eps_min": 1.078288197517395,
+      "eps_max": 2.7147529125213623,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 124,
+      "file": "shard_124_tr0_e1_13_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2303014,
+      "eps_min": 1.0523014068603516,
+      "eps_max": 2.68876576423645,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 125,
+      "file": "shard_125_tr0_e1_13_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304901,
+      "eps_min": 1.0597013235092163,
+      "eps_max": 2.6961658000946045,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 126,
+      "file": "shard_126_tr0_e1_14_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2312989,
+      "eps_min": 0.9963788986206055,
+      "eps_max": 2.632843255996704,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 127,
+      "file": "shard_127_tr0_e1_14_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2304647,
+      "eps_min": 1.1138778924942017,
+      "eps_max": 2.75034236907959,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 128,
+      "file": "shard_128_tr0_e1_14_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303608,
+      "eps_min": 1.1327189207077026,
+      "eps_max": 2.769183397293091,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 129,
+      "file": "shard_129_tr0_e1_14_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305850,
+      "eps_min": 1.1148009300231934,
+      "eps_max": 2.751265525817871,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 130,
+      "file": "shard_130_tr0_e1_14_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304615,
+      "eps_min": 1.110336184501648,
+      "eps_max": 2.746800661087036,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 131,
+      "file": "shard_131_tr0_e1_14_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2300034,
+      "eps_min": 1.1132344007492065,
+      "eps_max": 2.7496988773345947,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 132,
+      "file": "shard_132_tr0_e1_14_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2302486,
+      "eps_min": 1.1331672668457031,
+      "eps_max": 2.7696316242218018,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 133,
+      "file": "shard_133_tr0_e1_14_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304345,
+      "eps_min": 1.1071804761886597,
+      "eps_max": 2.743644952774048,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 134,
+      "file": "shard_134_tr0_e1_14_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2303721,
+      "eps_min": 1.1145802736282349,
+      "eps_max": 2.751044988632202,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 135,
+      "file": "shard_135_tr0_e1_15_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2310615,
+      "eps_min": 1.0201281309127808,
+      "eps_max": 2.656592607498169,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 136,
+      "file": "shard_136_tr0_e1_15_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302201,
+      "eps_min": 1.1376272439956665,
+      "eps_max": 2.7740917205810547,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 137,
+      "file": "shard_137_tr0_e1_15_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2301581,
+      "eps_min": 1.1564682722091675,
+      "eps_max": 2.7929325103759766,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 138,
+      "file": "shard_138_tr0_e1_15_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2302370,
+      "eps_min": 1.1385502815246582,
+      "eps_max": 2.775014877319336,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 139,
+      "file": "shard_139_tr0_e1_15_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2302199,
+      "eps_min": 1.1340854167938232,
+      "eps_max": 2.770549774169922,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 140,
+      "file": "shard_140_tr0_e1_15_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2301879,
+      "eps_min": 1.1369836330413818,
+      "eps_max": 2.7734482288360596,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 141,
+      "file": "shard_141_tr0_e1_15_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2299163,
+      "eps_min": 1.1569164991378784,
+      "eps_max": 2.7933807373046875,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 142,
+      "file": "shard_142_tr0_e1_15_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2303304,
+      "eps_min": 1.130929708480835,
+      "eps_max": 2.7673943042755127,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 143,
+      "file": "shard_143_tr0_e1_15_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2302920,
+      "eps_min": 1.1383296251296997,
+      "eps_max": 2.774794340133667,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 144,
+      "file": "shard_144_tr0_e1_16_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2312378,
+      "eps_min": 1.0041838884353638,
+      "eps_max": 2.640648365020752,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 145,
+      "file": "shard_145_tr0_e1_16_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2307009,
+      "eps_min": 1.1216830015182495,
+      "eps_max": 2.7581474781036377,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 146,
+      "file": "shard_146_tr0_e1_16_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2305777,
+      "eps_min": 1.140523910522461,
+      "eps_max": 2.7769882678985596,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 147,
+      "file": "shard_147_tr0_e1_16_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2307945,
+      "eps_min": 1.1226059198379517,
+      "eps_max": 2.759070634841919,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 148,
+      "file": "shard_148_tr0_e1_16_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2305266,
+      "eps_min": 1.1181411743164062,
+      "eps_max": 2.754605531692505,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 149,
+      "file": "shard_149_tr0_e1_16_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303976,
+      "eps_min": 1.1210393905639648,
+      "eps_max": 2.7575042247772217,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 150,
+      "file": "shard_150_tr0_e1_16_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2303312,
+      "eps_min": 1.1409722566604614,
+      "eps_max": 2.7774364948272705,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 151,
+      "file": "shard_151_tr0_e1_16_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2302574,
+      "eps_min": 1.114985466003418,
+      "eps_max": 2.751450300216675,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 152,
+      "file": "shard_152_tr0_e1_16_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2306048,
+      "eps_min": 1.1223853826522827,
+      "eps_max": 2.75885009765625,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 153,
+      "file": "shard_153_tr0_e1_17_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2311294,
+      "eps_min": 0.9577429890632629,
+      "eps_max": 2.594207525253296,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 154,
+      "file": "shard_154_tr0_e1_17_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302405,
+      "eps_min": 1.075242042541504,
+      "eps_max": 2.7117063999176025,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 155,
+      "file": "shard_155_tr0_e1_17_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303458,
+      "eps_min": 1.0940830707550049,
+      "eps_max": 2.7305476665496826,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 156,
+      "file": "shard_156_tr0_e1_17_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305496,
+      "eps_min": 1.0761650800704956,
+      "eps_max": 2.7126293182373047,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 157,
+      "file": "shard_157_tr0_e1_17_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2303432,
+      "eps_min": 1.0717002153396606,
+      "eps_max": 2.708164930343628,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 158,
+      "file": "shard_158_tr0_e1_17_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2301513,
+      "eps_min": 1.0745984315872192,
+      "eps_max": 2.7110626697540283,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 159,
+      "file": "shard_159_tr0_e1_17_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2303363,
+      "eps_min": 1.0945314168930054,
+      "eps_max": 2.7309958934783936,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 160,
+      "file": "shard_160_tr0_e1_17_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304851,
+      "eps_min": 1.0685445070266724,
+      "eps_max": 2.7050087451934814,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 161,
+      "file": "shard_161_tr0_e1_17_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2302786,
+      "eps_min": 1.0759445428848267,
+      "eps_max": 2.7124087810516357,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 162,
+      "file": "shard_162_tr0_e1_18_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2319175,
+      "eps_min": 0.8420308232307434,
+      "eps_max": 2.4784953594207764,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 163,
+      "file": "shard_163_tr0_e1_18_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308419,
+      "eps_min": 0.9595298767089844,
+      "eps_max": 2.595994234085083,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 164,
+      "file": "shard_164_tr0_e1_18_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2305766,
+      "eps_min": 0.9783708453178406,
+      "eps_max": 2.614835500717163,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 165,
+      "file": "shard_165_tr0_e1_18_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2307126,
+      "eps_min": 0.9604528546333313,
+      "eps_max": 2.5969173908233643,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 166,
+      "file": "shard_166_tr0_e1_18_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2308469,
+      "eps_min": 0.9559881091117859,
+      "eps_max": 2.5924525260925293,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 167,
+      "file": "shard_167_tr0_e1_18_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305517,
+      "eps_min": 0.9588861465454102,
+      "eps_max": 2.595350742340088,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 168,
+      "file": "shard_168_tr0_e1_18_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2303573,
+      "eps_min": 0.9788190722465515,
+      "eps_max": 2.615283727645874,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 169,
+      "file": "shard_169_tr0_e1_18_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307789,
+      "eps_min": 0.9528322219848633,
+      "eps_max": 2.589296817779541,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 170,
+      "file": "shard_170_tr0_e1_18_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2306829,
+      "eps_min": 0.9602322578430176,
+      "eps_max": 2.5966968536376953,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 171,
+      "file": "shard_171_tr0_e1_19_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2313026,
+      "eps_min": 0.9013826847076416,
+      "eps_max": 2.5378472805023193,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 172,
+      "file": "shard_172_tr0_e1_19_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305132,
+      "eps_min": 1.0188816785812378,
+      "eps_max": 2.655346155166626,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 173,
+      "file": "shard_173_tr0_e1_19_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2301933,
+      "eps_min": 1.0377227067947388,
+      "eps_max": 2.674187421798706,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 174,
+      "file": "shard_174_tr0_e1_19_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305486,
+      "eps_min": 1.019804835319519,
+      "eps_max": 2.6562693119049072,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 175,
+      "file": "shard_175_tr0_e1_19_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304802,
+      "eps_min": 1.015339970588684,
+      "eps_max": 2.6518044471740723,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 176,
+      "file": "shard_176_tr0_e1_19_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305441,
+      "eps_min": 1.0182381868362427,
+      "eps_max": 2.654702663421631,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 177,
+      "file": "shard_177_tr0_e1_19_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2304351,
+      "eps_min": 1.0381710529327393,
+      "eps_max": 2.674635648727417,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 178,
+      "file": "shard_178_tr0_e1_19_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2305058,
+      "eps_min": 1.0121842622756958,
+      "eps_max": 2.648648738861084,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 179,
+      "file": "shard_179_tr0_e1_19_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2305626,
+      "eps_min": 1.0195841789245605,
+      "eps_max": 2.656048536300659,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 180,
+      "file": "shard_180_tr0_e1_20_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2318542,
+      "eps_min": 0.8368378281593323,
+      "eps_max": 2.4733023643493652,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 181,
+      "file": "shard_181_tr0_e1_20_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2306300,
+      "eps_min": 0.9543368816375732,
+      "eps_max": 2.590801477432251,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 182,
+      "file": "shard_182_tr0_e1_20_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2308628,
+      "eps_min": 0.9731779098510742,
+      "eps_max": 2.609642267227173,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 183,
+      "file": "shard_183_tr0_e1_20_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2309899,
+      "eps_min": 0.9552599787712097,
+      "eps_max": 2.591724395751953,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 184,
+      "file": "shard_184_tr0_e1_20_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307586,
+      "eps_min": 0.9507951140403748,
+      "eps_max": 2.587259531021118,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 185,
+      "file": "shard_185_tr0_e1_20_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2302785,
+      "eps_min": 0.9536932110786438,
+      "eps_max": 2.5901577472686768,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 186,
+      "file": "shard_186_tr0_e1_20_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307514,
+      "eps_min": 0.9736261963844299,
+      "eps_max": 2.610090732574463,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 187,
+      "file": "shard_187_tr0_e1_20_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307839,
+      "eps_min": 0.9476394057273865,
+      "eps_max": 2.58410382270813,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 188,
+      "file": "shard_188_tr0_e1_20_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2306504,
+      "eps_min": 0.9550393223762512,
+      "eps_max": 2.591503858566284,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 189,
+      "file": "shard_189_tr0_e1_21_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2316415,
+      "eps_min": 0.8992974162101746,
+      "eps_max": 2.535761833190918,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 190,
+      "file": "shard_190_tr0_e1_21_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2288820,
+      "eps_min": 1.0167964696884155,
+      "eps_max": 2.6532609462738037,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 191,
+      "file": "shard_191_tr0_e1_21_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303476,
+      "eps_min": 1.0356374979019165,
+      "eps_max": 2.6721019744873047,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 192,
+      "file": "shard_192_tr0_e1_21_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305347,
+      "eps_min": 1.0177195072174072,
+      "eps_max": 2.654184103012085,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 193,
+      "file": "shard_193_tr0_e1_21_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2306496,
+      "eps_min": 1.0132546424865723,
+      "eps_max": 2.649718999862671,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 194,
+      "file": "shard_194_tr0_e1_21_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303307,
+      "eps_min": 1.0161527395248413,
+      "eps_max": 2.6526172161102295,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 195,
+      "file": "shard_195_tr0_e1_21_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2301189,
+      "eps_min": 1.0360857248306274,
+      "eps_max": 2.6725502014160156,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 196,
+      "file": "shard_196_tr0_e1_21_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2305664,
+      "eps_min": 1.0100988149642944,
+      "eps_max": 2.6465632915496826,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 197,
+      "file": "shard_197_tr0_e1_21_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304489,
+      "eps_min": 1.0174988508224487,
+      "eps_max": 2.653963327407837,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 198,
+      "file": "shard_198_tr0_e1_22_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2315716,
+      "eps_min": 0.8652260899543762,
+      "eps_max": 2.501690626144409,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 199,
+      "file": "shard_199_tr0_e1_22_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308767,
+      "eps_min": 0.9827251434326172,
+      "eps_max": 2.619189500808716,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 200,
+      "file": "shard_200_tr0_e1_22_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303952,
+      "eps_min": 1.0015660524368286,
+      "eps_max": 2.638030767440796,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 201,
+      "file": "shard_201_tr0_e1_22_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308162,
+      "eps_min": 0.9836481213569641,
+      "eps_max": 2.620112657546997,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 202,
+      "file": "shard_202_tr0_e1_22_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2308709,
+      "eps_min": 0.9791833758354187,
+      "eps_max": 2.615647792816162,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 203,
+      "file": "shard_203_tr0_e1_22_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2306128,
+      "eps_min": 0.9820815920829773,
+      "eps_max": 2.6185460090637207,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 204,
+      "file": "shard_204_tr0_e1_22_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305498,
+      "eps_min": 1.0020145177841187,
+      "eps_max": 2.638478994369507,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 205,
+      "file": "shard_205_tr0_e1_22_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2305639,
+      "eps_min": 0.9760276675224304,
+      "eps_max": 2.612492084503174,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 206,
+      "file": "shard_206_tr0_e1_22_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2307502,
+      "eps_min": 0.9834275245666504,
+      "eps_max": 2.619892120361328,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 207,
+      "file": "shard_207_tr0_e1_23_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2314858,
+      "eps_min": 0.8916940093040466,
+      "eps_max": 2.52815842628479,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 208,
+      "file": "shard_208_tr0_e1_23_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2304906,
+      "eps_min": 1.0091930627822876,
+      "eps_max": 2.645657539367676,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 209,
+      "file": "shard_209_tr0_e1_23_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306463,
+      "eps_min": 1.0280340909957886,
+      "eps_max": 2.6644985675811768,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 210,
+      "file": "shard_210_tr0_e1_23_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2304948,
+      "eps_min": 1.0101161003112793,
+      "eps_max": 2.646580457687378,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 211,
+      "file": "shard_211_tr0_e1_23_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2306808,
+      "eps_min": 1.0056512355804443,
+      "eps_max": 2.642115831375122,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 212,
+      "file": "shard_212_tr0_e1_23_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305057,
+      "eps_min": 1.008549451828003,
+      "eps_max": 2.6450140476226807,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 213,
+      "file": "shard_213_tr0_e1_23_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305531,
+      "eps_min": 1.0284823179244995,
+      "eps_max": 2.6649467945098877,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 214,
+      "file": "shard_214_tr0_e1_23_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307836,
+      "eps_min": 1.002495527267456,
+      "eps_max": 2.638960123062134,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 215,
+      "file": "shard_215_tr0_e1_23_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304523,
+      "eps_min": 1.0098954439163208,
+      "eps_max": 2.646359920501709,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 216,
+      "file": "shard_216_tr0_e1_24_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2316509,
+      "eps_min": 0.8623983263969421,
+      "eps_max": 2.4988629817962646,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 217,
+      "file": "shard_217_tr0_e1_24_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2307617,
+      "eps_min": 0.9798973202705383,
+      "eps_max": 2.6163618564605713,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 218,
+      "file": "shard_218_tr0_e1_24_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2305907,
+      "eps_min": 0.9987384676933289,
+      "eps_max": 2.6352031230926514,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 219,
+      "file": "shard_219_tr0_e1_24_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308767,
+      "eps_min": 0.9808204770088196,
+      "eps_max": 2.6172850131988525,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 220,
+      "file": "shard_220_tr0_e1_24_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2309704,
+      "eps_min": 0.9763555526733398,
+      "eps_max": 2.6128201484680176,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 221,
+      "file": "shard_221_tr0_e1_24_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2306358,
+      "eps_min": 0.9792537689208984,
+      "eps_max": 2.615718364715576,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 222,
+      "file": "shard_222_tr0_e1_24_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2303589,
+      "eps_min": 0.9991866946220398,
+      "eps_max": 2.6356513500213623,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 223,
+      "file": "shard_223_tr0_e1_24_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307258,
+      "eps_min": 0.9731998443603516,
+      "eps_max": 2.6096644401550293,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 224,
+      "file": "shard_224_tr0_e1_24_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2307182,
+      "eps_min": 0.9805998802185059,
+      "eps_max": 2.6170644760131836,
+      "num_local_pareto": 132
+    },
+    {
+      "shard_id": 225,
+      "file": "shard_225_tr1_e1_00_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2317939,
+      "eps_min": 0.3039233088493347,
+      "eps_max": 1.8971344232559204,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 226,
+      "file": "shard_226_tr1_e1_00_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2312961,
+      "eps_min": 0.4152950346469879,
+      "eps_max": 2.0085062980651855,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 227,
+      "file": "shard_227_tr1_e1_00_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2313079,
+      "eps_min": 0.41603395342826843,
+      "eps_max": 2.0092451572418213,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 228,
+      "file": "shard_228_tr1_e1_00_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2314083,
+      "eps_min": 0.41861316561698914,
+      "eps_max": 2.011824369430542,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 229,
+      "file": "shard_229_tr1_e1_00_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2314709,
+      "eps_min": 0.42464306950569153,
+      "eps_max": 2.0178544521331787,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 230,
+      "file": "shard_230_tr1_e1_00_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2312452,
+      "eps_min": 0.4217708110809326,
+      "eps_max": 2.014981985092163,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 231,
+      "file": "shard_231_tr1_e1_00_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2311705,
+      "eps_min": 0.41680729389190674,
+      "eps_max": 2.0100185871124268,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 232,
+      "file": "shard_232_tr1_e1_00_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2311321,
+      "eps_min": 0.4241481125354767,
+      "eps_max": 2.017359495162964,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 233,
+      "file": "shard_233_tr1_e1_00_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2314659,
+      "eps_min": 0.4159986972808838,
+      "eps_max": 2.0092098712921143,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 234,
+      "file": "shard_234_tr1_e1_01_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2321645,
+      "eps_min": 0.8399667143821716,
+      "eps_max": 2.433177947998047,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 235,
+      "file": "shard_235_tr1_e1_01_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308515,
+      "eps_min": 0.9513384699821472,
+      "eps_max": 2.5445497035980225,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 236,
+      "file": "shard_236_tr1_e1_01_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2310671,
+      "eps_min": 0.952077329158783,
+      "eps_max": 2.545288562774658,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 237,
+      "file": "shard_237_tr1_e1_01_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2309007,
+      "eps_min": 0.9546565413475037,
+      "eps_max": 2.547867774963379,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 238,
+      "file": "shard_238_tr1_e1_01_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2309859,
+      "eps_min": 0.9606865048408508,
+      "eps_max": 2.5538976192474365,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 239,
+      "file": "shard_239_tr1_e1_01_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2307966,
+      "eps_min": 0.9578142166137695,
+      "eps_max": 2.551025390625,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 240,
+      "file": "shard_240_tr1_e1_01_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2306829,
+      "eps_min": 0.9528506398200989,
+      "eps_max": 2.5460619926452637,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 241,
+      "file": "shard_241_tr1_e1_01_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309179,
+      "eps_min": 0.9601914882659912,
+      "eps_max": 2.5534026622772217,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 242,
+      "file": "shard_242_tr1_e1_01_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308298,
+      "eps_min": 0.9520421028137207,
+      "eps_max": 2.545253276824951,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 243,
+      "file": "shard_243_tr1_e1_02_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2321506,
+      "eps_min": 0.8599593043327332,
+      "eps_max": 2.4531705379486084,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 244,
+      "file": "shard_244_tr1_e1_02_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2309181,
+      "eps_min": 0.9713310599327087,
+      "eps_max": 2.564542293548584,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 245,
+      "file": "shard_245_tr1_e1_02_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2308836,
+      "eps_min": 0.9720699191093445,
+      "eps_max": 2.5652811527252197,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 246,
+      "file": "shard_246_tr1_e1_02_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2311217,
+      "eps_min": 0.9746491312980652,
+      "eps_max": 2.5678603649139404,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 247,
+      "file": "shard_247_tr1_e1_02_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2311498,
+      "eps_min": 0.9806790351867676,
+      "eps_max": 2.573890447616577,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 248,
+      "file": "shard_248_tr1_e1_02_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2309058,
+      "eps_min": 0.9778067469596863,
+      "eps_max": 2.5710179805755615,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 249,
+      "file": "shard_249_tr1_e1_02_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307264,
+      "eps_min": 0.9728432297706604,
+      "eps_max": 2.566054582595825,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 250,
+      "file": "shard_250_tr1_e1_02_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309643,
+      "eps_min": 0.9801840782165527,
+      "eps_max": 2.5733954906463623,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 251,
+      "file": "shard_251_tr1_e1_02_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2310303,
+      "eps_min": 0.9720346927642822,
+      "eps_max": 2.5652458667755127,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 252,
+      "file": "shard_252_tr1_e1_03_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2321116,
+      "eps_min": 0.8324806094169617,
+      "eps_max": 2.425691843032837,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 253,
+      "file": "shard_253_tr1_e1_03_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2311220,
+      "eps_min": 0.9438522458076477,
+      "eps_max": 2.5370635986328125,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 254,
+      "file": "shard_254_tr1_e1_03_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2311122,
+      "eps_min": 0.944591224193573,
+      "eps_max": 2.5378024578094482,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 255,
+      "file": "shard_255_tr1_e1_03_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2311691,
+      "eps_min": 0.9471704363822937,
+      "eps_max": 2.540381669998169,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 256,
+      "file": "shard_256_tr1_e1_03_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2312860,
+      "eps_min": 0.9532003402709961,
+      "eps_max": 2.5464115142822266,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 257,
+      "file": "shard_257_tr1_e1_03_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2310478,
+      "eps_min": 0.9503280520439148,
+      "eps_max": 2.54353928565979,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 258,
+      "file": "shard_258_tr1_e1_03_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2310361,
+      "eps_min": 0.9453646540641785,
+      "eps_max": 2.5385758876800537,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 259,
+      "file": "shard_259_tr1_e1_03_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2308928,
+      "eps_min": 0.9527053833007812,
+      "eps_max": 2.5459165573120117,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 260,
+      "file": "shard_260_tr1_e1_03_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2312843,
+      "eps_min": 0.944555938243866,
+      "eps_max": 2.537767171859741,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 261,
+      "file": "shard_261_tr1_e1_04_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2323270,
+      "eps_min": 0.8583214282989502,
+      "eps_max": 2.4515326023101807,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 262,
+      "file": "shard_262_tr1_e1_04_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308838,
+      "eps_min": 0.9696931838989258,
+      "eps_max": 2.5629043579101562,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 263,
+      "file": "shard_263_tr1_e1_04_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2311545,
+      "eps_min": 0.9704321026802063,
+      "eps_max": 2.563643217086792,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 264,
+      "file": "shard_264_tr1_e1_04_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2313056,
+      "eps_min": 0.973011314868927,
+      "eps_max": 2.5662224292755127,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 265,
+      "file": "shard_265_tr1_e1_04_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2312730,
+      "eps_min": 0.9790412783622742,
+      "eps_max": 2.5722525119781494,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 266,
+      "file": "shard_266_tr1_e1_04_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2309908,
+      "eps_min": 0.9761689305305481,
+      "eps_max": 2.569380044937134,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 267,
+      "file": "shard_267_tr1_e1_04_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2309860,
+      "eps_min": 0.9712054133415222,
+      "eps_max": 2.5644166469573975,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 268,
+      "file": "shard_268_tr1_e1_04_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2310562,
+      "eps_min": 0.9785463213920593,
+      "eps_max": 2.5717575550079346,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 269,
+      "file": "shard_269_tr1_e1_04_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2310896,
+      "eps_min": 0.9703968167304993,
+      "eps_max": 2.563607931137085,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 270,
+      "file": "shard_270_tr1_e1_05_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320166,
+      "eps_min": 0.8471951484680176,
+      "eps_max": 2.440406322479248,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 271,
+      "file": "shard_271_tr1_e1_05_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308244,
+      "eps_min": 0.9585669636726379,
+      "eps_max": 2.5517780780792236,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 272,
+      "file": "shard_272_tr1_e1_05_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307699,
+      "eps_min": 0.9593058228492737,
+      "eps_max": 2.5525171756744385,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 273,
+      "file": "shard_273_tr1_e1_05_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2310346,
+      "eps_min": 0.9618850350379944,
+      "eps_max": 2.55509614944458,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 274,
+      "file": "shard_274_tr1_e1_05_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2310105,
+      "eps_min": 0.9679149985313416,
+      "eps_max": 2.561126232147217,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 275,
+      "file": "shard_275_tr1_e1_05_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308073,
+      "eps_min": 0.9650426506996155,
+      "eps_max": 2.558253765106201,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 276,
+      "file": "shard_276_tr1_e1_05_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307318,
+      "eps_min": 0.9600791931152344,
+      "eps_max": 2.5532901287078857,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 277,
+      "file": "shard_277_tr1_e1_05_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2308449,
+      "eps_min": 0.9674200415611267,
+      "eps_max": 2.560631275177002,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 278,
+      "file": "shard_278_tr1_e1_05_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308592,
+      "eps_min": 0.9592706561088562,
+      "eps_max": 2.5524818897247314,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 279,
+      "file": "shard_279_tr1_e1_06_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2319387,
+      "eps_min": 0.8503372669219971,
+      "eps_max": 2.4435484409332275,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 280,
+      "file": "shard_280_tr1_e1_06_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308982,
+      "eps_min": 0.9617090225219727,
+      "eps_max": 2.554920196533203,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 281,
+      "file": "shard_281_tr1_e1_06_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2308731,
+      "eps_min": 0.9624479413032532,
+      "eps_max": 2.555659055709839,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 282,
+      "file": "shard_282_tr1_e1_06_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2310006,
+      "eps_min": 0.9650271534919739,
+      "eps_max": 2.5582382678985596,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 283,
+      "file": "shard_283_tr1_e1_06_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2311065,
+      "eps_min": 0.971057116985321,
+      "eps_max": 2.5642683506011963,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 284,
+      "file": "shard_284_tr1_e1_06_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2310742,
+      "eps_min": 0.968184769153595,
+      "eps_max": 2.5613958835601807,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 285,
+      "file": "shard_285_tr1_e1_06_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2291974,
+      "eps_min": 0.9632212519645691,
+      "eps_max": 2.5564324855804443,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 286,
+      "file": "shard_286_tr1_e1_06_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307849,
+      "eps_min": 0.9705621600151062,
+      "eps_max": 2.5637733936309814,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 287,
+      "file": "shard_287_tr1_e1_06_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2310057,
+      "eps_min": 0.9624126553535461,
+      "eps_max": 2.555623769760132,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 288,
+      "file": "shard_288_tr1_e1_07_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320559,
+      "eps_min": 0.8520615696907043,
+      "eps_max": 2.44527268409729,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 289,
+      "file": "shard_289_tr1_e1_07_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2307321,
+      "eps_min": 0.9634332656860352,
+      "eps_max": 2.5566446781158447,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 290,
+      "file": "shard_290_tr1_e1_07_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2309492,
+      "eps_min": 0.9641721844673157,
+      "eps_max": 2.5573832988739014,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 291,
+      "file": "shard_291_tr1_e1_07_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2310541,
+      "eps_min": 0.9667513966560364,
+      "eps_max": 2.559962749481201,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 292,
+      "file": "shard_292_tr1_e1_07_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307456,
+      "eps_min": 0.9727813601493835,
+      "eps_max": 2.565992593765259,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 293,
+      "file": "shard_293_tr1_e1_07_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308829,
+      "eps_min": 0.9699090123176575,
+      "eps_max": 2.5631203651428223,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 294,
+      "file": "shard_294_tr1_e1_07_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2308303,
+      "eps_min": 0.9649456143379211,
+      "eps_max": 2.558156728744507,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 295,
+      "file": "shard_295_tr1_e1_07_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309079,
+      "eps_min": 0.9722864031791687,
+      "eps_max": 2.565497636795044,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 296,
+      "file": "shard_296_tr1_e1_07_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2307845,
+      "eps_min": 0.9641368985176086,
+      "eps_max": 2.5573482513427734,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 297,
+      "file": "shard_297_tr1_e1_08_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2322775,
+      "eps_min": 0.8694402575492859,
+      "eps_max": 2.462651491165161,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 298,
+      "file": "shard_298_tr1_e1_08_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2309779,
+      "eps_min": 0.9808120131492615,
+      "eps_max": 2.5740232467651367,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 299,
+      "file": "shard_299_tr1_e1_08_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2309223,
+      "eps_min": 0.981550931930542,
+      "eps_max": 2.5747621059417725,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 300,
+      "file": "shard_300_tr1_e1_08_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2313679,
+      "eps_min": 0.9841301441192627,
+      "eps_max": 2.577341318130493,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 301,
+      "file": "shard_301_tr1_e1_08_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2311741,
+      "eps_min": 0.9901600480079651,
+      "eps_max": 2.58337140083313,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 302,
+      "file": "shard_302_tr1_e1_08_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2310387,
+      "eps_min": 0.9872877597808838,
+      "eps_max": 2.5804989337921143,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 303,
+      "file": "shard_303_tr1_e1_08_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2309286,
+      "eps_min": 0.9823241829872131,
+      "eps_max": 2.575535535812378,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 304,
+      "file": "shard_304_tr1_e1_08_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2311058,
+      "eps_min": 0.9896650314331055,
+      "eps_max": 2.582876205444336,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 305,
+      "file": "shard_305_tr1_e1_08_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2312483,
+      "eps_min": 0.981515645980835,
+      "eps_max": 2.5747268199920654,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 306,
+      "file": "shard_306_tr1_e1_09_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2309562,
+      "eps_min": 1.0108498334884644,
+      "eps_max": 2.6040608882904053,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 307,
+      "file": "shard_307_tr1_e1_09_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302447,
+      "eps_min": 1.1222214698791504,
+      "eps_max": 2.71543288230896,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 308,
+      "file": "shard_308_tr1_e1_09_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2302890,
+      "eps_min": 1.1229604482650757,
+      "eps_max": 2.716171979904175,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 309,
+      "file": "shard_309_tr1_e1_09_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2303209,
+      "eps_min": 1.1255396604537964,
+      "eps_max": 2.7187507152557373,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 310,
+      "file": "shard_310_tr1_e1_09_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304811,
+      "eps_min": 1.131569504737854,
+      "eps_max": 2.724781036376953,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 311,
+      "file": "shard_311_tr1_e1_09_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303912,
+      "eps_min": 1.1286972761154175,
+      "eps_max": 2.7219085693359375,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 312,
+      "file": "shard_312_tr1_e1_09_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2303004,
+      "eps_min": 1.123733639717102,
+      "eps_max": 2.716944932937622,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 313,
+      "file": "shard_313_tr1_e1_09_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2301469,
+      "eps_min": 1.1310745477676392,
+      "eps_max": 2.724285840988159,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 314,
+      "file": "shard_314_tr1_e1_09_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2303421,
+      "eps_min": 1.1229251623153687,
+      "eps_max": 2.7161362171173096,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 315,
+      "file": "shard_315_tr1_e1_10_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2312524,
+      "eps_min": 0.9898836612701416,
+      "eps_max": 2.583094835281372,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 316,
+      "file": "shard_316_tr1_e1_10_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2301520,
+      "eps_min": 1.1012555360794067,
+      "eps_max": 2.6944668292999268,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 317,
+      "file": "shard_317_tr1_e1_10_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303959,
+      "eps_min": 1.1019943952560425,
+      "eps_max": 2.6952056884765625,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 318,
+      "file": "shard_318_tr1_e1_10_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305612,
+      "eps_min": 1.1045736074447632,
+      "eps_max": 2.6977851390838623,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 319,
+      "file": "shard_319_tr1_e1_10_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2305394,
+      "eps_min": 1.1106034517288208,
+      "eps_max": 2.703814744949341,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 320,
+      "file": "shard_320_tr1_e1_10_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2304699,
+      "eps_min": 1.1077312231063843,
+      "eps_max": 2.700942277908325,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 321,
+      "file": "shard_321_tr1_e1_10_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2304843,
+      "eps_min": 1.1027677059173584,
+      "eps_max": 2.695978879928589,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 322,
+      "file": "shard_322_tr1_e1_10_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304125,
+      "eps_min": 1.110108494758606,
+      "eps_max": 2.703319549560547,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 323,
+      "file": "shard_323_tr1_e1_10_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2302827,
+      "eps_min": 1.1019591093063354,
+      "eps_max": 2.6951701641082764,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 324,
+      "file": "shard_324_tr1_e1_11_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2309830,
+      "eps_min": 1.0770142078399658,
+      "eps_max": 2.6702253818511963,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 325,
+      "file": "shard_325_tr1_e1_11_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2301729,
+      "eps_min": 1.1883859634399414,
+      "eps_max": 2.781597137451172,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 326,
+      "file": "shard_326_tr1_e1_11_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2300221,
+      "eps_min": 1.1891248226165771,
+      "eps_max": 2.7823359966278076,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 327,
+      "file": "shard_327_tr1_e1_11_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2303392,
+      "eps_min": 1.1917040348052979,
+      "eps_max": 2.7849152088165283,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 328,
+      "file": "shard_328_tr1_e1_11_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2303979,
+      "eps_min": 1.197733998298645,
+      "eps_max": 2.790945053100586,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 329,
+      "file": "shard_329_tr1_e1_11_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2301380,
+      "eps_min": 1.194861650466919,
+      "eps_max": 2.7880728244781494,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 330,
+      "file": "shard_330_tr1_e1_11_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2301282,
+      "eps_min": 1.189898133277893,
+      "eps_max": 2.783109426498413,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 331,
+      "file": "shard_331_tr1_e1_11_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2302421,
+      "eps_min": 1.1972390413284302,
+      "eps_max": 2.79045033454895,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 332,
+      "file": "shard_332_tr1_e1_11_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2302594,
+      "eps_min": 1.1890896558761597,
+      "eps_max": 2.7823009490966797,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 333,
+      "file": "shard_333_tr1_e1_12_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2312278,
+      "eps_min": 0.9792812466621399,
+      "eps_max": 2.5724925994873047,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 334,
+      "file": "shard_334_tr1_e1_12_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2303878,
+      "eps_min": 1.0906529426574707,
+      "eps_max": 2.6838643550872803,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 335,
+      "file": "shard_335_tr1_e1_12_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2303835,
+      "eps_min": 1.091391921043396,
+      "eps_max": 2.684602975845337,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 336,
+      "file": "shard_336_tr1_e1_12_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305637,
+      "eps_min": 1.0939711332321167,
+      "eps_max": 2.6871824264526367,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 337,
+      "file": "shard_337_tr1_e1_12_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307999,
+      "eps_min": 1.1000009775161743,
+      "eps_max": 2.6932122707366943,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 338,
+      "file": "shard_338_tr1_e1_12_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305456,
+      "eps_min": 1.0971287488937378,
+      "eps_max": 2.690340042114258,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 339,
+      "file": "shard_339_tr1_e1_12_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2304044,
+      "eps_min": 1.0921653509140015,
+      "eps_max": 2.6853764057159424,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 340,
+      "file": "shard_340_tr1_e1_12_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2303680,
+      "eps_min": 1.0995060205459595,
+      "eps_max": 2.6927173137664795,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 341,
+      "file": "shard_341_tr1_e1_12_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304254,
+      "eps_min": 1.091356635093689,
+      "eps_max": 2.68456768989563,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 342,
+      "file": "shard_342_tr1_e1_13_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2313142,
+      "eps_min": 0.9493548274040222,
+      "eps_max": 2.5425660610198975,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 343,
+      "file": "shard_343_tr1_e1_13_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302413,
+      "eps_min": 1.0607266426086426,
+      "eps_max": 2.653937578201294,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 344,
+      "file": "shard_344_tr1_e1_13_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2301986,
+      "eps_min": 1.0614655017852783,
+      "eps_max": 2.654676675796509,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 345,
+      "file": "shard_345_tr1_e1_13_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2304491,
+      "eps_min": 1.064044713973999,
+      "eps_max": 2.6572558879852295,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 346,
+      "file": "shard_346_tr1_e1_13_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304829,
+      "eps_min": 1.0700746774673462,
+      "eps_max": 2.663285970687866,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 347,
+      "file": "shard_347_tr1_e1_13_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305362,
+      "eps_min": 1.0672023296356201,
+      "eps_max": 2.6604135036468506,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 348,
+      "file": "shard_348_tr1_e1_13_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305428,
+      "eps_min": 1.0622388124465942,
+      "eps_max": 2.655449867248535,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 349,
+      "file": "shard_349_tr1_e1_13_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304599,
+      "eps_min": 1.0695797204971313,
+      "eps_max": 2.6627910137176514,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 350,
+      "file": "shard_350_tr1_e1_13_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2303697,
+      "eps_min": 1.0614303350448608,
+      "eps_max": 2.6546413898468018,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 351,
+      "file": "shard_351_tr1_e1_14_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2313785,
+      "eps_min": 0.9776904582977295,
+      "eps_max": 2.57090163230896,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 352,
+      "file": "shard_352_tr1_e1_14_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2303731,
+      "eps_min": 1.0890623331069946,
+      "eps_max": 2.6822736263275146,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 353,
+      "file": "shard_353_tr1_e1_14_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2302037,
+      "eps_min": 1.0898011922836304,
+      "eps_max": 2.6830122470855713,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 354,
+      "file": "shard_354_tr1_e1_14_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305689,
+      "eps_min": 1.092380404472351,
+      "eps_max": 2.685591697692871,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 355,
+      "file": "shard_355_tr1_e1_14_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2305907,
+      "eps_min": 1.0984102487564087,
+      "eps_max": 2.6916215419769287,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 356,
+      "file": "shard_356_tr1_e1_14_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2304546,
+      "eps_min": 1.0955380201339722,
+      "eps_max": 2.688749313354492,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 357,
+      "file": "shard_357_tr1_e1_14_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2304593,
+      "eps_min": 1.0905745029449463,
+      "eps_max": 2.6837856769561768,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 358,
+      "file": "shard_358_tr1_e1_14_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304615,
+      "eps_min": 1.0979152917861938,
+      "eps_max": 2.691126585006714,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 359,
+      "file": "shard_359_tr1_e1_14_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2304989,
+      "eps_min": 1.0897659063339233,
+      "eps_max": 2.6829769611358643,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 360,
+      "file": "shard_360_tr1_e1_15_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2309319,
+      "eps_min": 1.0362820625305176,
+      "eps_max": 2.629493236541748,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 361,
+      "file": "shard_361_tr1_e1_15_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302298,
+      "eps_min": 1.1476536989212036,
+      "eps_max": 2.7408649921417236,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 362,
+      "file": "shard_362_tr1_e1_15_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2302328,
+      "eps_min": 1.148392677307129,
+      "eps_max": 2.7416038513183594,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 363,
+      "file": "shard_363_tr1_e1_15_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2302055,
+      "eps_min": 1.1509718894958496,
+      "eps_max": 2.744183301925659,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 364,
+      "file": "shard_364_tr1_e1_15_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2304946,
+      "eps_min": 1.1570018529891968,
+      "eps_max": 2.7502129077911377,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 365,
+      "file": "shard_365_tr1_e1_15_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2303356,
+      "eps_min": 1.1541295051574707,
+      "eps_max": 2.747340440750122,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 366,
+      "file": "shard_366_tr1_e1_15_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2302825,
+      "eps_min": 1.1491659879684448,
+      "eps_max": 2.742377281188965,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 367,
+      "file": "shard_367_tr1_e1_15_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2302341,
+      "eps_min": 1.156506896018982,
+      "eps_max": 2.749717950820923,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 368,
+      "file": "shard_368_tr1_e1_15_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2303716,
+      "eps_min": 1.1483573913574219,
+      "eps_max": 2.7415688037872314,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 369,
+      "file": "shard_369_tr1_e1_16_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2314555,
+      "eps_min": 1.0102423429489136,
+      "eps_max": 2.6034536361694336,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 370,
+      "file": "shard_370_tr1_e1_16_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2302351,
+      "eps_min": 1.1216142177581787,
+      "eps_max": 2.714825391769409,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 371,
+      "file": "shard_371_tr1_e1_16_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2304462,
+      "eps_min": 1.1223530769348145,
+      "eps_max": 2.715564012527466,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 372,
+      "file": "shard_372_tr1_e1_16_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2306431,
+      "eps_min": 1.1249322891235352,
+      "eps_max": 2.7181434631347656,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 373,
+      "file": "shard_373_tr1_e1_16_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2306568,
+      "eps_min": 1.1309622526168823,
+      "eps_max": 2.7241733074188232,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 374,
+      "file": "shard_374_tr1_e1_16_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305552,
+      "eps_min": 1.1280899047851562,
+      "eps_max": 2.721301317214966,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 375,
+      "file": "shard_375_tr1_e1_16_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305102,
+      "eps_min": 1.1231263875961304,
+      "eps_max": 2.7163379192352295,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 376,
+      "file": "shard_376_tr1_e1_16_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2304969,
+      "eps_min": 1.1304672956466675,
+      "eps_max": 2.7236785888671875,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 377,
+      "file": "shard_377_tr1_e1_16_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2305662,
+      "eps_min": 1.122317910194397,
+      "eps_max": 2.715529203414917,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 378,
+      "file": "shard_378_tr1_e1_17_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2317181,
+      "eps_min": 0.9313147664070129,
+      "eps_max": 2.5245258808135986,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 379,
+      "file": "shard_379_tr1_e1_17_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305054,
+      "eps_min": 1.0426865816116333,
+      "eps_max": 2.635897636413574,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 380,
+      "file": "shard_380_tr1_e1_17_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2286230,
+      "eps_min": 1.043425440788269,
+      "eps_max": 2.636636734008789,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 381,
+      "file": "shard_381_tr1_e1_17_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305738,
+      "eps_min": 1.0460046529769897,
+      "eps_max": 2.6392157077789307,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 382,
+      "file": "shard_382_tr1_e1_17_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2305720,
+      "eps_min": 1.052034616470337,
+      "eps_max": 2.6452457904815674,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 383,
+      "file": "shard_383_tr1_e1_17_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2305667,
+      "eps_min": 1.0491622686386108,
+      "eps_max": 2.6423733234405518,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 384,
+      "file": "shard_384_tr1_e1_17_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2305976,
+      "eps_min": 1.0441988706588745,
+      "eps_max": 2.6374099254608154,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 385,
+      "file": "shard_385_tr1_e1_17_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2305670,
+      "eps_min": 1.051539659500122,
+      "eps_max": 2.6447508335113525,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 386,
+      "file": "shard_386_tr1_e1_17_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2306407,
+      "eps_min": 1.0433902740478516,
+      "eps_max": 2.636601448059082,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 387,
+      "file": "shard_387_tr1_e1_18_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2318237,
+      "eps_min": 0.845170259475708,
+      "eps_max": 2.4383814334869385,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 388,
+      "file": "shard_388_tr1_e1_18_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308078,
+      "eps_min": 0.9565420150756836,
+      "eps_max": 2.549753189086914,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 389,
+      "file": "shard_389_tr1_e1_18_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307944,
+      "eps_min": 0.9572809338569641,
+      "eps_max": 2.55049204826355,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 390,
+      "file": "shard_390_tr1_e1_18_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2307674,
+      "eps_min": 0.9598601460456848,
+      "eps_max": 2.5530712604522705,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 391,
+      "file": "shard_391_tr1_e1_18_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2309136,
+      "eps_min": 0.965890109539032,
+      "eps_max": 2.5591013431549072,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 392,
+      "file": "shard_392_tr1_e1_18_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2309156,
+      "eps_min": 0.9630177617073059,
+      "eps_max": 2.5562288761138916,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 393,
+      "file": "shard_393_tr1_e1_18_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2308185,
+      "eps_min": 0.95805424451828,
+      "eps_max": 2.5512654781341553,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 394,
+      "file": "shard_394_tr1_e1_18_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307714,
+      "eps_min": 0.9653951525688171,
+      "eps_max": 2.5586063861846924,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 395,
+      "file": "shard_395_tr1_e1_18_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308824,
+      "eps_min": 0.9572456479072571,
+      "eps_max": 2.5504567623138428,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 396,
+      "file": "shard_396_tr1_e1_19_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2316832,
+      "eps_min": 0.8922768235206604,
+      "eps_max": 2.485488176345825,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 397,
+      "file": "shard_397_tr1_e1_19_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2304757,
+      "eps_min": 1.0036486387252808,
+      "eps_max": 2.596859931945801,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 398,
+      "file": "shard_398_tr1_e1_19_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307029,
+      "eps_min": 1.0043874979019165,
+      "eps_max": 2.5975987911224365,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 399,
+      "file": "shard_399_tr1_e1_19_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2307996,
+      "eps_min": 1.0069667100906372,
+      "eps_max": 2.6001780033111572,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 400,
+      "file": "shard_400_tr1_e1_19_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2306992,
+      "eps_min": 1.0129966735839844,
+      "eps_max": 2.606207847595215,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 401,
+      "file": "shard_401_tr1_e1_19_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308502,
+      "eps_min": 1.0101243257522583,
+      "eps_max": 2.6033356189727783,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 402,
+      "file": "shard_402_tr1_e1_19_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2308527,
+      "eps_min": 1.005160927772522,
+      "eps_max": 2.598372220993042,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 403,
+      "file": "shard_403_tr1_e1_19_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307734,
+      "eps_min": 1.0125017166137695,
+      "eps_max": 2.605712890625,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 404,
+      "file": "shard_404_tr1_e1_19_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2307086,
+      "eps_min": 1.004352331161499,
+      "eps_max": 2.5975635051727295,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 405,
+      "file": "shard_405_tr1_e1_20_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2320293,
+      "eps_min": 0.8565135598182678,
+      "eps_max": 2.4497249126434326,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 406,
+      "file": "shard_406_tr1_e1_20_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308559,
+      "eps_min": 0.9678853154182434,
+      "eps_max": 2.561096668243408,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 407,
+      "file": "shard_407_tr1_e1_20_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306553,
+      "eps_min": 0.9686242938041687,
+      "eps_max": 2.561835527420044,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 408,
+      "file": "shard_408_tr1_e1_20_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2309198,
+      "eps_min": 0.9712035059928894,
+      "eps_max": 2.5644147396087646,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 409,
+      "file": "shard_409_tr1_e1_20_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2309414,
+      "eps_min": 0.9772334098815918,
+      "eps_max": 2.5704445838928223,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 410,
+      "file": "shard_410_tr1_e1_20_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308117,
+      "eps_min": 0.9743611216545105,
+      "eps_max": 2.5675723552703857,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 411,
+      "file": "shard_411_tr1_e1_20_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2310203,
+      "eps_min": 0.9693975448608398,
+      "eps_max": 2.5626089572906494,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 412,
+      "file": "shard_412_tr1_e1_20_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309869,
+      "eps_min": 0.9767383933067322,
+      "eps_max": 2.5699496269226074,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 413,
+      "file": "shard_413_tr1_e1_20_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2309654,
+      "eps_min": 0.9685890078544617,
+      "eps_max": 2.561800241470337,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 414,
+      "file": "shard_414_tr1_e1_21_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2314347,
+      "eps_min": 0.9100858569145203,
+      "eps_max": 2.5032968521118164,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 415,
+      "file": "shard_415_tr1_e1_21_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2306476,
+      "eps_min": 1.021457552909851,
+      "eps_max": 2.614668607711792,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 416,
+      "file": "shard_416_tr1_e1_21_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306743,
+      "eps_min": 1.0221964120864868,
+      "eps_max": 2.615407705307007,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 417,
+      "file": "shard_417_tr1_e1_21_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2305268,
+      "eps_min": 1.0247756242752075,
+      "eps_max": 2.6179866790771484,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 418,
+      "file": "shard_418_tr1_e1_21_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307639,
+      "eps_min": 1.0308055877685547,
+      "eps_max": 2.624016761779785,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 419,
+      "file": "shard_419_tr1_e1_21_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2307385,
+      "eps_min": 1.0279332399368286,
+      "eps_max": 2.6211442947387695,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 420,
+      "file": "shard_420_tr1_e1_21_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2306912,
+      "eps_min": 1.0229697227478027,
+      "eps_max": 2.6161811351776123,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 421,
+      "file": "shard_421_tr1_e1_21_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2307261,
+      "eps_min": 1.0303106307983398,
+      "eps_max": 2.6235218048095703,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 422,
+      "file": "shard_422_tr1_e1_21_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2307880,
+      "eps_min": 1.0221611261367798,
+      "eps_max": 2.6153724193573,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 423,
+      "file": "shard_423_tr1_e1_22_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2318035,
+      "eps_min": 0.8730996251106262,
+      "eps_max": 2.466310739517212,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 424,
+      "file": "shard_424_tr1_e1_22_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2305574,
+      "eps_min": 0.9844713807106018,
+      "eps_max": 2.5776827335357666,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 425,
+      "file": "shard_425_tr1_e1_22_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2308120,
+      "eps_min": 0.9852103590965271,
+      "eps_max": 2.5784215927124023,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 426,
+      "file": "shard_426_tr1_e1_22_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2308703,
+      "eps_min": 0.9877895712852478,
+      "eps_max": 2.581000566482544,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 427,
+      "file": "shard_427_tr1_e1_22_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2307552,
+      "eps_min": 0.9938194751739502,
+      "eps_max": 2.5870306491851807,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 428,
+      "file": "shard_428_tr1_e1_22_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2308945,
+      "eps_min": 0.9909471869468689,
+      "eps_max": 2.584158182144165,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 429,
+      "file": "shard_429_tr1_e1_22_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2309565,
+      "eps_min": 0.9859836101531982,
+      "eps_max": 2.5791947841644287,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 430,
+      "file": "shard_430_tr1_e1_22_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2308583,
+      "eps_min": 0.9933244585990906,
+      "eps_max": 2.586535692214966,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 431,
+      "file": "shard_431_tr1_e1_22_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2308506,
+      "eps_min": 0.9851750731468201,
+      "eps_max": 2.5783863067626953,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 432,
+      "file": "shard_432_tr1_e1_23_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2319330,
+      "eps_min": 0.872765839099884,
+      "eps_max": 2.4659769535064697,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 433,
+      "file": "shard_433_tr1_e1_23_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2307986,
+      "eps_min": 0.9841375946998596,
+      "eps_max": 2.5773489475250244,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 434,
+      "file": "shard_434_tr1_e1_23_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2306061,
+      "eps_min": 0.9848765730857849,
+      "eps_max": 2.57808780670166,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 435,
+      "file": "shard_435_tr1_e1_23_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2309018,
+      "eps_min": 0.9874557852745056,
+      "eps_max": 2.5806667804718018,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 436,
+      "file": "shard_436_tr1_e1_23_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2306332,
+      "eps_min": 0.993485689163208,
+      "eps_max": 2.5866968631744385,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 437,
+      "file": "shard_437_tr1_e1_23_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2307154,
+      "eps_min": 0.9906134009361267,
+      "eps_max": 2.583824396133423,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 438,
+      "file": "shard_438_tr1_e1_23_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2309478,
+      "eps_min": 0.985649824142456,
+      "eps_max": 2.5788609981536865,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 439,
+      "file": "shard_439_tr1_e1_23_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2310394,
+      "eps_min": 0.9929906725883484,
+      "eps_max": 2.5862019062042236,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 440,
+      "file": "shard_440_tr1_e1_23_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2309270,
+      "eps_min": 0.9848412871360779,
+      "eps_max": 2.578052520751953,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 441,
+      "file": "shard_441_tr1_e1_24_a2_0.parquet",
+      "rows": 177147,
+      "size_bytes": 2317392,
+      "eps_min": 0.8752377033233643,
+      "eps_max": 2.4684488773345947,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 442,
+      "file": "shard_442_tr1_e1_24_a2_1.parquet",
+      "rows": 177147,
+      "size_bytes": 2308048,
+      "eps_min": 0.9866094589233398,
+      "eps_max": 2.5798206329345703,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 443,
+      "file": "shard_443_tr1_e1_24_a2_2.parquet",
+      "rows": 177147,
+      "size_bytes": 2307351,
+      "eps_min": 0.9873483777046204,
+      "eps_max": 2.580559492111206,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 444,
+      "file": "shard_444_tr1_e1_24_a2_3.parquet",
+      "rows": 177147,
+      "size_bytes": 2306032,
+      "eps_min": 0.9899275898933411,
+      "eps_max": 2.5831387042999268,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 445,
+      "file": "shard_445_tr1_e1_24_a2_4.parquet",
+      "rows": 177147,
+      "size_bytes": 2308403,
+      "eps_min": 0.9959575533866882,
+      "eps_max": 2.5891687870025635,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 446,
+      "file": "shard_446_tr1_e1_24_a2_5.parquet",
+      "rows": 177147,
+      "size_bytes": 2307404,
+      "eps_min": 0.9930852055549622,
+      "eps_max": 2.586296319961548,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 447,
+      "file": "shard_447_tr1_e1_24_a2_6.parquet",
+      "rows": 177147,
+      "size_bytes": 2307483,
+      "eps_min": 0.9881216883659363,
+      "eps_max": 2.5813329219818115,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 448,
+      "file": "shard_448_tr1_e1_24_a2_7.parquet",
+      "rows": 177147,
+      "size_bytes": 2309049,
+      "eps_min": 0.9954625964164734,
+      "eps_max": 2.5886738300323486,
+      "num_local_pareto": 38
+    },
+    {
+      "shard_id": 449,
+      "file": "shard_449_tr1_e1_24_a2_8.parquet",
+      "rows": 177147,
+      "size_bytes": 2309481,
+      "eps_min": 0.9873130917549133,
+      "eps_max": 2.580524206161499,
+      "num_local_pareto": 38
+    }
+  ]
+}

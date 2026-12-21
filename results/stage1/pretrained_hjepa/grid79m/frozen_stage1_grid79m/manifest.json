@@ -1,0 +1,31 @@
+{
+  "group_name": "frozen_stage1_grid79m",
+  "status": "DONE",
+  "completed_at": "2026-12-21T12:14:18.050579+00:00",
+  "num_artifacts": 4,
+  "artifacts": [
+    {
+      "path": "frozen_weights.safetensors",
+      "size_bytes": 3012032,
+      "sha256": "3559a1416c467bde08a2f90e9c120ac681632af94bb1a3455be889b95888b1fb"
+    },
+    {
+      "path": "frozen_config.yaml",
+      "size_bytes": 1156,
+      "sha256": "5071cc21b4f4d8328607765292150cab20f8f290929be73ee434f7c003f9a19a"
+    },
+    {
+      "path": "final_comparison_table.csv",
+      "size_bytes": 168,
+      "sha256": "eb0c275935721193ef2226468cd2df08b9c20cbd74fb1280b50d6a40c65f0390"
+    },
+    {
+      "path": "final_comparison_table.md",
+      "size_bytes": 245,
+      "sha256": "677bafd2fe183ae1708f453347998bce878a1460953a277279e499459a2e5539"
+    }
+  ],
+  "metadata": {
+    "winner_config_id": 177151
+  }
+}
